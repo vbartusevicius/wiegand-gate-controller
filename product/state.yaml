@@ -1,0 +1,86 @@
+product_name: Wiegand Gate Controller
+repo: wiegand-gateway
+active_variant: v1
+portfolio_priority: 1
+commercial_role: "Pilot & cash-flow pathfinder (fastest SELV-only path to first manufactured & sold units)"
+
+stage: P2_EVT_READY_TO_ORDER
+physical_units_built: 0
+units_sold: 0
+last_pulse_date: "2026-12-03"
+
+next_action: "Close P2 gate-review CONDITIONAL-FIX items (cut all-layer copper keepout under XIAO ceramic antenna R1, audit datasheet heights vs heights.default R3/R4, run JLC_LIVE=1 stock check R7, update economics.yaml with qty_100 + Standard double-sided PCBA) -> re-verify GO -> run /hardware-product-os:procure-pilot 5 (order XIAO from Mouser/Seeed immediately due to Digi-Key 4-wk LT)"
+
+open_blockers:
+  - "P2 gate-review verdict is CONDITIONAL-FIX (product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03.md): fix XIAO ceramic antenna all-layer copper keepout (R1), replace heights.default=1.4mm with datasheet heights (R3/R4), and run JLC_LIVE=1 live stock check (R7) before JLCPCB checkout"
+  - "Supply chain: double-sided SMT requires JLCPCB Standard PCBA (not Economic); XIAO ESP32-C6 is 0 stock / 4-wk LT at Digi-Key (order from Mouser/Seeed); verify in-cart stock for WAGO C3309626/C3309718 & TCA9534DWR (824 pcs)"
+  - "0 physical EVT boards ordered or tested on real ROGER BH30/610/HS (B70/1DC) + Wiegand reader"
+  - "Margin risk (P3 gate): interpolated qty-100 GM (~44-51% at EUR 79 ex-VAT) fails >= 55% target; needs EUR 89-99 pricing and/or v2 cost-down (bare ESP32-C6-MINI-1 + Extended->Basic consolidation)"
+  - "EU compliance dossier (P4 gate): RED 2014/53/EU (both antenna configs), RED EN 18031-1/-2 cybersecurity (mandatory since Aug 2025), RoHS/WEEE/GPSR, and Machinery/trademark disclaimers not yet drafted"
+
+gates:
+  P0_DIGITAL_TWIN:
+    status: PASS
+    criteria:
+      - item: "4-layer main PCB (74x54 mm) 0 DRC / 0 unrouted + CP-SAT + octilinear smoothing"
+        status: PASS
+        evidence: "hardware/releases/v1/main/"
+      - item: "Independent pinout chirality & physical-copper ngspice verification"
+        status: PASS
+        evidence: "hardware/tests/test_pinout_chirality_polarity.py, hardware/tests/test_copper_spice.py"
+      - item: "CadQuery JLC3DP enclosure + print-plate & solid fit tests"
+        status: PASS
+        evidence: "mechanical/tests/test_enclosure.py"
+      - item: "ESP-IDF firmware + native Unity tests + Web UI + HA MQTT discovery"
+        status: PASS
+        evidence: "firmware/test/"
+
+  P2_EVT_PROTO:
+    status: OPEN
+    criteria:
+      - item: "Independent 4-agent /gate-review verdict == GO (zero FAIL items)"
+        status: CONDITIONAL_FIX
+        evidence: "product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03.md"
+      - item: "5-10 EVT PCBAs (JLCPCB) + enclosures (JLC3DP) ordered and received"
+        status: OPEN
+        evidence: null
+      - item: "Physical bring-up on real ROGER B70/1DC + Wiegand reader logged in bench/results/"
+        status: OPEN
+        evidence: null
+      - item: "Wi-Fi RF performance verified inside metal gate box (PCB vs external U.FL antenna)"
+        status: OPEN
+        evidence: null
+
+  P3_DVT_COMPLIANCE:
+    status: NOT_STARTED
+    criteria:
+      - item: "EU compliance dossier (RED/EMC/RoHS/WEEE/GPSR) + pre-compliance scan passed"
+        status: OPEN
+        evidence: null
+      - item: "BOM cost-down achieves >= 55% direct gross margin at qty 100"
+        status: OPEN
+        evidence: null
+
+  P4_PVT_PILOT_SALES:
+    status: NOT_STARTED
+    criteria:
+      - item: "EOL < 60 s/unit flash + self-test fixture validated"
+        status: OPEN
+        evidence: null
+      - item: "25-unit pilot batch sold & delivered via Tindie / direct EU store"
+        status: OPEN
+        evidence: null
+
+reviews:
+  - date: "2026-12-03"
+    stage: P2_EVT_READY_TO_ORDER
+    variant: v1
+    verdict: CONDITIONAL-FIX
+    file: "product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03.md"
+    lenses:
+      hardware: CONDITIONAL-FIX
+      supply_chain: CONDITIONAL-FIX
+      compliance: "GO (P2-EVT) / CONDITIONAL-FIX (P4-Sales)"
+      finance: MARGIN_RISK
+orders: []
+bench_results: []
