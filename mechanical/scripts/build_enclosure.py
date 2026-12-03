@@ -2,8 +2,8 @@
 
 Coordinate frame = PCB frame:
   PCB: x = 0..74.0, y = 0..54.0, z = 0..1.6 mm
-  Base floor: z = -4.5..-2.5 (2.0 mm thick), bottom THT clearance z = -2.5..0.0
-  Lid cavity ceiling: z = 20.5, lid roof: z = 20.5..22.5 (total height = 27.0 mm)
+  Base floor: z = -5.2..-3.2 (2.0 mm thick), bottom clearance z = -3.2..0.0
+  Lid cavity ceiling: z = 20.5, lid roof: z = 20.5..22.5 (total height = 27.7 mm)
 """
 
 import json

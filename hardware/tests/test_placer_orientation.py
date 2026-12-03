@@ -143,7 +143,7 @@ def test_stage2_shared_parent_attraction_prevents_flipped_bypass_cap(placer_mod,
     )
     plan = {
         "frame": {"size": {"x": 74.0, "y": 54.0}, "silk_labels": []},
-        "heights": {"default": 1.4},
+        "heights": {"U1": 1.4, "J1": 8.3, "C1": 1.45},
         "anchors": {
             "U1": {"x": 15.0, "y": 25.0, "rot": 0, "side": "front"},
             "J1": {"x": 65.0, "y": 45.0, "rot": 0, "side": "front"},

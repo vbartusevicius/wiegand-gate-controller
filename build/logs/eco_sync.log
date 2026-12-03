@@ -1,0 +1,32 @@
+ Container wiegand-gateway-eda-run-9e523f275786 Creating 
+ Container wiegand-gateway-eda-run-9e523f275786 Created 
+WARNING: KICAD7_SYMBOL_DIR environment variable is missing, so the default KiCad symbol libraries won't be searched. @ [/work/hardware/build/<frozen importlib._bootstrap_external>:995=>/work/hardware/build/<frozen importlib._bootstrap>:488]
+WARNING: KICAD8_SYMBOL_DIR environment variable is missing, so the default KiCad symbol libraries won't be searched. @ [/work/hardware/build/<frozen importlib._bootstrap_external>:995=>/work/hardware/build/<frozen importlib._bootstrap>:488]
+WARNING: KICAD6_SYMBOL_DIR environment variable is missing, so the default KiCad symbol libraries won't be searched. @ [/work/hardware/build/<frozen importlib._bootstrap_external>:995=>/work/hardware/build/<frozen importlib._bootstrap>:488]
+ERC WARNING: Pin conflict on net EXP_INT, BIDIRECTIONAL pin 11/D10 of XIAO_ESP32C6/U3 <==> OPEN-COLLECTOR pin 13/INT# of TCA9534/U4 (BIDIRECTIONAL connected to OPEN-COLLECTOR)
+ERC INFO: 1 warnings found while running ERC.
+ERC INFO: 0 errors found while running ERC.
+
+ERROR: No footprint for GND/#PWR1 added at /work/hardware/circuits/common.py:98.
+ERROR: No footprint for +3V3/#PWR2 added at /work/hardware/circuits/common.py:98.
+ERROR: No footprint for PWR_FLAG/#FLG1 added at /work/hardware/circuits/common.py:105.
+ERROR: No footprint for PWR_FLAG/#FLG2 added at /work/hardware/circuits/common.py:105.
+ERROR: No footprint for PWR_FLAG/#FLG3 added at /work/hardware/circuits/common.py:105.
+ERROR: No footprint for PWR_FLAG/#FLG4 added at /work/hardware/circuits/common.py:105.
+ERROR: No footprint for PWR_FLAG/#FLG5 added at /work/hardware/circuits/common.py:105.
+ERROR: No footprint for PWR_FLAG/#FLG6 added at /work/hardware/circuits/common.py:105.
+ERROR: No footprint for PWR_FLAG/#FLG7 added at /work/hardware/circuits/common.py:105.
+ERROR: No footprint for PWR_FLAG/#FLG8 added at /work/hardware/circuits/common.py:105.
+WARNING: Missing tag on  instantiated at /work/hardware/scripts/gen_circuits.py:57.
+INFO: 1 warnings found while generating netlist.
+INFO: 10 errors found while generating netlist.
+
+v1/main: 0 SKiDL errors
+./kicad/pcbnew/action_plugin.cpp(163): assert "PgmOrNull()" failed in register_action().
+  [Stage1-Actives] status=FEASIBLE obj=166676 wall=35.01s
+  [Stage2-front_power] status=FEASIBLE obj=645342 wall=22.01s
+  [Stage2-mcu_rgb_exp] status=FEASIBLE obj=169906 wall=22.01s
+  [Stage2-wiegand] status=FEASIBLE obj=120160 wall=22.01s
+  [Stage2-gate_io] status=FEASIBLE obj=138424 wall=21.89s
+  [PostPlace] 180-deg uncross flips=17, pin-pair alignments=5
+main: new 2-stage CP-SAT layout, placed 119 parts

@@ -579,6 +579,24 @@ def solve_cp_sat(model: cp_model.CpModel, time_limit_s: float, seed: int, label:
     return solver
 
 
+def part_height(plan: dict, ref: str, fp_name: str) -> float:
+    """Resolve the datasheet max height (mm) for a part.
+
+    Explicit ``heights[ref]`` overrides win, then ``footprint_heights[fp_name]``.
+    Raises when neither resolves -- there is deliberately no silent default so a
+    missing datasheet height fails loudly instead of shipping a blind spot.
+    """
+    heights = plan.get("heights", {})
+    if ref in heights:
+        return float(heights[ref])
+    fp_heights = plan.get("footprint_heights", {})
+    if fp_name in fp_heights:
+        return float(fp_heights[fp_name])
+    raise KeyError(
+        f"{ref} ({fp_name}) has no explicit datasheet height in `heights` or `footprint_heights`"
+    )
+
+
 def place_board(board: pcbnew.BOARD, plan: dict, parts_meta_path: Path) -> None:
     parts_meta = {p["ref"]: p for p in json.loads(parts_meta_path.read_text())}
     w_mm, h_mm = float(plan["frame"]["size"]["x"]), float(plan["frame"]["size"]["y"])
@@ -586,7 +604,6 @@ def place_board(board: pcbnew.BOARD, plan: dict, parts_meta_path: Path) -> None:
     pcfg = plan["placement"]
     seed = int(pcfg.get("seed", 42))
     edge_margin = float(pcfg.get("edge_margin", 0.7))
-    heights = plan.get("heights", {})
     b_max_h = float(pcfg.get("back_max_height", 2.5))
     f_max_h = float(pcfg.get("front_max_height", 18.5))
 
@@ -612,7 +629,8 @@ def place_board(board: pcbnew.BOARD, plan: dict, parts_meta_path: Path) -> None:
     def part_side(ref: str) -> str:
         blk = parts_meta[ref]["place"]
         side = "front" if (ref in front_refs or blk in front_blocks) else "back"
-        h_part = float(heights.get(ref, heights.get("default", 1.4)))
+        fp_name = str(board.FindFootprintByReference(ref).GetFPID().GetLibItemName())
+        h_part = part_height(plan, ref, fp_name)
         if side == "back" and h_part > b_max_h:
             raise ValueError(f"{ref} height {h_part} mm exceeds B.Cu clearance limit {b_max_h} mm")
         if side == "front" and h_part > f_max_h:

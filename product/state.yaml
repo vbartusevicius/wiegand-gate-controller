@@ -9,14 +9,14 @@ physical_units_built: 0
 units_sold: 0
 last_pulse_date: "2026-12-03"
 
-next_action: "Close P2 gate-review CONDITIONAL-FIX items (cut all-layer copper keepout under XIAO ceramic antenna R1, audit datasheet heights vs heights.default R3/R4, run JLC_LIVE=1 stock check R7, update economics.yaml with qty_100 + Standard double-sided PCBA) -> re-verify GO -> run /hardware-product-os:procure-pilot 5 (order XIAO from Mouser/Seeed immediately due to Digi-Key 4-wk LT)"
+next_action: "Commit frozen v1 ECO snapshot + Rev-2 GO review, then execute 5-unit EVT order (product/orders/order-5u-2026-12-03-draft.md: JLCPCB Standard double-sided PCBA + Mouser/Seeed hand-fit + JLC3DP ASA/PA12) and log physical bring-up under bench/results/"
 
 open_blockers:
-  - "P2 gate-review verdict is CONDITIONAL-FIX (product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03.md): fix XIAO ceramic antenna all-layer copper keepout (R1), replace heights.default=1.4mm with datasheet heights (R3/R4), and run JLC_LIVE=1 live stock check (R7) before JLCPCB checkout"
-  - "Supply chain: double-sided SMT requires JLCPCB Standard PCBA (not Economic); XIAO ESP32-C6 is 0 stock / 4-wk LT at Digi-Key (order from Mouser/Seeed); verify in-cart stock for WAGO C3309626/C3309718 & TCA9534DWR (824 pcs)"
+  - "Pre-upload hygiene: commit & tag frozen v1 ECO snapshot before uploading hardware/releases/v1/ to JLCPCB / JLC3DP"
+  - "Supply chain (P2 GO / P3 watch): XIAO ESP32-C6 0-stock/4-wk LT at Digi-Key (order from Mouser/Seeed); J4/J5 WAGO 2086-1204 (C3309718) live JLCPCB stock is 141 pcs (14x for 5u EVT, caps JLC SMT at ~70u for pilot)"
   - "0 physical EVT boards ordered or tested on real ROGER BH30/610/HS (B70/1DC) + Wiegand reader"
-  - "Margin risk (P3 gate): interpolated qty-100 GM (~44-51% at EUR 79 ex-VAT) fails >= 55% target; needs EUR 89-99 pricing and/or v2 cost-down (bare ESP32-C6-MINI-1 + Extended->Basic consolidation)"
-  - "EU compliance dossier (P4 gate): RED 2014/53/EU (both antenna configs), RED EN 18031-1/-2 cybersecurity (mandatory since Aug 2025), RoHS/WEEE/GPSR, and Machinery/trademark disclaimers not yet drafted"
+  - "Margin risk (P3 gate): v1 qty-100 GM is 53.4% gross (~49.3% net of 8% fees) at EUR 89 ex-VAT — fails >= 55% target; needs EUR 93-100 pricing and/or v2 cost-down (bare ESP32-C6-MINI-1 + Extended->Basic consolidation)"
+  - "EU compliance dossier (P4 gate): drafted in product/compliance/dossier-2026-12-03.md (NOTICES.md + docs/wiring.md Machinery/trademark disclaimers closed) — accredited RED/EMC (both antenna configs), EN 18031-1/-2, RoHS/WEEE/GPSR execution pending post-EVT"
 
 gates:
   P0_DIGITAL_TWIN:
@@ -39,8 +39,8 @@ gates:
     status: OPEN
     criteria:
       - item: "Independent 4-agent /gate-review verdict == GO (zero FAIL items)"
-        status: CONDITIONAL_FIX
-        evidence: "product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03.md"
+        status: PASS
+        evidence: "product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03-r2.md"
       - item: "5-10 EVT PCBAs (JLCPCB) + enclosures (JLC3DP) ordered and received"
         status: OPEN
         evidence: null
@@ -82,10 +82,21 @@ reviews:
       supply_chain: CONDITIONAL-FIX
       compliance: "GO (P2-EVT) / CONDITIONAL-FIX (P4-Sales)"
       finance: MARGIN_RISK
+  - date: "2026-12-03"
+    revision: 2
+    stage: P2_EVT_READY_TO_ORDER
+    variant: v1
+    verdict: "GO (5-unit EVT order; 0 FAILs)"
+    file: "product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03-r2.md"
+    lenses:
+      hardware: "GO (0 FAILs; R1/R3/R4/R7 + 0/119 3D collisions verified)"
+      supply_chain: "GO (P2-EVT)"
+      compliance: "GO (P2-EVT; NOTICES.md + wiring.md closed) / CONDITIONAL-FIX (P4-Sales)"
+      finance: "GO (P2-EVT) / MARGIN_RISK (P3)"
 orders:
   - date: "2026-12-03"
     qty: 5
-    status: GATED_DRAFT
+    status: READY_TO_ORDER
     file: "product/orders/order-5u-2026-12-03-draft.md"
 compliance_dossiers:
   - "product/compliance/dossier-2026-12-03.md"

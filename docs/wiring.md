@@ -1,6 +1,6 @@
 # Wiring & ROGER BH30/610/HS (`B70/1DC`) Guide
 
-> **Safety notice:** Disconnect mains power from the gate controller before wiring. All gateway terminals (`J1`–`J5`) are SELV/low-voltage (<= 32 V DC); never connect AC mains to any terminal on the gateway.
+> **Safety & Machinery Interlock Notice:** Disconnect mains power from the gate controller before wiring. All gateway terminals (`J1`–`J5`) are SELV/low-voltage (`<= 32 V DC` supply; dry-contact relays rated **`<= 30 V DC / 2 A` SELV only**) — never connect AC mains or hazardous voltages to any terminal. This gateway provides convenience access triggering only and is **not a safety component** under Machinery Directive 2006/42/EC / Regulation (EU) 2023/1230: **never bypass, interrupt, or replace gate photocells, safety edges, force limiters, or emergency-stop circuits** (all safety interlocks must remain wired directly to the `B70/1DC` or host gate controller, and relay contact welding is not a safety function).
 
 ## Board Terminal Pinout (`v1`)
 
@@ -74,3 +74,9 @@ Because `IN1`–`IN3` are isolated `EL357N` optocoupler inputs (`4.4 kΩ` series
   - Short tap: Restart ESP32-C6
   - Hold 5 s: Launch Wi-Fi AP setup portal (`Wiegand-Gate-Controller-XXXX`)
   - Hold 10 s: Factory reset stored config & users
+
+---
+
+## Trademark Disclaimer
+
+**ROGER** (`BH30/610/HS`, `B70/1DC`), **ZKAccess** (`C3-100`), **WAGO** (`2086`, `CAGE CLAMP`), **Seeed Studio** (`XIAO`), and **Home Assistant** are trademarks or registered trademarks of their respective owners. This project is an independent, compatible access-control gateway with no affiliation with, sponsorship by, or endorsement from any of those trademark holders.

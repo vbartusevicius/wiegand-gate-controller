@@ -47,8 +47,8 @@ frame:
     - { text: "NET",   x: 52.0,  y: 1.5,  layer: F.SilkS }
     - { text: "GATE",  x: 64.0,  y: 1.5,  layer: F.SilkS }
 
+# Explicit per-ref datasheet max heights (mm) for tall/exceptional parts.
 heights:
-  default: 1.4
   J1: 8.3
   J2A: 8.3
   J2B: 8.3
@@ -64,10 +64,29 @@ heights:
   D6: 1.6
   D7: 1.6
   SW1: 1.5
-  U4: 2.5
-  U8: 2.0
-  U9: 2.0
-  U10: 2.0
+
+# Datasheet max package heights (mm) per footprint; every placed footprint MUST
+# resolve to either a `heights[ref]` override or an entry here (no default).
+footprint_heights:
+  R_0805_2012Metric: 0.65                # 0805 chip resistor, max 0.65
+  C_0805_2012Metric: 1.45                # 0805 MLCC, max ~1.35-1.45
+  C_1206_3216Metric: 1.9                 # 1206 22u/47u 100V MLCC, max ~1.8-1.9
+  D_SMA: 2.45                            # DO-214AC (SS14/SS36/B360A/SMAJ), max 2.44
+  SOT-23: 1.2                          # MMBT3904 / BAT54S, max ~1.1-1.2
+  SOT-23-5: 1.45                       # SN74AHCT1G125DBVR
+  TI_SN74LVC2G17_SOT-23-6: 1.45          # SN74LVC2G17 SOT-23-6
+  Everlight_EL357N_SOP-4: 2.0            # Everlight EL357N optocoupler, max 2.0
+  TI_SO-PowerPAD-8_ThermalVias: 1.7      # TPS54360DDAR SO-8 PowerPAD, max 1.7
+  TI_TCA9534DWR_SOIC-16: 2.65            # TI TCA9534DWR DW SOIC-16, max 2.65
+  Fuse_2920_7451Metric: 1.6              # 2920L110/60V PTC resettable fuse
+  LED_WS2812B-MINI-V3J: 1.6              # Worldsemi WS2812B-MINI RGB LED (conservative incl. lens)
+  L_Sunlord_SWPA6045S: 4.5               # SWPA6045S inductor, max 4.5
+  Relay_DPDT_Omron_G6S-2F_2A: 9.4        # Omron G6S-2F relay
+  SW_SPST_B3U-1000P: 1.5                 # Omron B3U-1000P tact switch
+  TerminalBlock_WAGO_2086-1202_SMD: 8.3  # WAGO 2086 SMD terminal block
+  TerminalBlock_WAGO_2086-1203_SMD: 8.3
+  TerminalBlock_WAGO_2086-1204_SMD: 8.3
+  XIAO_ESP32C6_Header: 11.0              # XIAO module on Samtec CES-107 sockets
 
 # Mechanical & enclosure-mated anchors only (all other 109 active/passive parts solved by 2-stage CP-SAT)
 anchors:
@@ -92,13 +111,13 @@ keepouts:
   - { name: lid_pin_tl,    side: front, x0: 0.0,  y0: 37.2, x1: 2.8,  y1: 40.2 }
   - { name: lid_pin_br,    side: front, x0: 70.4, y0: 2.2,  x1: 74.0, y1: 5.8 }
   - { name: ui_strip,      side: front, x0: 36.8, y0: 0.0,  x1: 68.5, y1: 8.9 }
-  - { name: xiao_ant,      side: front, x0: 21.5, y0: 21.0, x1: 23.7, y1: 33.0 }
+  - { name: xiao_ant,      side: both, copper: true, x0: 21.5, y0: 21.0, x1: 23.7, y1: 33.0 }
 
 placement:
   seed: 42
   edge_margin: 0.75
   front_max_height: 18.5
-  back_max_height: 2.5
+  back_max_height: 2.7
   stage1_time_s: 35.0
   stage2_time_s: 22.0
   front_refs: [K1, K2]

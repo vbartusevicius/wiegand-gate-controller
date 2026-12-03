@@ -1,0 +1,17 @@
+ Container wiegand-gateway-eda-run-70ceb72ee89a Creating 
+ Container wiegand-gateway-eda-run-70ceb72ee89a Created 
+./kicad/pcbnew/action_plugin.cpp(163): assert "PgmOrNull()" failed in register_action().
+14:56:48: Debug: Adding duplicate image handler for 'PNG file'
+14:56:48: Debug: Adding duplicate image handler for 'JPEG file'
+14:56:48: Debug: Adding duplicate image handler for 'TIFF file'
+14:56:48: Debug: Adding duplicate image handler for 'GIF file'
+14:56:48: Debug: Adding duplicate image handler for 'PNM file'
+14:56:48: Debug: Adding duplicate image handler for 'PCX file'
+14:56:48: Debug: Adding duplicate image handler for 'IFF file'
+14:56:48: Debug: Adding duplicate image handler for 'Windows icon file'
+14:56:48: Debug: Adding duplicate image handler for 'Windows cursor file'
+14:56:48: Debug: Adding duplicate image handler for 'Windows animated cursor file'
+14:56:48: Debug: Adding duplicate image handler for 'TGA file'
+14:56:48: Debug: Adding duplicate image handler for 'XPM file'
+main: kept 119 footprints, 891 tracks/vias, placed new none
+main/routed: DRC errors 0, unrouted 0

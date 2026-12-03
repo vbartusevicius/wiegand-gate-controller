@@ -1,17 +1,17 @@
-# Procurement Pack (GATED DRAFT) — Wiegand Gate Controller (`v1`, Qty 5 EVT)
+# Procurement Pack (READY_TO_ORDER) — Wiegand Gate Controller (`v1`, Qty 5 EVT)
 
 - **Date:** 2026-12-03
-- **Order Status:** **GATED — DO NOT PAY JLCPCB YET**
-- **Gate Basis:** `product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03.md` (`CONDITIONAL-FIX`)
+- **Order Status:** **`READY_TO_ORDER`** *(commit & tag frozen `v1` snapshot before uploading to JLCPCB / JLC3DP)*
+- **Gate Basis:** `product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03-r2.md` (**`GO`** — 0 FAILs)
 - **Estimated Total Cash Outlay (Qty 5 EVT + spares + shipping + 21% LT VAT):** **~EUR 520–620**
 
 ---
 
-## Pre-Checkout Gate (Must Close Before Clicking Pay on JLCPCB)
+## Pre-Checkout Gate (Closed in Rev-2 Post-ECO Audit)
 
-1. **[HW-R1]** Cut all-layer copper keepout (`F.Cu`/`In1.Cu`/`In2.Cu`/`B.Cu`) under the XIAO ceramic antenna strip (`x: 21.5–23.7, y: 21–33`), re-route, re-verify `0/0` DRC + `test_pinout_chirality_polarity.py` + `test_copper_spice.py`, and re-freeze `hardware/releases/v1/`.
-2. **[HW-R3/R4]** Replace `heights.default = 1.4 mm` reliance in `layout_main.yaml` with explicit datasheet heights (notably `D_SMA` `2.4 mm`, `C_1206`, `SOT-23`, and every part under `U3`) and re-run `mechanical/tests/`.
-3. **[HW-R7]** Run `docker compose --profile hardware run --rm -T -e JLC_LIVE=1 eda "python3 hardware/scripts/jlc_parts.py check main"` right before upload to confirm in-cart stock for `C3309626` (WAGO 3P), `C3309718` (WAGO 4P), and `C2870609` (`TCA9534DWR`).
+- [x] **[HW-R1]** All-layer copper keepout (`F.Cu`/`In1.Cu`/`In2.Cu`/`B.Cu`) cut across `xiao_ant` (`x: 21.5–23.7, y: 21–33`), re-routed, verified `0` DRC errors / `0` unrouted / `0` copper hits / `15/15` EDA tests, and refreshed in `hardware/releases/v1/`.
+- [x] **[HW-R3/R4]** `heights.default` removed from `layout_main.yaml` (`119/119` explicit datasheet heights), `THT_DROP = 3.2 mm` matched in `build_enclosure.py`, `2/2` CAD tests + `0/119` 3D solid collision check verified.
+- [x] **[HW-R7]** `main_assembly_check.csv` populated via `JLC_LIVE=1` (`117/117 OK`: `C3309626` = 667, `C3309718` = 141, `C2870609` = 844); Standard double-sided PCBA documented in `docs/ordering.md`. *(Re-confirm live in-cart stock at checkout.)*
 
 *Note: You CAN order the **hand-fit Mouser/Seeed parts immediately** (especially XIAO ESP32-C6, which is 0-stock / 4-wk LT at Digi-Key) so they arrive in parallel with JLCPCB.*
 

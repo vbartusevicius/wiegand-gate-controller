@@ -1,0 +1,87 @@
+ Container wiegand-gateway-eda-run-d32d470c9b2b Creating 
+ Container wiegand-gateway-eda-run-d32d470c9b2b Created 
+.............F
+=================================== FAILURES ===================================
+_______ test_stage2_shared_parent_attraction_prevents_flipped_bypass_cap _______
+
+placer_mod = <module '_placer_under_test' from '/work/hardware/scripts/placer.py'>
+tmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_stage2_shared_parent_attr0')
+
+    def test_stage2_shared_parent_attraction_prevents_flipped_bypass_cap(placer_mod, tmp_path):
+        """Stage-2 CP-SAT solver must orient a bypass cap toward its parent IC's local VCC/GND pins, not distant GND."""
+        board, u1, c1 = _build_ic_and_bypass_board()
+        parts_meta = tmp_path / "parts.json"
+        parts_meta.write_text(
+            json.dumps(
+                [
+                    {"ref": "U1", "place": "ic_blk"},
+                    {"ref": "J1", "place": "conn_blk"},
+                    {"ref": "C1", "place": "ic_blk"},
+                ]
+            )
+        )
+        plan = {
+            "frame": {"size": {"x": 74.0, "y": 54.0}, "silk_labels": []},
+            "heights": {"default": 1.4},
+            "anchors": {
+                "U1": {"x": 15.0, "y": 25.0, "rot": 0, "side": "front"},
+                "J1": {"x": 65.0, "y": 45.0, "rot": 0, "side": "front"},
+            },
+            "keepouts": [],
+            "placement": {
+                "seed": 42,
+                "edge_margin": 1.0,
+                "front_blocks": ["ic_blk", "conn_blk"],
+                "stage1_time_s": 5.0,
+                "stage2_time_s": 5.0,
+                "passive_batches": [{"name": "ic_passives", "blocks": ["ic_blk"]}],
+            },
+        }
+    
+>       placer_mod.place_board(board, plan, parts_meta)
+
+hardware/tests/test_placer_orientation.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+hardware/scripts/placer.py:845: in place_board
+    side = part_side(ref)
+           ^^^^^^^^^^^^^^
+hardware/scripts/placer.py:633: in part_side
+    h_part = part_height(plan, ref, fp_name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+plan = {'anchors': {'J1': {'rot': 0, 'side': 'front', 'x': 65.0, 'y': 45.0}, 'U1': {'rot': 0, 'side': 'front', 'x': 15.0, 'y': 25.0}}, 'frame': {'silk_labels': [], 'size': {'x': 74.0, 'y': 54.0}}, 'heights': {'default': 1.4}, 'keepouts': [], ...}
+ref = 'C1', fp_name = ''
+
+    def part_height(plan: dict, ref: str, fp_name: str) -> float:
+        """Resolve the datasheet max height (mm) for a part.
+    
+        Explicit ``heights[ref]`` overrides win, then ``footprint_heights[fp_name]``.
+        Raises when neither resolves -- there is deliberately no silent default so a
+        missing datasheet height fails loudly instead of shipping a blind spot.
+        """
+        heights = plan.get("heights", {})
+        if ref in heights:
+            return float(heights[ref])
+        fp_heights = plan.get("footprint_heights", {})
+        if fp_name in fp_heights:
+            return float(fp_heights[fp_name])
+>       raise KeyError(
+            f"{ref} ({fp_name}) has no explicit datasheet height in `heights` or `footprint_heights`"
+        )
+E       KeyError: 'C1 () has no explicit datasheet height in `heights` or `footprint_heights`'
+
+hardware/scripts/placer.py:595: KeyError
+----------------------------- Captured stdout call -----------------------------
+  [Stage1-Actives] status=OPTIMAL obj=0 wall=0.00s
+=============================== warnings summary ===============================
+../usr/lib/python3/dist-packages/pcbnew.py:63
+  /usr/lib/python3/dist-packages/pcbnew.py:63: DeprecationWarning: The SWIG-based Python interface to the PCB editor is deprecated and will be removed in a future version of KiCad.  Please plan to move to the new IPC API and/or make use of the kicad-cli tool for your KiCad automation needs.
+    warnings.warn("The SWIG-based Python interface to the PCB editor is deprecated and will be removed "
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED hardware/tests/test_placer_orientation.py::test_stage2_shared_parent_attraction_prevents_flipped_bypass_cap
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 13 passed, 1 warning in 1.84s
+

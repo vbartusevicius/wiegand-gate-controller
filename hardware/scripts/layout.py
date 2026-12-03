@@ -68,6 +68,26 @@ def add_pour(board, net, layer, region, priority=0):
     board.Add(zone)
 
 
+def add_copper_keepout(board, region, layers=None):
+    """All-copper-layer rule area (no tracks, vias, or copper pours) for `region`."""
+    zone = pcbnew.ZONE(board)
+    zone.SetIsRuleArea(True)
+    zone.SetDoNotAllowTracks(True)
+    zone.SetDoNotAllowVias(True)
+    zone.SetDoNotAllowZoneFills(True)
+    zone.SetDoNotAllowPads(False)
+    lset = pcbnew.LSET()
+    for layer in (layers or LAYERS.keys()):
+        lset.addLayer(layer if isinstance(layer, int) else LAYERS[layer])
+    zone.SetLayerSet(lset)
+    outline = zone.Outline()
+    outline.NewOutline()
+    for x, y in rect_points(region):
+        p = pos(x, y)
+        outline.Append(p.x, p.y)
+    board.Add(zone)
+
+
 def clear_frame(board):
     for item in list(board.GetDrawings()):
         if item.GetLayer() in (pcbnew.Edge_Cuts, pcbnew.F_SilkS, pcbnew.B_SilkS):
@@ -269,6 +289,9 @@ def apply_frame(board, plan):
     for z in frame.get("pours", []):
         for layer in z["layers"]:
             add_pour(board, z["net"], layer, z["region"], z.get("priority", 0))
+    for k in plan.get("keepouts", []):
+        if k.get("copper"):
+            add_copper_keepout(board, k, k.get("layers"))
 
 
 def fill_zones(board):
@@ -386,7 +409,6 @@ def body_box(fp):
 
 
 def export_components(board, plan, out):
-    heights = plan.get("heights", {})
     comps = []
     for fp in board.Footprints():
         bb = body_box(fp)
@@ -400,7 +422,7 @@ def export_components(board, plan, out):
             "rot": fp.GetOrientation().AsDegrees(),
             "side": "back" if fp.IsFlipped() else "front",
             "tht": any(pad.GetDrillSize().x > 0 for pad in fp.Pads()),
-            "height": heights.get(fp.GetReference(), heights.get("default", 1.2)),
+            "height": placer.part_height(plan, fp.GetReference(), str(fp.GetFPID().GetLibItemName())),
             "pads": [[round(pcbnew.ToMM(pad.GetPosition().x), 3), round(-pcbnew.ToMM(pad.GetPosition().y), 3), pad.GetNumber()]
                      for pad in fp.Pads() if pad.GetNumber() and pad.GetNumber() != "MP"],
             "bbox": {"x0": round(pcbnew.ToMM(bb.GetLeft()), 3), "x1": round(pcbnew.ToMM(bb.GetRight()), 3),

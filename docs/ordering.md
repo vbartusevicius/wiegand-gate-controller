@@ -8,9 +8,10 @@ Upload from `hardware/releases/v1/main/`:
 
 1. **Gerbers:** `main_gerbers.zip` (4-layer `1.6 mm` FR-4, `74.0 x 54.0 mm`).
 2. **SMT Assembly BOM & CPL:** `main_bom_jlc.csv` and `main_cpl_jlc.csv`.
-   - Every JLC-assembled part in `main_bom_jlc.csv` is verified against JLCPCB/EasyEDA pad geometry and pin names (`hardware/product/jlc_reference.json`).
+   - Select **JLCPCB Standard PCBA (double-sided)** — `v1` places ~55 small SMT parts on `B.Cu`, so single-sided Economic PCBA is not eligible.
+   - Every JLC-assembled part in `main_bom_jlc.csv` is verified against JLCPCB/EasyEDA pad geometry and pin names (`hardware/product/jlc_reference.json`), with live stock recorded in `main_assembly_check.csv`.
    - All passives are `0805` or `1206` for easy rework.
-   - WAGO 2086 SMD push-in terminals `J2A`–`J5` (`2086-1203` / `2086-1204`) are SMT-assembled by JLCPCB (`C3309626`, `C3309718`).
+   - WAGO 2086 SMD push-in terminals `J2A`–`J5` (`2086-1203` / `2086-1204`) are SMT-assembled by JLCPCB (`C3309626`, `C3309718`). Confirm in-cart stock for `C3309626`, `C3309718`, and `C2870609` (`TCA9534DWR`) before checkout.
 
 ## 2. Hand-Fit & Off-Board Parts (`order_elsewhere.csv` / `assembly_parts.csv`)
 
@@ -19,7 +20,7 @@ Order separately and solder/assemble after PCB arrival:
 | Qty | Part | MPN / Source | Notes |
 | :---: | :--- | :--- | :--- |
 | 1 | WAGO 2086 2-pole 3.5 mm SMD push-in terminal block | `2086-1202/700-000/997-604` (Digi-Key `2946-2086-1202/700-000/997-604CT-ND` / Mouser) | Hand-solder onto `J1` |
-| 1 | Seeed Studio XIAO ESP32-C6 (Pre-Soldered) | `102010636` (Digi-Key `1597-102010636-ND` / Mouser / Seeed) | Plugs into `U3` sockets |
+| 1 | Seeed Studio XIAO ESP32-C6 (Pre-Soldered) | `102010636` (**Mouser** / **Seeed Studio** direct — avoid Digi-Key when backordered) | Plugs into `U3` sockets |
 | 2 | Samtec 1x7 2.54 mm female header (`5.08 mm` tall) | `CES-107-02-G-S` (Mouser `200-CES10702GS` / Digi-Key) | Hand-solder onto `U3` |
 | 1 | External 2.4 GHz U.FL adhesive flex antenna *(optional, recommended)* | Molex `1461530100` (`100 mm`, LCSC `C152350` / Digi-Key `WM12218-ND`) or `1461530200` (`200 mm`) | Plugs into XIAO U.FL jack; coax exits via `ANT` enclosure slot to stick outside metal gate boxes |
 | 4 | M3 x 12 socket head screws + M3 hex nuts | DIN 912 / DIN 934 stainless | Secures lid to base corner ears |
