@@ -1,74 +1,91 @@
 # Commercial unit-economics ledger for Wiegand Gate Controller (v1)
-# All figures marked (est.) until refreshed by /hardware-product-os:bom-cost-down or live quotes.
+# Reconciled 2026-12-03 against product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03.md.
+# Figures marked (est.) until live JLCPCB Standard PCBA + Mouser/JLC3DP checkout quotes land.
 currency: EUR
 vat_rate_lt: 0.21
 last_updated: "2026-12-03"
-confidence: estimated
+confidence: gate_reviewed_estimate
 
 bom_snapshot:
   source_files:
     - "hardware/releases/v1/main/main_bom_jlc.csv"
+    - "hardware/releases/v1/main/main_cpl_jlc.csv"
     - "docs/ordering.md"
+    - "product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03.md"
   boards_per_unit: 1
-  smt_unique_lines: 45
-  hand_fit_items: 5 # WAGO J1, XIAO ESP32-C6, 2x Samtec 1x7 headers, optional U.FL antenna, 4x M3 fasteners
-  enclosure_process: "JLC3DP MJF PA12 or ASA (qty 5-50); evaluate off-the-shelf IP65 + CNC plate at qty 100+"
+  smt_unique_lines: 41 # 45 BOM rows across 41 unique LCSC parts (~55 bottom-side placements -> Standard double-sided PCBA)
+  jlc_extended_unique_parts: 30 # $90 (~EUR 83)/order feeder fees (31 in jlc_reference.json incl. off-board)
+  jlc_pcba_tier: "Standard PCBA (double-sided mandatory for v1; ~EUR 25-30 base setup)"
+  hand_fit_items: 5 # WAGO J1, XIAO ESP32-C6 (Mouser $6.38 / Seeed), 2x Samtec CES-107-02-G-S, optional Molex U.FL, 4x M3
+  enclosure_process: "JLC3DP ASA (EUR 7-10) or MJF PA12 (EUR 14-18) at qty 5-50; off-the-shelf IP65 + CNC plate at qty 100+"
 
-target_retail_ex_vat_eur: 79.00 # ~EUR 95.59 incl. 21% LT VAT (est.)
+target_retail_ex_vat_eur: 89.00 # Raised from EUR 79 -> EUR 89 ex-VAT (~EUR 107.69 incl. 21% LT VAT) to clear >=55% P3 GM gate; still below Remootio 3 / ismartgate / C3-100
+baseline_retail_ex_vat_eur: 79.00 # Original baseline (fails >=55% qty_100 GM without v2 cost-down)
 target_channel: "Direct EU + Tindie / Home Assistant community"
 platform_fee_pct: 8.0 # Tindie 5% + Stripe ~3% (est.)
 
 fixed_nre_est_eur:
-  evt_dvt_prototypes: 450
-  precompliance_and_docs: 800
-  accredited_emc_red_optional: 3500
+  evt_dvt_prototypes: 550 # Reconciled qty-5 EVT outlay EUR 480-550
+  precompliance_and_docs: 1050 # Pre-compliance EMC/RF scan + EOL jig + LT WEEE registration
+  accredited_emc_red_and_en18031: 4500 # Accredited RED (both antennas) + EMC + EN 18031-1/-2 gap work (total EU NRE ~EUR 5,100-6,000)
 
 tiers:
   qty_5:
-    pcb_smt_parts_eur: 22.00 # (est.)
-    jlc_setup_and_feeders_amortized_eur: 16.00 # (est. ~25 Extended parts amortized over 5u)
-    hand_fit_parts_eur: 13.50 # XIAO ~6.50, WAGO J1 ~1.50, headers ~2.50, U.FL ~2.50, M3 ~0.50 (est.)
-    enclosure_eur: 14.00 # JLC3DP PA12 (est.)
-    packaging_and_freight_eur: 6.50 # (est.)
+    pcb_smt_parts_eur: 23.00 # Bare 4L PCB + SMT components (est.)
+    jlc_setup_and_feeders_amortized_eur: 22.00 # Standard double-sided setup + ~EUR 83 Extended feeders / 5u (est.)
+    hand_fit_parts_eur: 15.50 # XIAO EUR 6.20, 2x Samtec EUR 4.20, WAGO J1 EUR 1.80, U.FL EUR 2.80, M3 EUR 0.50 (est.)
+    enclosure_eur: 11.00 # JLC3DP ASA (~EUR 9-12) or PA12 (~EUR 15-18) (est.)
+    packaging_and_freight_eur: 7.50 # (est.)
     assembly_and_test_labor_eur: 10.00 # 20 min @ EUR 30/hr (est.)
-    yield_scrap_eur: 4.00 # ~5% (est.)
-    landed_cogs_eur: 86.00
-    gross_margin_pct: -8.9 # EVT batch is R&D, not profit
+    yield_scrap_eur: 4.50 # ~5% (est.)
+    landed_cogs_eur: 93.50 # EVT is R&D, total cash outlay ~EUR 480-550
+    gross_margin_pct: -5.1
 
   qty_25:
-    pcb_smt_parts_eur: 17.50 # (est.)
-    jlc_setup_and_feeders_amortized_eur: 4.00 # (est.)
-    hand_fit_parts_eur: 11.50 # (est.)
-    enclosure_eur: 9.50 # (est.)
-    packaging_and_freight_eur: 4.50 # (est.)
-    assembly_and_test_labor_eur: 7.50 # 15 min @ EUR 30/hr (est.)
-    yield_scrap_eur: 2.50 # (est.)
-    landed_cogs_eur: 57.00
-    gross_margin_pct: 27.8 # Needs Extended-part cleanup + enclosure optimization
+    pcb_smt_parts_eur: 18.00 # (est.)
+    jlc_setup_and_feeders_amortized_eur: 4.60 # Standard setup + Extended feeders / 25u (est.)
+    hand_fit_parts_eur: 13.50 # (est.)
+    enclosure_eur: 9.00 # JLC3DP ASA batch (est.)
+    packaging_and_freight_eur: 5.00 # (est.)
+    assembly_and_test_labor_eur: 7.50 # 15 min (est.)
+    yield_scrap_eur: 2.90 # (est.)
+    landed_cogs_eur: 60.50
+    gross_margin_pct: 32.0 # At EUR 89 ex-VAT (23.4% at EUR 79)
 
   qty_50:
-    pcb_smt_parts_eur: 15.00 # (est.)
-    jlc_setup_and_feeders_amortized_eur: 2.20 # (est.)
-    hand_fit_parts_eur: 10.50 # (est.)
+    pcb_smt_parts_eur: 15.50 # (est.)
+    jlc_setup_and_feeders_amortized_eur: 2.40 # (est.)
+    hand_fit_parts_eur: 12.00 # (est.)
     enclosure_eur: 7.50 # (est.)
-    packaging_and_freight_eur: 3.80 # (est.)
-    assembly_and_test_labor_eur: 6.00 # 12 min @ EUR 30/hr (est.)
+    packaging_and_freight_eur: 4.20 # (est.)
+    assembly_and_test_labor_eur: 6.00 # 12 min (est.)
+    yield_scrap_eur: 2.40 # (est.)
+    landed_cogs_eur: 50.00
+    gross_margin_pct: 43.8 # At EUR 89 ex-VAT (36.7% at EUR 79)
+
+  qty_100:
+    pcb_smt_parts_eur: 13.80 # (est. v1 architecture + Basic-library passive cleanup)
+    jlc_setup_and_feeders_amortized_eur: 1.10 # (est. after cutting ~14 Extended passives)
+    hand_fit_parts_eur: 10.50 # (est.)
+    enclosure_eur: 6.20 # (est. ASA or off-the-shelf IP65 + CNC plate)
+    packaging_and_freight_eur: 3.40 # (est.)
+    assembly_and_test_labor_eur: 4.50 # 9 min w/ EOL fixture (est.)
     yield_scrap_eur: 2.00 # (est.)
-    landed_cogs_eur: 47.00
-    gross_margin_pct: 40.5 # Below 55% target -> run /bom-cost-down before qty 50
+    landed_cogs_eur: 41.50 # v1 ~EUR 41.50 (53.4% GM @ EUR 89; ~EUR 30 / 66% GM with v2 bare ESP32-C6-MINI-1)
+    gross_margin_pct: 53.4 # Borderline at v1 -> v2 single-sided/bare-C6 clears >=55% easily even at EUR 79
 
   qty_500:
-    pcb_smt_parts_eur: 11.50 # (est. with bare ESP32-C6-MINI-1 instead of socketed XIAO)
-    jlc_setup_and_feeders_amortized_eur: 0.40 # (est.)
-    hand_fit_parts_eur: 2.50 # (est. only U.FL + screws after full SMT migration)
-    enclosure_eur: 3.50 # (est. off-the-shelf IP65 or soft-tooled enclosure)
+    pcb_smt_parts_eur: 11.80 # (est. v2 bare ESP32-C6-MINI-1 SMT + Basic passives)
+    jlc_setup_and_feeders_amortized_eur: 0.30 # (est.)
+    hand_fit_parts_eur: 3.00 # Only optional U.FL + M3 screws (est.)
+    enclosure_eur: 3.80 # Off-the-shelf IP65 or soft-tooled shell (est.)
     packaging_and_freight_eur: 2.50 # (est.)
-    assembly_and_test_labor_eur: 2.50 # 5 min w/ EOL jig (est.)
-    yield_scrap_eur: 1.10 # (est.)
-    landed_cogs_eur: 24.00
-    gross_margin_pct: 69.6 # Strong direct & distributor margin
+    assembly_and_test_labor_eur: 2.50 # 5 min w/ pogo EOL jig (est.)
+    yield_scrap_eur: 1.20 # (est.)
+    landed_cogs_eur: 25.10
+    gross_margin_pct: 71.8 # At EUR 89 ex-VAT (68.2% at EUR 79)
 
 cost_down_levers:
-  - "Consolidate Extended passives/discretes to JLCPCB Basic library (cuts setup fees & qty-5/25 cost)"
-  - "Replace socketed XIAO ESP32-C6 + Samtec headers + hand-soldered WAGO J1 with bare ESP32-C6-MINI-1 SMT at qty >= 50 (saves ~EUR 6/unit parts + ~10 min hand labor)"
-  - "Benchmark off-the-shelf IP65/DIN enclosure + CNC faceplate vs JLC3DP PA12 at qty >= 50"
+  - "Consolidate ~14 Extended passives/discretes to JLCPCB Basic library (saves ~EUR 39/order immediately on v1.1)"
+  - "v2 volume respin: replace socketed XIAO ESP32-C6 + Samtec headers + hand-soldered WAGO J1 with bare ESP32-C6-MINI-1 SMT and single-sided Economic PCBA (cuts qty_100 COGS from ~EUR 41.50 -> ~EUR 30, clearing >=60% GM)"
+  - "Use JLC3DP ASA instead of PA12 for EVT/pilot (EUR 7-10 vs EUR 14-18) and benchmark off-the-shelf IP65 + CNC faceplate at qty >= 100"

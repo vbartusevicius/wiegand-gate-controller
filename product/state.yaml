@@ -82,5 +82,13 @@ reviews:
       supply_chain: CONDITIONAL-FIX
       compliance: "GO (P2-EVT) / CONDITIONAL-FIX (P4-Sales)"
       finance: MARGIN_RISK
-orders: []
+orders:
+  - date: "2026-12-03"
+    qty: 5
+    status: GATED_DRAFT
+    file: "product/orders/order-5u-2026-12-03-draft.md"
+compliance_dossiers:
+  - "product/compliance/dossier-2026-12-03.md"
+bench_plans:
+  - "bench/bringup-v1.md"
 bench_results: []
