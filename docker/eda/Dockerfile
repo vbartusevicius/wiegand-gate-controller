@@ -8,7 +8,7 @@ USER root
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-       python3-pip python3-venv curl ca-certificates \
+       kicad-packages3d python3-pip python3-venv curl ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 FROM ubuntu:24.04 AS base-arm64

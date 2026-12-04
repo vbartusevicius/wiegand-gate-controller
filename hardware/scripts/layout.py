@@ -761,6 +761,10 @@ if __name__ == "__main__":
         errs = [v for v in drc_violations(stored_board_path(name), build_dir(name) / "smooth_drc.json") if v["severity"] == "error"]
         if left or errs:
             sys.exit(f"{name}: smooth verification failed: {len(errs)} DRC errors, {left} unrouted")
+    elif command == "components":
+        plan = load_plan(name)
+        b = pcbnew.LoadBoard(str(stored_board_path(name)))
+        export_components(b, plan, build_dir(name) / f"components_{name}.json")
     elif command == "unroute":
         plan = load_plan(name)
         b = current_board(name, plan)

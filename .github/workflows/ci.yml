@@ -69,7 +69,7 @@ jobs:
       - name: Generate netlists, verify PCB/JLC release & run hardware tests
         run: |
           docker compose --profile hardware run --rm -T -e JLC_LIVE=0 eda \
-            "python3 hardware/scripts/gen_circuits.py && python3 hardware/scripts/release.py v1 && python3 -m pytest hardware/tests -q -p no:cacheprovider"
+            "python3 hardware/scripts/gen_circuits.py && python3 hardware/scripts/layout.py main components && python3 hardware/scripts/release.py v1 && python3 -m pytest hardware/tests -q -p no:cacheprovider"
       - name: Upload PCB + JLC artifacts
         uses: actions/upload-artifact@v4
         with:
