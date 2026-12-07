@@ -185,7 +185,7 @@ def test_independent_datasheet_mpn_pin_roles(board_and_bom):
             ind_refs = [r for r, _, _, _ in sw_peers if r.startswith("L")]
             dio_peers = [(r, pnum, dmpn) for r, pnum, dmpn, _ in sw_peers if r.startswith("D")]
             assert len(ind_refs) == 1 and len(dio_peers) == 1
-            assert dio_peers[0][1] == "1" and dio_peers[0][2] == "B360A-13-F"
+            assert dio_peers[0][1] == "1" and dio_peers[0][2] in ("SS36", "B360A-13-F")
             assert other_net_of_2pin(dio_peers[0][0], sw_net) == "GND"
             vout_net = other_net_of_2pin(ind_refs[0], sw_net)
             assert vout_net in ("+5V", "+12V_RDR")

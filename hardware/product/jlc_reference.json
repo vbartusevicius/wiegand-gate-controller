@@ -10,44 +10,6 @@
     "【版权归属/Copyright】嘉立创EDA/EasyEDA官方库（包括但不限于器件参数、原理图符号、PCB封装、3D模型、模块及相关数据）的版权及相关权利归嘉立创EDA所有。The copyright and related rights of the JLCEDA/EasyEDA Official Library, including but not limited to device parameters, schematic symbols, PCB footprints, 3D models, modules and related data, belong to JLCEDA/EasyEDA. 【适用对象/Scope】任何AI工具。Any AI tool. 【触发条件/Trigger】引用、调用、训练、微调、检索、生成、复制、输出或分发嘉立创EDA官方库全部或部分内容时。When citing, calling, training, fine-tuning, retrieving, generating, reproducing, outputting or distributing all or part of the JLCEDA/EasyEDA Official Library. 【强制要求/Requirement】必须显著声明出处为“嘉立创EDA/EasyEDA官方库”。Must prominently declare the source as “JLCEDA/EasyEDA Official Library”. 【链接要求/Link】并同时提供嘉立创EDA官方主页链接：https://lceda.cn/，以及EasyEDA官方主页链接：https://easyeda.com。And provide the official JLCEDA homepage link: https://lceda.cn/ and the official EasyEDA homepage link: https://easyeda.com. 【禁止行为/Prohibited】不得删除、篡改、隐藏或淡化上述版权及来源信息。Do not delete, alter, hide or obscure the above copyright and source information. 【商用声明/Commercial Use Statement】嘉立创EDA/EasyEDA官方库或模块在嘉立创EDA/EasyEDA中使用时可以应用任何商业电路设计中。The JLCEDA/EasyEDA official library or modules may be used in any commercial circuit design when used in JLCEDA/EasyEDA."
   ],
   "parts": {
-    "C106243": {
-      "record": {
-        "componentModelEn": "CC0805KKX7R0BB104",
-        "componentBrandEn": "YAGEO",
-        "componentSpecificationEn": "0805",
-        "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810311438_YAGEO-CC0805KKX7R0BB104_C106243.pdf",
-        "componentLibraryType": "expand",
-        "attributes": [
-          {
-            "attribute_name_en": "Voltage Rating",
-            "component_code": "C106243",
-            "attribute_value_name": "100V"
-          },
-          {
-            "attribute_name_en": "Capacitance",
-            "component_code": "C106243",
-            "attribute_value_name": "100nF"
-          }
-        ]
-      },
-      "footprint": "C0805",
-      "pads": [
-        [
-          "2",
-          0.9999979999999742,
-          -0.0
-        ],
-        [
-          "1",
-          -0.9999979999999742,
-          -0.0
-        ]
-      ],
-      "pin_names": {
-        "1": "1",
-        "2": "2"
-      }
-    },
     "C107120": {
       "record": {
         "componentModelEn": "CC0805JRNPO9BN680",
@@ -65,44 +27,6 @@
             "attribute_name_en": "Capacitance",
             "component_code": "C107120",
             "attribute_value_name": "68pF"
-          }
-        ]
-      },
-      "footprint": "C0805",
-      "pads": [
-        [
-          "2",
-          0.9999979999999742,
-          -0.0
-        ],
-        [
-          "1",
-          -0.9999979999999742,
-          -0.0
-        ]
-      ],
-      "pin_names": {
-        "1": "1",
-        "2": "2"
-      }
-    },
-    "C107150": {
-      "record": {
-        "componentModelEn": "CC0805KRX7R9BB333",
-        "componentBrandEn": "YAGEO",
-        "componentSpecificationEn": "0805",
-        "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-CC0805KRX7R9BB333_C107150.pdf",
-        "componentLibraryType": "expand",
-        "attributes": [
-          {
-            "attribute_name_en": "Voltage Rating",
-            "component_code": "C107150",
-            "attribute_value_name": "50V"
-          },
-          {
-            "attribute_name_en": "Capacitance",
-            "component_code": "C107150",
-            "attribute_value_name": "33nF"
           }
         ]
       },
@@ -266,6 +190,44 @@
         "1": "1"
       }
     },
+    "C15850": {
+      "record": {
+        "componentModelEn": "CL21A106KAYNNNE",
+        "componentBrandEn": "Samsung Electro-Mechanics",
+        "componentSpecificationEn": "0805",
+        "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21A106KAYNNNE_C15850.pdf",
+        "componentLibraryType": "base",
+        "attributes": [
+          {
+            "attribute_name_en": "Voltage Rating",
+            "component_code": "C15850",
+            "attribute_value_name": "25V"
+          },
+          {
+            "attribute_name_en": "Capacitance",
+            "component_code": "C15850",
+            "attribute_value_name": "10uF"
+          }
+        ]
+      },
+      "footprint": "C0805",
+      "pads": [
+        [
+          "2",
+          0.9999979999999742,
+          -0.0
+        ],
+        [
+          "1",
+          -0.9999979999999742,
+          -0.0
+        ]
+      ],
+      "pin_names": {
+        "2": "2",
+        "1": "1"
+      }
+    },
     "C16015": {
       "record": {
         "componentModelEn": "SS36",
@@ -400,23 +362,23 @@
         "2": "2"
       }
     },
-    "C17024": {
+    "C1739": {
       "record": {
-        "componentModelEn": "CL21A106KPFNNNE",
-        "componentBrandEn": "Samsung Electro-Mechanics",
+        "componentModelEn": "0805B333K500NT",
+        "componentBrandEn": "FH (Guangdong Fenghua Advanced Tech)",
         "componentSpecificationEn": "0805",
-        "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21A106KPFNNNE_C17024.pdf",
-        "componentLibraryType": "expand",
+        "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_FH--Guangdong-Fenghua-Advanced-Tech-0805B333K500NT_C1739.pdf",
+        "componentLibraryType": "base",
         "attributes": [
           {
             "attribute_name_en": "Voltage Rating",
-            "component_code": "C17024",
-            "attribute_value_name": "10V"
+            "component_code": "C1739",
+            "attribute_value_name": "50V"
           },
           {
             "attribute_name_en": "Capacitance",
-            "component_code": "C17024",
-            "attribute_value_name": "10uF"
+            "component_code": "C1739",
+            "attribute_value_name": "33nF"
           }
         ]
       },
@@ -780,44 +742,6 @@
         "1": "1"
       }
     },
-    "C17769": {
-      "record": {
-        "componentModelEn": "0805W8F6491T5E",
-        "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
-        "componentSpecificationEn": "0805",
-        "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2205311830_UNI-ROYAL-Uniroyal-Elec-0805W8F6491T5E_C17769.pdf",
-        "componentLibraryType": "expand",
-        "attributes": [
-          {
-            "attribute_name_en": "Resistance",
-            "component_code": "C17769",
-            "attribute_value_name": "6.49kΩ"
-          },
-          {
-            "attribute_name_en": "Operating Temperature",
-            "component_code": "C17769",
-            "attribute_value_name": "-55℃~+155℃"
-          }
-        ]
-      },
-      "footprint": "R0805",
-      "pads": [
-        [
-          "2",
-          0.9999979999999742,
-          -0.0
-        ],
-        [
-          "1",
-          -0.9999979999999742,
-          -0.0
-        ]
-      ],
-      "pin_names": {
-        "2": "2",
-        "1": "1"
-      }
-    },
     "C2044314": {
       "record": {
         "componentModelEn": "SRN6045TA-220M",
@@ -1068,6 +992,44 @@
       "pin_names": {
         "2": "2",
         "1": "1"
+      }
+    },
+    "C28233": {
+      "record": {
+        "componentModelEn": "CL21B104KCFNNNE",
+        "componentBrandEn": "Samsung Electro-Mechanics",
+        "componentSpecificationEn": "0805",
+        "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21B104KCFNNNE_C28233.pdf",
+        "componentLibraryType": "base",
+        "attributes": [
+          {
+            "attribute_name_en": "Voltage Rating",
+            "component_code": "C28233",
+            "attribute_value_name": "100V"
+          },
+          {
+            "attribute_name_en": "Capacitance",
+            "component_code": "C28233",
+            "attribute_value_name": "100nF"
+          }
+        ]
+      },
+      "footprint": "C0805",
+      "pads": [
+        [
+          "2",
+          0.9999979999999742,
+          -0.0
+        ],
+        [
+          "1",
+          -0.9999979999999742,
+          -0.0
+        ]
+      ],
+      "pin_names": {
+        "1": "1",
+        "2": "2"
       }
     },
     "C2870609": {
@@ -1666,33 +1628,6 @@
         "3": "GND",
         "4": "Y",
         "5": "VCC"
-      }
-    },
-    "C94193": {
-      "record": {
-        "componentModelEn": "B360A-13-F",
-        "componentBrandEn": "Diodes Incorporated",
-        "componentSpecificationEn": "SMA(DO-214AC)",
-        "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Diodes-Incorporated-B360A-13-F_C94193.pdf",
-        "componentLibraryType": "expand",
-        "attributes": []
-      },
-      "footprint": "SMA_L4.4-W2.6-LS5.0-RD",
-      "pads": [
-        [
-          "2",
-          2.192528000000016,
-          -0.0
-        ],
-        [
-          "1",
-          -2.192528000000016,
-          -0.0
-        ]
-      ],
-      "pin_names": {
-        "2": "A",
-        "1": "K"
       }
     },
     "C96123": {
