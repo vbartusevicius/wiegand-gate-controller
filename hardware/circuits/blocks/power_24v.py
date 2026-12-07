@@ -13,16 +13,16 @@ L_SWPA6045 = "Inductor_SMD:L_Sunlord_SWPA6045S"
 
 RAILS = {
     5.0: {
-        "l": ("8.2uH", "ANR6045T8R2M", "C7427168", "APV", "Isat 3.96 A, Irms 2.64 A"),
+        "l": ("22uH", "SRN6045TA-220M", "C2044314", "Bourns", "Isat 3.3 A, Irms 2.3 A (unified L1/L2)"),
         "cout": "47u 10V",
-        "c5": ("33n 50V", "f_z = 90 Hz"),
-        "fb": ("53k6", "10k2"),
+        "c5": ("33n 50V", "f_z = 95 Hz"),
+        "fb": ("27k", "5k1"),
     },
     12.0: {
-        "l": ("22uH", "SRN6045TA-220M", "C2044314", "Bourns", "Isat 3.3 A, Irms 2.3 A"),
+        "l": ("22uH", "SRN6045TA-220M", "C2044314", "Bourns", "Isat 3.3 A, Irms 2.3 A (unified L1/L2)"),
         "cout": "22u 25V",
-        "c5": ("18n 50V", "f_z = 165 Hz"),
-        "fb": ("140k", "10k"),
+        "c5": ("22n 50V", "f_z = 142 Hz"),
+        "fb": ("47k", "3k3"),
     },
 }
 
@@ -99,7 +99,7 @@ def tps54360(name, vin, vout, gnd, u, l_ref, d_ref, c_refs, r_refs, volts):
         (cfg["cout"], vout, gnd, "TPS54360 VOUT cap 2", C1206),
         ("100n 50V", vout, gnd, "TPS54360 VOUT HF decoupling", C0805),
         (c5_val, cc, gnd, f"TPS54360 C5 ({c5_note})", C0805),
-        ("68p C0G 50V", comp, gnd, "TPS54360 C8 pole cap", C0805),
+        ("47p C0G 50V", comp, gnd, "TPS54360 C8 pole cap", C0805),
     )
     for ref, (val, a, b, source_txt, fp) in zip(c_refs, caps):
         c = cap(val, f"{source_txt} [{name}]", ref, fp)
@@ -108,12 +108,12 @@ def tps54360(name, vin, vout, gnd, u, l_ref, d_ref, c_refs, r_refs, volts):
 
     fb_top, fb_bot = cfg["fb"]
     ress = (
-        ("511k", vin, en, "TPS54360 UVLO top (8.0 V start)"),
-        ("82k5", en, gnd, "TPS54360 UVLO bottom"),
+        ("200k", vin, en, "TPS54360 UVLO top (200k/33k Basic -> ~8.5 V start, OFF at 6.5 V)"),
+        ("33k", en, gnd, "TPS54360 UVLO bottom"),
         (fb_top, vout, fb, f"TPS54360 FB top ({volts:g} V)"),
         (fb_bot, fb, gnd, "TPS54360 FB bottom"),
-        ("130k", rt, gnd, "TPS54360 RT (743 kHz)"),
-        ("53k6", comp, cc, "TPS54360 R4 compensation"),
+        ("150k", rt, gnd, "TPS54360 RT (~610 kHz)"),
+        ("68k", comp, cc, "TPS54360 R4 compensation (Basic)"),
     )
     for ref, (val, a, b, source_txt) in zip(r_refs, ress):
         r = res(val, f"{source_txt} [{name}]", ref)

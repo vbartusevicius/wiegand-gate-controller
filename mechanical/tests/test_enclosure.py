@@ -31,8 +31,8 @@ def test_enclosure_solids_and_dimensions():
 def test_print_plate_meshes_valid():
     base = cq.importers.importStep(str(BUILD / "base.step"))
     bb = base.val().BoundingBox()
-    assert 78.0 < bb.xlen <= 98.0
-    assert 58.0 < bb.ylen <= 60.0
+    assert 90.0 < bb.xlen <= 112.0
+    assert 62.0 < bb.ylen <= 66.0
     assert 14.0 <= bb.zlen <= 16.0
     lid = cq.importers.importStep(str(BUILD / "lid.step"))
     lbb = lid.val().BoundingBox()

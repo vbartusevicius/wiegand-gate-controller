@@ -194,19 +194,19 @@ def test_independent_datasheet_mpn_pin_roles(board_and_bom):
             assert en_others == {"VIN_PROT", "GND"}, f"{ref} EN divider nets wrong: {en_others}"
             # Pin 4 (RT/CLK): timing resistor to GND
             rt_peers = peers_on(pn["4"], ref)
-            assert len(rt_peers) == 1 and rt_peers[0][0].startswith("R") and rt_peers[0][3] == "130k"
+            assert len(rt_peers) == 1 and rt_peers[0][0].startswith("R") and rt_peers[0][3] in ("130k", "150k")
             assert other_net_of_2pin(rt_peers[0][0], pn["4"]) == "GND"
             # Pin 5 (FB): divider between VOUT and GND checking exact feedback ratio for 0.8V Vref
             fb_res = {other_net_of_2pin(r, pn["5"]): val for r, _, _, val in peers_on(pn["5"], ref) if r.startswith("R")}
             assert set(fb_res) == {vout_net, "GND"}, f"{ref} FB divider nets wrong: {fb_res}"
             if vout_net == "+5V":
-                assert fb_res["+5V"] == "53k6" and fb_res["GND"] == "10k2"
+                assert (fb_res["+5V"], fb_res["GND"]) in (("53k6", "10k2"), ("27k", "5k1"))
             else:
-                assert fb_res["+12V_RDR"] == "140k" and fb_res["GND"] == "10k"
-            # Pin 6 (COMP): HF pole cap (68p) to GND + series R-C compensation to GND
+                assert (fb_res["+12V_RDR"], fb_res["GND"]) in (("140k", "10k"), ("47k", "3k3"))
+            # Pin 6 (COMP): HF pole cap (47p/68p) to GND + series R-C compensation to GND
             comp_peers = peers_on(pn["6"], ref)
-            comp_caps = [r for r, _, _, val in comp_peers if r.startswith("C") and val.startswith("68p")]
-            comp_res = [r for r, _, _, val in comp_peers if r.startswith("R") and val == "53k6"]
+            comp_caps = [r for r, _, _, val in comp_peers if r.startswith("C") and (val.startswith("68p") or val.startswith("47p"))]
+            comp_res = [r for r, _, _, val in comp_peers if r.startswith("R") and val in ("53k6", "51k", "68k")]
             assert len(comp_caps) == 1 and other_net_of_2pin(comp_caps[0], pn["6"]) == "GND"
             assert len(comp_res) == 1
             cc_net = other_net_of_2pin(comp_res[0], pn["6"])

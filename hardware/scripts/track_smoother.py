@@ -671,7 +671,7 @@ def smooth_board_tracks(
             drill_x = pcbnew.ToMM(pad.GetDrillSize().x)
             drill_y = pcbnew.ToMM(pad.GetDrillSize().y)
             is_circ = pad.GetShape() == pcbnew.PAD_SHAPE_CIRCLE
-            if nc == 0 and drill_x > 0:
+            if nc == 0 and drill_x > 0 and not any(pad.IsOnLayer(lyr) for lyr in cu_layers):
                 r = 0.5 * max(drill_x, drill_y)
                 poly = Point(cx, cy).buffer(r) if is_circ else _item_poly_mm(pad, pcbnew.F_Cu)
                 bbox = (cx - r, cy - r, cx + r, cy + r) if is_circ else (poly.bounds if poly else (cx - r, cy - r, cx + r, cy + r))

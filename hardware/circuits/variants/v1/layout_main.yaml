@@ -1,5 +1,5 @@
 frame:
-  size: { x: 74.0, y: 54.0 }
+  size: { x: 88.0, y: 60.0 }
   copper_layers: 4
   thickness: 1.6
   min_drill: 0.2
@@ -12,14 +12,14 @@ frame:
   domains: [SELV-MAIN]
   domain_regions:
     SELV-MAIN:
-      - { x0: 0.0, y0: 0.0, x1: 74.0, y1: 54.0 }
+      - { x0: 0.0, y0: 0.0, x1: 88.0, y1: 60.0 }
   isolators: []
   power_nets: [VIN_RAW, VIN_FUSED, VIN_PROT, +5V, +5V_XIAO, +12V_RDR, +12V_RDR_OUT, 5V_SW, 12V_SW, R1_COM, R1_NO, R1_NC, R2_COM, R2_NO, R2_NC]
   power_track_width: 0.35
   power_clearance: 0.25
   signal_track_width: 0.2
   pours:
-    - { net: GND, layers: [In1.Cu], region: { x0: 0.5, y0: 0.5, x1: 73.5, y1: 53.5 } }
+    - { net: GND, layers: [In1.Cu], region: { x0: 0.5, y0: 0.5, x1: 87.5, y1: 59.5 } }
   silk_labels:
     - { text: "VIN+",  x: 3.75,  y: 14.3, layer: F.SilkS }
     - { text: "GND",   x: 7.25,  y: 14.3, layer: F.SilkS }
@@ -29,20 +29,20 @@ frame:
     - { text: "D1",    x: 23.70, y: 14.3, layer: F.SilkS }
     - { text: "LED",   x: 27.20, y: 14.3, layer: F.SilkS }
     - { text: "BEEP",  x: 30.70, y: 14.3, layer: F.SilkS }
-    - { text: "R1X",   x: 3.70,  y: 38.9, layer: F.SilkS }
-    - { text: "R1O",   x: 7.20,  y: 38.9, layer: F.SilkS }
-    - { text: "R1C",   x: 10.70, y: 38.9, layer: F.SilkS }
-    - { text: "R2X",   x: 15.30, y: 38.9, layer: F.SilkS }
-    - { text: "R2O",   x: 18.80, y: 38.9, layer: F.SilkS }
-    - { text: "R2C",   x: 22.30, y: 38.9, layer: F.SilkS }
-    - { text: "IN2-",  x: 27.75, y: 38.9, layer: F.SilkS }
-    - { text: "IN2+",  x: 31.25, y: 38.9, layer: F.SilkS }
-    - { text: "IN1-",  x: 34.75, y: 38.9, layer: F.SilkS }
-    - { text: "IN1+",  x: 38.25, y: 38.9, layer: F.SilkS }
-    - { text: "GND",   x: 43.75, y: 38.9, layer: F.SilkS }
-    - { text: "+12",   x: 47.25, y: 38.9, layer: F.SilkS }
-    - { text: "IN3-",  x: 50.75, y: 38.9, layer: F.SilkS }
-    - { text: "IN3+",  x: 54.25, y: 38.9, layer: F.SilkS }
+    - { text: "R1X",   x: 3.70,  y: 44.9, layer: F.SilkS }
+    - { text: "R1O",   x: 7.20,  y: 44.9, layer: F.SilkS }
+    - { text: "R1C",   x: 10.70, y: 44.9, layer: F.SilkS }
+    - { text: "R2X",   x: 15.30, y: 44.9, layer: F.SilkS }
+    - { text: "R2O",   x: 18.80, y: 44.9, layer: F.SilkS }
+    - { text: "R2C",   x: 22.30, y: 44.9, layer: F.SilkS }
+    - { text: "IN2-",  x: 27.75, y: 44.9, layer: F.SilkS }
+    - { text: "IN2+",  x: 31.25, y: 44.9, layer: F.SilkS }
+    - { text: "IN1-",  x: 34.75, y: 44.9, layer: F.SilkS }
+    - { text: "IN1+",  x: 38.25, y: 44.9, layer: F.SilkS }
+    - { text: "GND",   x: 43.75, y: 44.9, layer: F.SilkS }
+    - { text: "+12",   x: 47.25, y: 44.9, layer: F.SilkS }
+    - { text: "IN3-",  x: 50.75, y: 44.9, layer: F.SilkS }
+    - { text: "IN3+",  x: 54.25, y: 44.9, layer: F.SilkS }
     - { text: "RST",   x: 41.5,  y: 2.0,  layer: F.SilkS }
     - { text: "NET",   x: 52.0,  y: 1.5,  layer: F.SilkS }
     - { text: "GATE",  x: 64.0,  y: 1.5,  layer: F.SilkS }
@@ -96,20 +96,20 @@ anchors:
   SW1: { x: 41.5, y: 6.2,  rot: 0,   side: front }
   D6:  { x: 52.0, y: 6.2,  rot: 180, side: front }
   D7:  { x: 64.0, y: 6.2,  rot: 180, side: front }
-  J3A: { x: 7.2,  y: 46.5, rot: 180, side: front }
-  J3B: { x: 18.8, y: 46.5, rot: 180, side: front }
-  J4:  { x: 33.0, y: 46.5, rot: 180, side: front }
-  J5:  { x: 49.0, y: 46.5, rot: 180, side: front }
+  J3A: { x: 7.2,  y: 52.5, rot: 180, side: front }
+  J3B: { x: 18.8, y: 52.5, rot: 180, side: front }
+  J4:  { x: 33.0, y: 52.5, rot: 180, side: front }
+  J5:  { x: 49.0, y: 52.5, rot: 180, side: front }
   U3:  { x: 12.5, y: 27.0, rot: 90,  side: front }
 
 # 3D enclosure PCB support ledges, lid hold-down pins, button spring-tab pocket & XIAO RF antenna clearance
 keepouts:
   - { name: base_ledge_bl, side: back,  x0: 0.0,  y0: 13.0, x1: 3.5,  y1: 17.0 }
-  - { name: base_ledge_tl, side: back,  x0: 0.0,  y0: 37.0, x1: 3.5,  y1: 41.0 }
-  - { name: base_ledge_br, side: back,  x0: 70.5, y0: 2.0,  x1: 74.0, y1: 6.0 }
-  - { name: base_ledge_mr, side: back,  x0: 70.5, y0: 24.0, x1: 74.0, y1: 28.0 }
-  - { name: lid_pin_tl,    side: front, x0: 0.0,  y0: 37.2, x1: 2.8,  y1: 40.2 }
-  - { name: lid_pin_br,    side: front, x0: 70.4, y0: 2.2,  x1: 74.0, y1: 5.8 }
+  - { name: base_ledge_tl, side: back,  x0: 0.0,  y0: 43.0, x1: 3.5,  y1: 47.0 }
+  - { name: base_ledge_br, side: back,  x0: 84.5, y0: 2.0,  x1: 88.0, y1: 6.0 }
+  - { name: base_ledge_mr, side: back,  x0: 84.5, y0: 27.0, x1: 88.0, y1: 31.0 }
+  - { name: lid_pin_tl,    side: front, x0: 0.0,  y0: 43.2, x1: 2.8,  y1: 46.2 }
+  - { name: lid_pin_br,    side: front, x0: 84.4, y0: 2.2,  x1: 88.0, y1: 5.8 }
   - { name: ui_strip,      side: front, x0: 36.8, y0: 0.0,  x1: 68.5, y1: 8.9 }
   - { name: xiao_ant,      side: both, copper: true, x0: 21.5, y0: 21.0, x1: 23.7, y1: 33.0 }
 
@@ -118,23 +118,23 @@ placement:
   edge_margin: 0.75
   front_max_height: 18.5
   back_max_height: 2.7
-  stage1_time_s: 35.0
-  stage2_time_s: 22.0
+  stage1_time_s: 60.0
+  stage2_time_s: 45.0
   front_refs: [K1, K2]
-  front_blocks: [power_in, wiegand_pwr, buck_5v, buck_12v]
+  front_blocks: [power_in, wiegand_pwr, buck_5v, buck_12v, mcu, mcu_power, vin_sense, rgb_leds, expander, wiegand_data, wiegand_fb, relays, opto_inputs]
   allowed_rotations:
     K1: [90, 270]
     K2: [90, 270]
   ref_regions:
-    K1: { x0: 23.8, x1: 42.0 }
-    K2: { x0: 23.8, x1: 42.0 }
-    U1: { x0: 43.0, x1: 66.5, y0: 12.5, y1: 30.0 }
-    U2: { x0: 43.0, x1: 66.5, y0: 26.5, y1: 46.0 }
+    K1: { x0: 24.0, x1: 58.0, y0: 15.0, y1: 45.0 }
+    K2: { x0: 24.0, x1: 58.0, y0: 15.0, y1: 45.0 }
+    U1: { x0: 50.0, x1: 86.0, y0: 10.0, y1: 48.0 }
+    U2: { x0: 50.0, x1: 86.0, y0: 10.0, y1: 55.0 }
   block_regions:
-    power_in:    { x0: 38.5 }
-    wiegand_pwr: { x0: 38.5 }
-    buck_5v:     { x0: 38.5 }
-    buck_12v:    { x0: 38.5 }
+    power_in:    { x0: 45.0 }
+    wiegand_pwr: { x0: 45.0 }
+    buck_5v:     { x0: 45.0 }
+    buck_12v:    { x0: 45.0 }
   decoupling_parents:
     C1: D1
     C8: D8

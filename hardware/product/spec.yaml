@@ -14,8 +14,8 @@ product:
 active_variant: v1
 
 envelope:
-  outer_width: 80.0
-  outer_depth: 60.0
+  outer_width: 94.0
+  outer_depth: 66.0
   outer_height: 29.5
   wall: 2.0
   min_clearance_to_pcb: 0.4
@@ -36,7 +36,7 @@ boards:
   main:
     plane: horizontal-xy
     thickness: 1.6
-    max_outline: { width: 74.0, height: 54.0 }
+    max_outline: { width: 88.0, height: 60.0 }
     domains:
       SELV-MAIN: all
 

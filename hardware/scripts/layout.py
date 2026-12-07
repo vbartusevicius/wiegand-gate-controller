@@ -592,6 +592,13 @@ def export_dsn(board_name):
     for track in list(board.GetTracks()):
         if not track.IsLocked():
             board.RemoveNative(track)
+    # Assign unique temporary nets to unconnected pads so FastRoute respects their 0.20 mm clearance
+    for fp in board.Footprints():
+        for pad in fp.Pads():
+            if not pad.GetNetname():
+                nc_net = pcbnew.NETINFO_ITEM(board, f"__NC_{fp.GetReference()}_{pad.GetNumber()}")
+                board.Add(nc_net)
+                pad.SetNet(nc_net)
     routable = build_dir(board_name) / f"{board_name}.routable.kicad_pcb"
     board.Save(str(routable))
     write_rules(board, plan, routable)
