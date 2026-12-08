@@ -1,6 +1,19 @@
 (() => {
   const byId = (id) => document.getElementById(id);
-  const state = { users: [], lastUnknown: null, activeTab: "overview", config: null };
+  const state = {
+    users: [],
+    lastUnknown: null,
+    activeTab: "overview",
+    config: null,
+    status: null,
+    events: [],
+    eventFilter: "all",
+    eventLimit: 20,
+    eventsHash: "",
+    resetArmed: false,
+    resetTimer: null,
+    toastTimer: null,
+  };
 
   const MODE_LABELS = {
     gate_dual: "Dual-Relay Gate",
@@ -14,6 +27,16 @@
     dual_limit: "Dual Limits (IN1/IN2)",
     roger_b70: "Blinking Status + Confirm",
     timer_fallback: "Timer Estimate",
+  };
+
+  const STATE_LABELS = {
+    closed: "Closed",
+    open: "Open",
+    opening: "Opening",
+    closing: "Closing",
+    partially_open: "Partially Open",
+    fault: "Sensor Fault",
+    unknown: "Unknown",
   };
 
   const MODE_HINTS = {
@@ -30,6 +53,11 @@
     timer_fallback: "No position switches; estimates Open/Closed from Full Travel Time.",
   };
 
+  const ICON_SUN = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"/></svg>`;
+  const ICON_MOON = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>`;
+  const ICON_OK = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>`;
+  const ICON_X = `<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`;
+
   const FLOW_SCENARIOS = [
     {
       id: "auto_close",
@@ -37,17 +65,19 @@
       desc: "Card pulses R1 to open; gate/door auto-closes by its own timer or strike.",
       apply: { mode: "door", r1: 800, r2: 600, hold: false },
       match: (r) => r.mode === "door" && !r.hold,
-      svg: `<svg viewBox="0 0 180 64" fill="none">
-        <rect x="2" y="14" width="40" height="34" rx="5" stroke="#3b82f6" stroke-width="1.5" fill="#171f27"/>
-        <text x="22" y="35" text-anchor="middle" fill="#e8eef4" font-size="10.5" font-weight="600" font-family="sans-serif">CARD</text>
-        <path d="M42 31 H58" stroke="#22c55e" stroke-width="1.8"/>
-        <polygon points="57,27 63,31 57,35" fill="#22c55e"/>
-        <rect x="64" y="14" width="56" height="34" rx="5" stroke="#22c55e" stroke-width="1.5" fill="#171f27"/>
-        <text x="92" y="29" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="600" font-family="sans-serif">R1 PULSE</text>
-        <text x="92" y="42" text-anchor="middle" fill="#8fa1b3" font-size="9.5" font-family="sans-serif">OPEN</text>
-        <path d="M122 22 C148 4, 174 12, 174 31 C174 50, 148 58, 124 42" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="3 2"/>
-        <text x="148" y="29" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-weight="600" font-family="sans-serif">AUTO</text>
-        <text x="148" y="41" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="600" font-family="sans-serif">CLOSE</text>
+      svg: `<svg viewBox="0 0 280 96" fill="none">
+        <rect x="6" y="20" width="64" height="56" rx="7" class="sv-box-sel"/>
+        <text x="38" y="45" text-anchor="middle" class="sv-ink" font-size="13" font-weight="700">CARD</text>
+        <text x="38" y="63" text-anchor="middle" class="sv-muted" font-size="10.5">SCAN</text>
+        <path d="M70 48 H94" class="sv-line-ok" stroke-width="2.2"/>
+        <polygon points="92,42 101,48 92,54" class="sv-ok"/>
+        <rect x="102" y="20" width="84" height="56" rx="7" class="sv-box-ok"/>
+        <text x="144" y="45" text-anchor="middle" class="sv-ok" font-size="13" font-weight="700">R1 PULSE</text>
+        <text x="144" y="63" text-anchor="middle" class="sv-muted" font-size="10.5">OPEN / UNLOCK</text>
+        <path d="M188 30 C230 6, 270 18, 270 48 C270 78, 230 90, 192 66" class="sv-line-warn" stroke-width="2" stroke-dasharray="4 3"/>
+        <polygon points="196,62 187,64 192,72" class="sv-warn"/>
+        <text x="230" y="45" text-anchor="middle" class="sv-warn" font-size="12.5" font-weight="700">AUTO</text>
+        <text x="230" y="62" text-anchor="middle" class="sv-warn" font-size="11.5" font-weight="700">CLOSE</text>
       </svg>`,
     },
     {
@@ -56,21 +86,23 @@
       desc: "1st card read pulses R1 (Open); 2nd card read pulses R2 (Close).",
       apply: { mode: "gate_dual", r1: 600, r2: 600, hold: false },
       match: (r) => r.mode === "gate_dual" && !r.hold,
-      svg: `<svg viewBox="0 0 180 64" fill="none">
-        <rect x="2" y="5" width="46" height="23" rx="4" stroke="#3b82f6" stroke-width="1.4" fill="#171f27"/>
-        <text x="25" y="20" text-anchor="middle" fill="#e8eef4" font-size="9.5" font-weight="600" font-family="sans-serif">CARD 1</text>
-        <path d="M48 16 H64" stroke="#22c55e" stroke-width="1.6"/>
-        <rect x="65" y="5" width="58" height="23" rx="4" stroke="#22c55e" stroke-width="1.4" fill="#171f27"/>
-        <text x="94" y="20" text-anchor="middle" fill="#22c55e" font-size="9.5" font-weight="600" font-family="sans-serif">R1 OPEN</text>
-        <rect x="2" y="36" width="46" height="23" rx="4" stroke="#3b82f6" stroke-width="1.4" fill="#171f27"/>
-        <text x="25" y="51" text-anchor="middle" fill="#e8eef4" font-size="9.5" font-weight="600" font-family="sans-serif">CARD 2</text>
-        <path d="M48 47 H64" stroke="#f59e0b" stroke-width="1.6"/>
-        <rect x="65" y="36" width="58" height="23" rx="4" stroke="#f59e0b" stroke-width="1.4" fill="#171f27"/>
-        <text x="94" y="51" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-weight="600" font-family="sans-serif">R2 CLOSE</text>
-        <rect x="133" y="10" width="45" height="44" rx="5" stroke="#8fa1b3" stroke-width="1.4" fill="#171f27"/>
-        <path d="M123 16 H133 M123 47 H133" stroke="#8fa1b3" stroke-width="1.4"/>
-        <text x="155" y="29" text-anchor="middle" fill="#e8eef4" font-size="10" font-weight="600" font-family="sans-serif">GATE</text>
-        <text x="155" y="42" text-anchor="middle" fill="#8fa1b3" font-size="8.5" font-family="sans-serif">OPEN/CLS</text>
+      svg: `<svg viewBox="0 0 280 96" fill="none">
+        <rect x="6" y="8" width="68" height="34" rx="6" class="sv-box-sel"/>
+        <text x="40" y="30" text-anchor="middle" class="sv-ink" font-size="12.5" font-weight="700">1st SCAN</text>
+        <path d="M74 25 H96" class="sv-line-ok" stroke-width="2.2"/>
+        <polygon points="94,20 102,25 94,30" class="sv-ok"/>
+        <rect x="103" y="8" width="84" height="34" rx="6" class="sv-box-ok"/>
+        <text x="145" y="30" text-anchor="middle" class="sv-ok" font-size="12.5" font-weight="700">R1 OPEN</text>
+        <rect x="6" y="54" width="68" height="34" rx="6" class="sv-box-sel"/>
+        <text x="40" y="76" text-anchor="middle" class="sv-ink" font-size="12.5" font-weight="700">2nd SCAN</text>
+        <path d="M74 71 H96" class="sv-line-warn" stroke-width="2.2"/>
+        <polygon points="94,66 102,71 94,76" class="sv-warn"/>
+        <rect x="103" y="54" width="84" height="34" rx="6" class="sv-box-warn"/>
+        <text x="145" y="76" text-anchor="middle" class="sv-warn" font-size="12.5" font-weight="700">R2 CLOSE</text>
+        <path d="M187 25 H204 M187 71 H204" class="sv-line" stroke-width="1.8"/>
+        <rect x="204" y="14" width="70" height="68" rx="7" class="sv-box-muted"/>
+        <text x="239" y="45" text-anchor="middle" class="sv-ink" font-size="13" font-weight="700">GATE</text>
+        <text x="239" y="63" text-anchor="middle" class="sv-muted" font-size="10.5">AP / CH</text>
       </svg>`,
     },
     {
@@ -79,17 +111,19 @@
       desc: "Every card read pulses R1 to step the motor; R2 handles partial pedestrian pass.",
       apply: { mode: "gate_pulse", r1: 600, r2: 600, hold: false },
       match: (r) => r.mode === "gate_pulse" && !r.hold,
-      svg: `<svg viewBox="0 0 180 64" fill="none">
-        <rect x="2" y="15" width="42" height="32" rx="4" stroke="#3b82f6" stroke-width="1.4" fill="#171f27"/>
-        <text x="23" y="35" text-anchor="middle" fill="#e8eef4" font-size="10" font-weight="600" font-family="sans-serif">CARD</text>
-        <path d="M44 31 H57" stroke="#22c55e" stroke-width="1.6"/>
-        <rect x="58" y="15" width="34" height="32" rx="4" stroke="#22c55e" stroke-width="1.4" fill="#171f27"/>
-        <text x="75" y="35" text-anchor="middle" fill="#22c55e" font-size="11" font-weight="600" font-family="sans-serif">R1</text>
-        <path d="M92 31 H103" stroke="#8fa1b3" stroke-width="1.4"/>
-        <rect x="104" y="4" width="74" height="56" rx="5" stroke="#8fa1b3" stroke-width="1.3" fill="#171f27"/>
-        <text x="141" y="20" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="600" font-family="sans-serif">OPEN</text>
-        <text x="141" y="35" text-anchor="middle" fill="#3b82f6" font-size="10" font-weight="600" font-family="sans-serif">↓ STOP ↓</text>
-        <text x="141" y="50" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="600" font-family="sans-serif">CLOSE</text>
+      svg: `<svg viewBox="0 0 280 96" fill="none">
+        <rect x="6" y="22" width="64" height="52" rx="7" class="sv-box-sel"/>
+        <text x="38" y="46" text-anchor="middle" class="sv-ink" font-size="13" font-weight="700">CARD</text>
+        <text x="38" y="63" text-anchor="middle" class="sv-muted" font-size="10.5">EACH TAP</text>
+        <path d="M70 48 H92" class="sv-line-ok" stroke-width="2.2"/>
+        <polygon points="90,42 99,48 90,54" class="sv-ok"/>
+        <rect x="100" y="22" width="52" height="52" rx="7" class="sv-box-ok"/>
+        <text x="126" y="53" text-anchor="middle" class="sv-ok" font-size="15" font-weight="700">R1</text>
+        <path d="M152 48 H172" class="sv-line" stroke-width="2"/>
+        <rect x="172" y="6" width="102" height="84" rx="7" class="sv-box-muted"/>
+        <text x="223" y="30" text-anchor="middle" class="sv-ok" font-size="13" font-weight="700">1. OPEN</text>
+        <text x="223" y="53" text-anchor="middle" class="sv-sel" font-size="13" font-weight="700">2. STOP</text>
+        <text x="223" y="76" text-anchor="middle" class="sv-warn" font-size="13" font-weight="700">3. CLOSE</text>
       </svg>`,
     },
     {
@@ -98,15 +132,16 @@
       desc: "Open keeps R1 active (unlocked or held open) until Close is triggered.",
       apply: { mode: "door", r1: 3000, r2: 1000, hold: true },
       match: (r) => r.hold,
-      svg: `<svg viewBox="0 0 180 64" fill="none">
-        <rect x="2" y="16" width="52" height="34" rx="4" stroke="#22c55e" stroke-width="1.4" fill="#171f27"/>
-        <text x="28" y="31" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="600" font-family="sans-serif">OPEN</text>
-        <text x="28" y="44" text-anchor="middle" fill="#8fa1b3" font-size="9" font-family="sans-serif">R1 = ON</text>
-        <path d="M54 33 H122" stroke="#22c55e" stroke-width="2.6"/>
-        <text x="88" y="24" text-anchor="middle" fill="#e8eef4" font-size="9.5" font-weight="600" font-family="sans-serif">LATCHED</text>
-        <rect x="122" y="16" width="56" height="34" rx="4" stroke="#f59e0b" stroke-width="1.4" fill="#171f27"/>
-        <text x="150" y="31" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="600" font-family="sans-serif">CLOSE</text>
-        <text x="150" y="44" text-anchor="middle" fill="#8fa1b3" font-size="9" font-family="sans-serif">R1 = OFF</text>
+      svg: `<svg viewBox="0 0 280 96" fill="none">
+        <rect x="6" y="20" width="80" height="56" rx="7" class="sv-box-ok"/>
+        <text x="46" y="45" text-anchor="middle" class="sv-ok" font-size="13" font-weight="700">OPEN</text>
+        <text x="46" y="63" text-anchor="middle" class="sv-muted" font-size="11">R1 = ON</text>
+        <path d="M86 48 H192" class="sv-line-ok" stroke-width="3.2"/>
+        <text x="139" y="36" text-anchor="middle" class="sv-ink" font-size="12" font-weight="700">HELD LATCHED</text>
+        <text x="139" y="66" text-anchor="middle" class="sv-muted" font-size="10.5">stays ON</text>
+        <rect x="192" y="20" width="82" height="56" rx="7" class="sv-box-warn"/>
+        <text x="233" y="45" text-anchor="middle" class="sv-warn" font-size="13" font-weight="700">CLOSE</text>
+        <text x="233" y="63" text-anchor="middle" class="sv-muted" font-size="11">R1 = OFF</text>
       </svg>`,
     },
     {
@@ -115,15 +150,15 @@
       desc: "Primary users trigger R1 (Door 1); Pedestrian/Relay 2 users trigger R2 (Door 2).",
       apply: { mode: "dual_door", r1: 3000, r2: 3000, hold: false },
       match: (r) => r.mode === "dual_door" && !r.hold,
-      svg: `<svg viewBox="0 0 180 64" fill="none">
-        <rect x="2" y="14" width="52" height="36" rx="4" stroke="#3b82f6" stroke-width="1.4" fill="#171f27"/>
-        <text x="28" y="30" text-anchor="middle" fill="#e8eef4" font-size="10" font-weight="600" font-family="sans-serif">USER</text>
-        <text x="28" y="43" text-anchor="middle" fill="#8fa1b3" font-size="8.5" font-family="sans-serif">TARGET</text>
-        <path d="M54 25 L80 16 M54 39 L80 48" stroke="#8fa1b3" stroke-width="1.5"/>
-        <rect x="81" y="4" width="97" height="24" rx="4" stroke="#22c55e" stroke-width="1.4" fill="#171f27"/>
-        <text x="129" y="20" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="600" font-family="sans-serif">R1 → DOOR 1</text>
-        <rect x="81" y="36" width="97" height="24" rx="4" stroke="#3b82f6" stroke-width="1.4" fill="#171f27"/>
-        <text x="129" y="52" text-anchor="middle" fill="#3b82f6" font-size="10" font-weight="600" font-family="sans-serif">R2 → DOOR 2</text>
+      svg: `<svg viewBox="0 0 280 96" fill="none">
+        <rect x="6" y="20" width="80" height="56" rx="7" class="sv-box-sel"/>
+        <text x="46" y="45" text-anchor="middle" class="sv-ink" font-size="13" font-weight="700">USER</text>
+        <text x="46" y="63" text-anchor="middle" class="sv-muted" font-size="10.5">TARGET</text>
+        <path d="M86 38 L126 25 M86 58 L126 71" class="sv-line" stroke-width="2"/>
+        <rect x="128" y="8" width="146" height="34" rx="6" class="sv-box-ok"/>
+        <text x="201" y="30" text-anchor="middle" class="sv-ok" font-size="13" font-weight="700">R1 -> DOOR 1</text>
+        <rect x="128" y="54" width="146" height="34" rx="6" class="sv-box-sel"/>
+        <text x="201" y="76" text-anchor="middle" class="sv-sel" font-size="13" font-weight="700">R2 -> DOOR 2</text>
       </svg>`,
     },
   ];
@@ -134,12 +169,12 @@
       title: "1 Reed / Magnetic Contact",
       desc: "Closed when IN1 is active, Open otherwise.",
       svg: `<svg viewBox="0 0 180 64" fill="none">
-        <rect x="4" y="16" width="24" height="30" rx="3" stroke="#8fa1b3" stroke-width="1.4" fill="#171f27"/>
-        <rect x="36" y="21" width="14" height="20" rx="2" stroke="#22c55e" stroke-width="1.4" fill="#171f27"/>
-        <path d="M50 31 H82" stroke="#22c55e" stroke-width="1.8"/>
-        <rect x="83" y="12" width="94" height="38" rx="5" stroke="#3b82f6" stroke-width="1.4" fill="#171f27"/>
-        <text x="130" y="28" text-anchor="middle" fill="#e8eef4" font-size="10" font-weight="600" font-family="sans-serif">SENSORS IN1</text>
-        <text x="130" y="42" text-anchor="middle" fill="#22c55e" font-size="9.5" font-weight="600" font-family="sans-serif">ON = CLOSED</text>
+        <rect x="4" y="16" width="24" height="30" rx="3" class="sv-box-muted"/>
+        <rect x="36" y="21" width="14" height="20" rx="2" class="sv-box-ok"/>
+        <path d="M50 31 H82" class="sv-line-ok"/>
+        <rect x="83" y="12" width="94" height="38" rx="5" class="sv-box-sel"/>
+        <text x="130" y="28" text-anchor="middle" class="sv-ink" font-size="10" font-weight="700">SENSORS IN1</text>
+        <text x="130" y="42" text-anchor="middle" class="sv-ok" font-size="9.5" font-weight="700">ON = CLOSED</text>
       </svg>`,
     },
     {
@@ -147,14 +182,14 @@
       title: "2 Limit Switches",
       desc: "IN1 = Closed end-stop, IN2 = Open end-stop.",
       svg: `<svg viewBox="0 0 180 64" fill="none">
-        <rect x="2" y="7" width="54" height="22" rx="4" stroke="#22c55e" stroke-width="1.3" fill="#171f27"/>
-        <text x="29" y="22" text-anchor="middle" fill="#22c55e" font-size="9.5" font-weight="600" font-family="sans-serif">CLOSED</text>
-        <rect x="2" y="35" width="54" height="22" rx="4" stroke="#f59e0b" stroke-width="1.3" fill="#171f27"/>
-        <text x="29" y="50" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-weight="600" font-family="sans-serif">OPEN</text>
-        <path d="M56 18 H82 M56 46 H82" stroke="#8fa1b3" stroke-width="1.5"/>
-        <rect x="83" y="7" width="94" height="50" rx="5" stroke="#3b82f6" stroke-width="1.4" fill="#171f27"/>
-        <text x="130" y="26" text-anchor="middle" fill="#22c55e" font-size="10" font-weight="600" font-family="sans-serif">IN1 = Closed</text>
-        <text x="130" y="46" text-anchor="middle" fill="#f59e0b" font-size="10" font-weight="600" font-family="sans-serif">IN2 = Open</text>
+        <rect x="2" y="7" width="54" height="22" rx="4" class="sv-box-ok"/>
+        <text x="29" y="22" text-anchor="middle" class="sv-ok" font-size="9.5" font-weight="700">CLOSED</text>
+        <rect x="2" y="35" width="54" height="22" rx="4" class="sv-box-warn"/>
+        <text x="29" y="50" text-anchor="middle" class="sv-warn" font-size="9.5" font-weight="700">OPEN</text>
+        <path d="M56 18 H82 M56 46 H82" class="sv-line"/>
+        <rect x="83" y="7" width="94" height="50" rx="5" class="sv-box-sel"/>
+        <text x="130" y="26" text-anchor="middle" class="sv-ok" font-size="10" font-weight="700">IN1 = Closed</text>
+        <text x="130" y="46" text-anchor="middle" class="sv-warn" font-size="10" font-weight="700">IN2 = Open</text>
       </svg>`,
     },
     {
@@ -162,10 +197,10 @@
       title: "Blinking Status Output",
       desc: "IN1: 0V=Closed, Blink=Moving, 24V=Open.",
       svg: `<svg viewBox="0 0 180 64" fill="none">
-        <path d="M6 42 H38 V14 H52 V42 H66 V14 H80 V42 H94 V14 H172" stroke="#3b82f6" stroke-width="2"/>
-        <text x="24" y="57" text-anchor="middle" fill="#22c55e" font-size="9.5" font-weight="600" font-family="sans-serif">CLOSED</text>
-        <text x="78" y="57" text-anchor="middle" fill="#3b82f6" font-size="9.5" font-weight="600" font-family="sans-serif">MOVING</text>
-        <text x="142" y="57" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-weight="600" font-family="sans-serif">OPEN</text>
+        <path d="M6 42 H38 V14 H52 V42 H66 V14 H80 V42 H94 V14 H172" class="sv-line-sel"/>
+        <text x="24" y="57" text-anchor="middle" class="sv-ok" font-size="9.5" font-weight="700">CLOSED</text>
+        <text x="78" y="57" text-anchor="middle" class="sv-sel" font-size="9.5" font-weight="700">MOVING</text>
+        <text x="142" y="57" text-anchor="middle" class="sv-warn" font-size="9.5" font-weight="700">OPEN</text>
       </svg>`,
     },
     {
@@ -173,12 +208,12 @@
       title: "No Sensors (Timer)",
       desc: "Estimates Open/Closed using Travel Time.",
       svg: `<svg viewBox="0 0 180 64" fill="none">
-        <circle cx="34" cy="31" r="21" stroke="#3b82f6" stroke-width="1.7" fill="#171f27"/>
-        <path d="M34 17 V31 L45 37" stroke="#e8eef4" stroke-width="2" stroke-linecap="round"/>
-        <path d="M57 31 H79" stroke="#8fa1b3" stroke-width="1.6" stroke-dasharray="3 2"/>
-        <rect x="80" y="12" width="97" height="38" rx="5" stroke="#8fa1b3" stroke-width="1.3" fill="#171f27"/>
-        <text x="128" y="28" text-anchor="middle" fill="#e8eef4" font-size="10" font-weight="600" font-family="sans-serif">TRAVEL TIME</text>
-        <text x="128" y="42" text-anchor="middle" fill="#8fa1b3" font-size="9.5" font-family="sans-serif">ESTIMATED</text>
+        <circle cx="34" cy="31" r="21" class="sv-box-sel"/>
+        <path d="M34 17 V31 L45 37" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        <path d="M57 31 H79" class="sv-line" stroke-dasharray="3 2"/>
+        <rect x="80" y="12" width="97" height="38" rx="5" class="sv-box-muted"/>
+        <text x="128" y="28" text-anchor="middle" class="sv-ink" font-size="10" font-weight="700">TRAVEL TIME</text>
+        <text x="128" y="42" text-anchor="middle" class="sv-muted" font-size="9.5">ESTIMATED</text>
       </svg>`,
     },
   ];
@@ -191,16 +226,16 @@
       apply: { action: "toggle", cooldown: 0 },
       match: (rd) => rd.action === "toggle" && rd.cooldown === 0,
       svg: `<svg viewBox="0 0 180 64" fill="none">
-        <rect x="2" y="6" width="54" height="22" rx="4" stroke="#3b82f6" stroke-width="1.4" fill="#171f27"/>
-        <text x="29" y="21" text-anchor="middle" fill="#e8eef4" font-size="9.5" font-weight="600" font-family="sans-serif">TAP 1</text>
-        <path d="M56 17 H76" stroke="#22c55e" stroke-width="1.6"/>
-        <rect x="77" y="6" width="100" height="22" rx="4" stroke="#22c55e" stroke-width="1.4" fill="#171f27"/>
-        <text x="127" y="21" text-anchor="middle" fill="#22c55e" font-size="9.5" font-weight="600" font-family="sans-serif">OPEN IMMEDIATELY</text>
-        <rect x="2" y="36" width="54" height="22" rx="4" stroke="#3b82f6" stroke-width="1.4" fill="#171f27"/>
-        <text x="29" y="51" text-anchor="middle" fill="#e8eef4" font-size="9.5" font-weight="600" font-family="sans-serif">TAP 2</text>
-        <path d="M56 47 H76" stroke="#f59e0b" stroke-width="1.6"/>
-        <rect x="77" y="36" width="100" height="22" rx="4" stroke="#f59e0b" stroke-width="1.4" fill="#171f27"/>
-        <text x="127" y="51" text-anchor="middle" fill="#f59e0b" font-size="9.5" font-weight="600" font-family="sans-serif">CLOSE / STEP</text>
+        <rect x="2" y="6" width="54" height="22" rx="4" class="sv-box-sel"/>
+        <text x="29" y="21" text-anchor="middle" class="sv-ink" font-size="9.5" font-weight="700">TAP 1</text>
+        <path d="M56 17 H76" class="sv-line-ok"/>
+        <rect x="77" y="6" width="100" height="22" rx="4" class="sv-box-ok"/>
+        <text x="127" y="21" text-anchor="middle" class="sv-ok" font-size="9.5" font-weight="700">OPEN IMMEDIATELY</text>
+        <rect x="2" y="36" width="54" height="22" rx="4" class="sv-box-sel"/>
+        <text x="29" y="51" text-anchor="middle" class="sv-ink" font-size="9.5" font-weight="700">TAP 2</text>
+        <path d="M56 47 H76" class="sv-line-warn"/>
+        <rect x="77" y="36" width="100" height="22" rx="4" class="sv-box-warn"/>
+        <text x="127" y="51" text-anchor="middle" class="sv-warn" font-size="9.5" font-weight="700">CLOSE / STEP</text>
       </svg>`,
     },
     {
@@ -210,17 +245,17 @@
       apply: { action: "toggle", cooldown: 15000 },
       match: (rd) => rd.action === "toggle" && rd.cooldown > 0,
       svg: `<svg viewBox="0 0 180 64" fill="none">
-        <rect x="2" y="6" width="48" height="22" rx="4" stroke="#22c55e" stroke-width="1.4" fill="#171f27"/>
-        <text x="26" y="21" text-anchor="middle" fill="#22c55e" font-size="9.5" font-weight="600" font-family="sans-serif">SCAN 1</text>
-        <path d="M50 17 H64" stroke="#22c55e" stroke-width="1.6"/>
-        <rect x="65" y="6" width="54" height="22" rx="4" stroke="#22c55e" stroke-width="1.4" fill="#171f27"/>
-        <text x="92" y="21" text-anchor="middle" fill="#22c55e" font-size="9.5" font-weight="600" font-family="sans-serif">OPEN</text>
-        <rect x="125" y="6" width="53" height="22" rx="4" stroke="#f59e0b" stroke-width="1.3" fill="#171f27"/>
-        <text x="151" y="21" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="600" font-family="sans-serif">WAIT 15s</text>
-        <rect x="2" y="36" width="84" height="22" rx="4" stroke="#8fa1b3" stroke-width="1.3" stroke-dasharray="3 2" fill="#171f27"/>
-        <text x="44" y="51" text-anchor="middle" fill="#8fa1b3" font-size="9" font-weight="600" font-family="sans-serif">REPEAT → SKIP</text>
-        <rect x="94" y="36" width="84" height="22" rx="4" stroke="#f59e0b" stroke-width="1.4" fill="#171f27"/>
-        <text x="136" y="51" text-anchor="middle" fill="#f59e0b" font-size="9" font-weight="600" font-family="sans-serif">LATER → CLOSE</text>
+        <rect x="2" y="6" width="48" height="22" rx="4" class="sv-box-ok"/>
+        <text x="26" y="21" text-anchor="middle" class="sv-ok" font-size="9.5" font-weight="700">SCAN 1</text>
+        <path d="M50 17 H64" class="sv-line-ok"/>
+        <rect x="65" y="6" width="54" height="22" rx="4" class="sv-box-ok"/>
+        <text x="92" y="21" text-anchor="middle" class="sv-ok" font-size="9.5" font-weight="700">OPEN</text>
+        <rect x="125" y="6" width="53" height="22" rx="4" class="sv-box-warn"/>
+        <text x="151" y="21" text-anchor="middle" class="sv-warn" font-size="9" font-weight="700">WAIT 15s</text>
+        <rect x="2" y="36" width="84" height="22" rx="4" class="sv-box-muted" stroke-dasharray="3 2"/>
+        <text x="44" y="51" text-anchor="middle" class="sv-muted" font-size="9" font-weight="700">REPEAT -> SKIP</text>
+        <rect x="94" y="36" width="84" height="22" rx="4" class="sv-box-warn"/>
+        <text x="136" y="51" text-anchor="middle" class="sv-warn" font-size="9" font-weight="700">LATER -> CLOSE</text>
       </svg>`,
     },
     {
@@ -230,25 +265,71 @@
       apply: { action: "open_only", cooldown: 15000 },
       match: (rd) => rd.action === "open_only",
       svg: `<svg viewBox="0 0 180 64" fill="none">
-        <rect x="2" y="6" width="52" height="22" rx="4" stroke="#3b82f6" stroke-width="1.4" fill="#171f27"/>
-        <text x="28" y="21" text-anchor="middle" fill="#e8eef4" font-size="9.5" font-weight="600" font-family="sans-serif">UHF CAR</text>
-        <path d="M54 17 H69" stroke="#22c55e" stroke-width="1.6"/>
-        <rect x="70" y="6" width="56" height="22" rx="4" stroke="#22c55e" stroke-width="1.4" fill="#171f27"/>
-        <text x="98" y="21" text-anchor="middle" fill="#22c55e" font-size="9.5" font-weight="600" font-family="sans-serif">R1 OPEN</text>
-        <rect x="2" y="36" width="124" height="22" rx="4" stroke="#3b82f6" stroke-width="1.3" stroke-dasharray="3 2" fill="#171f27"/>
-        <text x="64" y="51" text-anchor="middle" fill="#8fa1b3" font-size="9" font-weight="600" font-family="sans-serif">IF OPEN → IGNORE</text>
-        <path d="M132 17 C163 10, 174 23, 174 34 C174 45, 163 56, 132 49" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="3 2"/>
-        <text x="155" y="31" text-anchor="middle" fill="#f59e0b" font-size="8.5" font-weight="600" font-family="sans-serif">AUTO</text>
-        <text x="155" y="42" text-anchor="middle" fill="#f59e0b" font-size="8.5" font-weight="600" font-family="sans-serif">CLOSE</text>
+        <rect x="2" y="6" width="52" height="22" rx="4" class="sv-box-sel"/>
+        <text x="28" y="21" text-anchor="middle" class="sv-ink" font-size="9.5" font-weight="700">UHF CAR</text>
+        <path d="M54 17 H69" class="sv-line-ok"/>
+        <rect x="70" y="6" width="56" height="22" rx="4" class="sv-box-ok"/>
+        <text x="98" y="21" text-anchor="middle" class="sv-ok" font-size="9.5" font-weight="700">R1 OPEN</text>
+        <rect x="2" y="36" width="124" height="22" rx="4" class="sv-box-sel" stroke-dasharray="3 2"/>
+        <text x="64" y="51" text-anchor="middle" class="sv-muted" font-size="9" font-weight="700">IF OPEN -> IGNORE</text>
+        <path d="M132 17 C163 10, 174 23, 174 34 C174 45, 163 56, 132 49" class="sv-line-warn" stroke-dasharray="3 2"/>
+        <text x="155" y="31" text-anchor="middle" class="sv-warn" font-size="8.5" font-weight="700">AUTO</text>
+        <text x="155" y="42" text-anchor="middle" class="sv-warn" font-size="8.5" font-weight="700">CLOSE</text>
       </svg>`,
     },
   ];
+
+  function esc(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function formatDuration(sec) {
+    const s = Math.max(0, Math.floor(Number(sec) || 0));
+    const d = Math.floor(s / 86400);
+    const h = Math.floor((s % 86400) / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    if (d > 0) return `${d}d ${h}h`;
+    if (h > 0) return `${h}h ${m}m`;
+    if (m > 0) return `${m}m ${r}s`;
+    return `${r}s`;
+  }
+
+  function formatRelativeTs(evTsMs) {
+    const upMs = state.status ? Number(state.status.uptime_s || 0) * 1000 : 0;
+    if (upMs > 0 && evTsMs <= upMs) {
+      const diffS = Math.max(0, Math.round((upMs - evTsMs) / 1000));
+      if (diffS < 60) return `${diffS}s ago`;
+      if (diffS < 3600) return `${Math.floor(diffS / 60)}m ago`;
+      return `${Math.floor(diffS / 3600)}h ago`;
+    }
+    return `${(evTsMs / 1000).toFixed(1)}s`;
+  }
+
+  function updateThemeButton() {
+    const t = document.documentElement.dataset.theme === "light" ? "light" : "dark";
+    const btn = byId("btn-theme");
+    btn.innerHTML = t === "light" ? ICON_MOON : ICON_SUN;
+    btn.title = t === "light" ? "Switch to Dark theme" : "Switch to Sunlight (Light) theme";
+  }
+
+  function toggleTheme() {
+    const next = document.documentElement.dataset.theme === "light" ? "dark" : "light";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("wgc_theme", next);
+    updateThemeButton();
+  }
 
   function notify(msg, isErr = false) {
     const el = byId("toast");
     el.textContent = msg;
     el.className = isErr ? "toast err" : "toast";
-    setTimeout(() => el.classList.add("hidden"), 4000);
+    clearTimeout(state.toastTimer);
+    state.toastTimer = setTimeout(() => el.classList.add("hidden"), 4500);
   }
 
   async function api(url, opts = {}) {
@@ -259,13 +340,23 @@
 
   function setPill(id, label, on) {
     const el = byId(id);
-    el.textContent = `${label}: ${on ? "ON" : "OFF"}`;
+    const span = el.querySelector("span");
+    if (span) span.textContent = `${label}: ${on ? "ON" : "OFF"}`;
+    else el.textContent = `${label}: ${on ? "ON" : "OFF"}`;
     el.className = on ? "pill on" : "pill";
+  }
+
+  function setCfgDirty(dirty) {
+    byId("cfg-dirty").classList.toggle("hidden", !dirty);
   }
 
   function switchTab(tab) {
     state.activeTab = tab;
-    document.querySelectorAll(".tab").forEach((b) => b.classList.toggle("active", b.dataset.tab === tab));
+    document.querySelectorAll(".tab").forEach((b) => {
+      const active = b.dataset.tab === tab;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", active ? "true" : "false");
+    });
     document.querySelectorAll(".panel").forEach((p) => p.classList.toggle("active", p.id === `tab-${tab}`));
     if (tab === "users") loadUsers();
     if (tab === "settings" || tab === "network") loadConfig();
@@ -275,13 +366,14 @@
     const isGate = mode === "gate_dual" || mode === "gate_pulse";
     const isDualDoor = mode === "dual_door";
     byId("ctl-title").textContent = isGate ? "Gate Control" : isDualDoor ? "Doors Control" : "Door Control";
-    byId("btn-act-open").textContent = isDualDoor ? "Door 1" : "Open";
-    byId("btn-act-close").textContent = "Close";
+    byId("ctl-subtitle").textContent = `${MODE_LABELS[mode] || mode} · ${SENSOR_LABELS[sensor] || sensor}`;
+    byId("btn-act-open").querySelector("span").textContent = isDualDoor ? "Door 1" : "Open";
+    byId("btn-act-close").querySelector("span").textContent = "Close";
     byId("btn-act-close").classList.toggle("hidden", isDualDoor);
     byId("btn-act-stop").classList.toggle("hidden", !isGate);
-    byId("btn-act-trigger").textContent = mode === "gate_pulse" ? "Step" : "Pulse";
+    byId("btn-act-trigger").querySelector("span").textContent = mode === "gate_pulse" ? "Step" : "Pulse";
     byId("btn-act-trigger").classList.toggle("hidden", isDualDoor);
-    byId("btn-act-ped").textContent = isDualDoor ? "Door 2" : isGate ? "Pedestrian" : "Aux (R2)";
+    byId("btn-act-ped").querySelector("span").textContent = isDualDoor ? "Door 2" : isGate ? "Pedestrian" : "Aux (R2)";
 
     const r1Lbl = mode === "gate_dual" ? "R1 Open" : mode === "gate_pulse" ? "R1 Step" : isDualDoor ? "R1 Door 1" : "R1 Lock";
     const r2Lbl = mode === "gate_dual" ? "R2 Close" : isDualDoor ? "R2 Door 2" : "R2 Ped/Aux";
@@ -307,6 +399,7 @@
         byId("c-r1-ms").value = sc.apply.r1;
         byId("c-r2-ms").value = sc.apply.r2;
         byId("c-r1-hold").checked = sc.apply.hold;
+        setCfgDirty(true);
         updateSettingsVisibility();
       });
     });
@@ -322,6 +415,7 @@
     sensHost.querySelectorAll("[data-sensor]").forEach((btn) => {
       btn.addEventListener("click", () => {
         byId("c-sensor-mode").value = btn.dataset.sensor;
+        setCfgDirty(true);
         updateSettingsVisibility();
       });
     });
@@ -340,6 +434,7 @@
         if (!sc) return;
         byId("c-card-action").value = sc.apply.action;
         byId("c-card-cooldown").value = sc.apply.cooldown;
+        setCfgDirty(true);
         updateSettingsVisibility();
       });
     });
@@ -347,45 +442,106 @@
 
   function renderLiveDiagram(rMode, sMode, r1Hold, in3En, in3Ped, cardAction, cooldownMs, wgBits) {
     const isOpenOnly = cardAction === "open_only";
-    const r1Txt = rMode === "gate_dual" ? (isOpenOnly ? "Open Motor (Card / UHF)" : "Open Motor (Pulse)") : rMode === "gate_pulse" ? "Step Motor (Open/Stop/Close)" : rMode === "dual_door" ? "Door 1 Lock" : r1Hold ? "Lock Output (Latched)" : "Lock Strike (Pulse)";
-    const r2Txt = rMode === "gate_dual" ? (isOpenOnly ? "Close Motor (Web / MQTT / Auto)" : "Close Motor (Pulse)") : rMode === "gate_pulse" ? "Pedestrian / Partial" : rMode === "dual_door" ? "Door 2 Lock" : "Aux Output";
-    const in1Txt = sMode === "single_reed" ? "Closed Contact" : sMode === "dual_limit" ? "Closed Limit" : sMode === "roger_b70" ? "Status (0V/Blink/24V)" : "Unused";
-    const in2Txt = sMode === "dual_limit" ? "Open Limit" : sMode === "roger_b70" ? "Confirm" : "Unused";
-    const in3Txt = !in3En ? "Disabled" : in3Ped ? "Exit Button -> Pedestrian (R2)" : "Exit Button -> Primary";
-    const wgModeTxt = `${wgBits === "0" ? "Auto bits" : wgBits + "-bit"} · ${isOpenOnly ? "Open-Only" : "Toggle"}${cooldownMs > 0 ? " · " + (cooldownMs / 1000).toFixed(0) + "s wait" : ""}`;
+    const r1Ms = Number(byId("c-r1-ms").value || 0);
+    const r2Ms = Number(byId("c-r2-ms").value || 0);
+    const r1Inv = byId("c-r1-inv").checked;
+    const r2Inv = byId("c-r2-inv").checked;
+    const in1Inv = byId("c-in1-inv").checked;
+    const in2Inv = byId("c-in2-inv").checked;
+    const in3Inv = byId("c-in3-inv").checked;
+    const corOpen = byId("c-cor-open").checked;
+    const blinkMs = Number(byId("c-sc-blink").value || 2200);
+    const keypadEn = byId("c-keypad-en").checked;
+    const g = state.status && state.status.gate ? state.status.gate : {};
+
+    const r1Fn = rMode === "gate_dual"
+      ? (isOpenOnly ? "Open Motor (Card / UHF)" : "Open Motor (AP)")
+      : rMode === "gate_pulse"
+        ? "Step Motor (Open / Stop / Close)"
+        : rMode === "dual_door"
+          ? "Door 1 Lock Output"
+          : r1Hold
+            ? "Latched Lock / Hold-Open"
+            : "Door Lock Strike";
+    const r1Meta = `${r1Hold ? "Latched until Close" : `${r1Ms} ms pulse`}${r1Inv ? " · Inverted" : ""} · <=30V DC SELV`;
+
+    const r2Fn = rMode === "gate_dual"
+      ? (isOpenOnly ? "Close Motor (Web / MQTT)" : "Close Motor (CH)")
+      : rMode === "gate_pulse"
+        ? "Pedestrian / Partial Open"
+        : rMode === "dual_door"
+          ? "Door 2 Lock Output"
+          : "Auxiliary Output";
+    const r2Meta = `${r2Ms} ms pulse${r2Inv ? " · Inverted" : ""} · <=30V DC SELV`;
+
+    const in1Fn = sMode === "single_reed"
+      ? "IN1: Closed Contact Switch"
+      : sMode === "dual_limit"
+        ? "IN1: Closed Limit · IN2: Open Limit"
+        : sMode === "roger_b70"
+          ? "IN1: Blinking +SC · IN2: COR Confirm"
+          : "No Sensors Wired (Timer Estimate)";
+    const in1Meta = sMode === "timer_fallback"
+      ? `Uses ${Math.round(Number(byId("c-travel-ms").value || 15000) / 1000)} s Full Travel Time`
+      : sMode === "roger_b70"
+        ? `0V Closed · Blink <${blinkMs} ms Moving · IN2=${corOpen ? "Open" : "Closed"}`
+        : `IN1 ${in1Inv ? "NC" : "NO"}${sMode === "dual_limit" ? ` · IN2 ${in2Inv ? "NC" : "NO"}` : ""}`;
+
+    const in3Fn = !in3En
+      ? "Exit Pushbutton Disabled"
+      : in3Ped
+        ? "Exit Button -> Pedestrian (R2)"
+        : "Exit Button -> Primary (R1)";
+    const in3Meta = !in3En ? "IN3 ignored · +12V aux rail available" : `IN3 ${in3Inv ? "NC" : "NO"} pushbutton · +12V aux rail`;
+
+    const wgFn = `${wgBits === "0" ? "Auto-Detect Bits" : `${wgBits}-bit Strict`} · ${isOpenOnly ? "Open-Only" : "Toggle"}`;
+    const wgMeta = `${cooldownMs > 0 ? `${Math.round(cooldownMs / 1000)} s anti-bounce` : "Instant repeat"} · ${keypadEn ? "Keypad PINs ON" : "Cards only"}`;
 
     byId("live-diagram").innerHTML = `
-      <svg viewBox="0 0 820 180" fill="none">
-        <rect x="8" y="12" width="200" height="156" rx="8" stroke="#3b82f6" stroke-width="1.6" fill="#171f27"/>
-        <text x="108" y="35" text-anchor="middle" fill="#e8eef4" font-size="13" font-weight="bold" font-family="sans-serif">WIEGAND READER</text>
-        <text x="108" y="57" text-anchor="middle" fill="#8fa1b3" font-size="11.5" font-family="sans-serif">WIEGAND: 12V · GND · D0 · D1</text>
-        <text x="108" y="76" text-anchor="middle" fill="#8fa1b3" font-size="11.5" font-family="sans-serif">LED · BEEP · PWR: V+ · GND</text>
-        <rect x="24" y="94" width="168" height="56" rx="6" stroke="#2a3744" fill="#0f1419"/>
-        <text x="108" y="118" text-anchor="middle" fill="#22c55e" font-size="12" font-weight="600" font-family="sans-serif">Card / UHF / PIN</text>
-        <text x="108" y="137" text-anchor="middle" fill="#8fa1b3" font-size="10.5" font-family="sans-serif">${wgModeTxt}</text>
-        <path d="M208 90 H248" stroke="#3b82f6" stroke-width="2"/>
+      <div class="term-row ok">
+        <div class="term-top">
+          <span class="term-name"><span class="term-led ${g.relay1 ? "live" : ""}"></span>RELAY 1</span>
+          <span class="term-pins mono">COM · NO · NC</span>
+        </div>
+        <div class="term-fn">${esc(r1Fn)}</div>
+        <div class="term-meta mono">${esc(r1Meta)}</div>
+      </div>
 
-        <rect x="248" y="12" width="236" height="156" rx="8" stroke="#22c55e" stroke-width="1.6" fill="#171f27"/>
-        <text x="366" y="35" text-anchor="middle" fill="#e8eef4" font-size="13" font-weight="bold" font-family="sans-serif">BOX TERMINALS</text>
-        <rect x="262" y="47" width="208" height="25" rx="4" fill="#1e2933"/>
-        <text x="366" y="64" text-anchor="middle" fill="#22c55e" font-size="11.5" font-weight="600" font-family="sans-serif">RELAY 1 (COM / NO / NC)</text>
-        <rect x="262" y="77" width="208" height="25" rx="4" fill="#1e2933"/>
-        <text x="366" y="94" text-anchor="middle" fill="#f59e0b" font-size="11.5" font-weight="600" font-family="sans-serif">RELAY 2 (COM / NO / NC)</text>
-        <rect x="262" y="107" width="208" height="25" rx="4" fill="#1e2933"/>
-        <text x="366" y="124" text-anchor="middle" fill="#3b82f6" font-size="11.5" font-weight="600" font-family="sans-serif">SENSORS (IN1+/- · IN2+/-)</text>
-        <rect x="262" y="137" width="208" height="25" rx="4" fill="#1e2933"/>
-        <text x="366" y="154" text-anchor="middle" fill="#8fa1b3" font-size="11.5" font-weight="600" font-family="sans-serif">EXIT / 12V (IN3+/- · +12V · GND)</text>
+      <div class="term-row warn">
+        <div class="term-top">
+          <span class="term-name"><span class="term-led ${g.relay2 ? "live" : ""}"></span>RELAY 2</span>
+          <span class="term-pins mono">COM · NO · NC</span>
+        </div>
+        <div class="term-fn">${esc(r2Fn)}</div>
+        <div class="term-meta mono">${esc(r2Meta)}</div>
+      </div>
 
-        <path d="M484 59 H524 M484 89 H524 M484 119 H524 M484 149 H524" stroke="#8fa1b3" stroke-width="1.8"/>
-        <rect x="524" y="47" width="286" height="25" rx="4" stroke="#22c55e" fill="#0f1419"/>
-        <text x="667" y="64" text-anchor="middle" fill="#e8eef4" font-size="11.5" font-weight="600" font-family="sans-serif">${r1Txt}</text>
-        <rect x="524" y="77" width="286" height="25" rx="4" stroke="#f59e0b" fill="#0f1419"/>
-        <text x="667" y="94" text-anchor="middle" fill="#e8eef4" font-size="11.5" font-weight="600" font-family="sans-serif">${r2Txt}</text>
-        <rect x="524" y="107" width="286" height="25" rx="4" stroke="#3b82f6" fill="#0f1419"/>
-        <text x="667" y="124" text-anchor="middle" fill="#e8eef4" font-size="11.5" font-weight="600" font-family="sans-serif">IN1: ${in1Txt}${sMode === "dual_limit" || sMode === "roger_b70" ? " · IN2: " + in2Txt : ""}</text>
-        <rect x="524" y="137" width="286" height="25" rx="4" stroke="#2a3744" fill="#0f1419"/>
-        <text x="667" y="154" text-anchor="middle" fill="${in3En ? "#e8eef4" : "#8fa1b3"}" font-size="11.5" font-weight="600" font-family="sans-serif">${in3Txt}</text>
-      </svg>`;
+      <div class="term-row sel ${sMode === "timer_fallback" ? "dim" : ""}">
+        <div class="term-top">
+          <span class="term-name"><span class="term-led ${g.in1 || g.in2 ? "live" : ""}"></span>SENSORS</span>
+          <span class="term-pins mono">IN1± · IN2±</span>
+        </div>
+        <div class="term-fn">${esc(in1Fn)}</div>
+        <div class="term-meta mono">${esc(in1Meta)}</div>
+      </div>
+
+      <div class="term-row ${in3En ? "accent" : "dim"}">
+        <div class="term-top">
+          <span class="term-name"><span class="term-led ${g.in3 ? "live" : ""}"></span>EXIT / 12V</span>
+          <span class="term-pins mono">IN3± · +12V · GND</span>
+        </div>
+        <div class="term-fn">${esc(in3Fn)}</div>
+        <div class="term-meta mono">${esc(in3Meta)}</div>
+      </div>
+
+      <div class="term-row sel">
+        <div class="term-top">
+          <span class="term-name"><span class="term-led live"></span>WIEGAND READER</span>
+          <span class="term-pins mono">12V · D0 · D1 · LED · BP</span>
+        </div>
+        <div class="term-fn">${esc(wgFn)}</div>
+        <div class="term-meta mono">${esc(wgMeta)}</div>
+      </div>`;
   }
 
   function updateSettingsVisibility() {
@@ -424,16 +580,58 @@
     renderLiveDiagram(rMode, sMode, r1Hold, in3En, in3Ped, cardAction, cooldownMs, wgBits);
   }
 
+  function updateFaultBanner(s) {
+    const issues = [];
+    if (s.gate && s.gate.state === "fault") issues.push("Gate sensor fault detected (check IN1/IN2 wiring or limit switches)");
+    const vin = Number(s.vin_v || 0);
+    if (vin > 0.5 && (vin < 9.0 || vin > 32.5)) issues.push(`Supply voltage ${vin.toFixed(2)} V outside 9–32 V DC spec`);
+    if (state.config && state.config.mqtt && state.config.mqtt.enabled && !s.network.mqtt_connected) {
+      issues.push("MQTT broker disconnected");
+    }
+    const bar = byId("fault-banner");
+    if (issues.length > 0) {
+      byId("fault-text").textContent = issues.join(" · ");
+      bar.classList.remove("hidden");
+    } else {
+      bar.classList.add("hidden");
+    }
+  }
+
   async function loadStatus() {
     try {
       const s = await api("/api/status");
+      state.status = s;
+      const gState = s.gate.state || "unknown";
+      const gLabel = STATE_LABELS[gState] || gState.replace(/_/g, " ");
+      const vin = Number(s.vin_v || 0);
+      const vinBad = vin > 0.5 && (vin < 9.0 || vin > 32.5);
+
       byId("hdr-name").textContent = s.device_name || "Wiegand Gate Controller";
-      byId("hdr-meta").textContent = `FW ${s.fw_version} · Up ${s.uptime_s}s · ${s.network.ip || "AP"}`;
-      byId("hdr-dot").className = s.network.wifi_connected ? "dot ok" : "dot";
+      byId("hdr-meta").textContent = `FW ${s.fw_version} · Up ${formatDuration(s.uptime_s)} · ${s.network.ip || "AP"}`;
+
+      const dot = byId("hdr-dot");
+      dot.className = gState === "fault" || vinBad ? "dot bad" : s.network.wifi_connected ? "dot ok" : "dot";
+
+      const hdrState = byId("hdr-state");
+      hdrState.textContent = gLabel;
+      hdrState.className = `state-pill ${gState}`;
 
       const badge = byId("gate-badge");
-      badge.textContent = (s.gate.state || "unknown").replace("_", " ");
-      badge.className = `badge ${s.gate.state || "unknown"}`;
+      badge.textContent = gLabel;
+      badge.className = `badge ${gState}`;
+
+      const vinTxt = `${vin.toFixed(2)} V`;
+      const hdrVinWarn = byId("hdr-vin-warn");
+      if (vinBad) {
+        hdrVinWarn.textContent = `VIN ${vinTxt}`;
+        hdrVinWarn.classList.remove("hidden");
+      } else {
+        hdrVinWarn.classList.add("hidden");
+      }
+
+      byId("hero-link").textContent = s.network.ap_mode
+        ? "AP Setup Portal"
+        : `Wi-Fi ${s.network.rssi} dBm · MQTT ${s.network.mqtt_connected ? "OK" : "Offline"}`;
 
       const lbl = adaptOverviewToMode(s.gate.mode, s.gate.sensor_mode);
       setPill("io-r1", lbl.r1Lbl, s.gate.relay1);
@@ -442,17 +640,25 @@
       setPill("io-in2", lbl.in2Lbl, s.gate.in2);
       setPill("io-in3", lbl.in3Lbl, s.gate.in3);
 
+      byId("st-uptime").textContent = `Up ${formatDuration(s.uptime_s)}`;
       byId("st-mode").textContent = MODE_LABELS[s.gate.mode] || s.gate.mode;
       byId("st-sensor").textContent = SENSOR_LABELS[s.gate.sensor_mode] || s.gate.sensor_mode;
-      byId("st-vin").textContent = `${Number(s.vin_v || 0).toFixed(2)} V`;
+      const stVin = byId("st-vin");
+      stVin.textContent = vinTxt;
+      stVin.className = vinBad ? "mono bad" : "mono";
+
       const antLbl = s.network.antenna === "external" ? "External U.FL" : "Internal PCB";
       byId("st-wifi").textContent = s.network.ap_mode
         ? `AP Setup (192.168.4.1 · ${antLbl})`
         : s.network.wifi_connected
           ? `${s.network.ip} (${s.network.rssi} dBm · ${antLbl})`
           : `Disconnected (${antLbl})`;
-      byId("st-mqtt").textContent = s.network.mqtt_connected ? "Connected" : "Offline";
+      const stMqtt = byId("st-mqtt");
+      stMqtt.textContent = s.network.mqtt_connected ? "Connected" : "Offline";
+      stMqtt.className = s.network.mqtt_connected ? "ok" : "bad";
       byId("st-users").textContent = String(s.users_count || 0);
+
+      updateFaultBanner(s);
 
       const unk = s.last_unknown;
       const banner = byId("learn-banner");
@@ -465,21 +671,75 @@
         state.lastUnknown = null;
         banner.classList.add("hidden");
       }
+
+      if (state.activeTab === "settings" && state.config) {
+        updateSettingsVisibility();
+      }
     } catch (err) {
       notify(`Status error: ${err.message}`, true);
     }
   }
 
+  function renderEvents() {
+    const flt = state.eventFilter;
+    const lim = state.eventLimit;
+    const filtered = state.events.filter((ev) => {
+      const t = String(ev.type || "").toLowerCase();
+      const src = String(ev.source || "").toLowerCase();
+      if (flt === "scans") return src === "wiegand" || src === "keypad";
+      if (flt === "granted") return t === "granted";
+      if (flt === "denied") return t === "denied";
+      return true;
+    });
+    const shown = filtered.slice(0, lim);
+    byId("events-count").textContent = `${shown.length}/${filtered.length}`;
+
+    const tbody = byId("events-body");
+    tbody.innerHTML = "";
+    if (!shown.length) {
+      tbody.innerHTML = `<tr><td colspan="5" class="muted">No matching events recorded yet.</td></tr>`;
+      return;
+    }
+    for (const ev of shown) {
+      const typeLower = String(ev.type || "").toLowerCase();
+      const isDenied = typeLower === "denied";
+      const isGranted = typeLower === "granted";
+      const outcomeHtml = isDenied
+        ? `<span class="ev-pill bad">${ICON_X}Denied</span>`
+        : isGranted
+          ? `<span class="ev-pill ok">${ICON_OK}Granted</span>`
+          : `<span class="ev-pill neutral">${esc(ev.type)}</span>`;
+      const enrollBtn = isDenied && ev.code && ev.code !== "-" && ev.code !== "PIN"
+        ? ` <button type="button" class="btn primary small" data-quick-enroll="${esc(ev.code)}">+ Enroll</button>`
+        : "";
+      const tr = document.createElement("tr");
+      if (isDenied) tr.className = "row-denied";
+      tr.innerHTML = `
+        <td class="mono">${esc(formatRelativeTs(ev.ts))}</td>
+        <td>${outcomeHtml}</td>
+        <td>${esc(ev.source)}</td>
+        <td>${esc(ev.user === "-" ? "Unknown" : ev.user)}</td>
+        <td><code>${esc(ev.code)}</code>${enrollBtn}</td>`;
+      tbody.appendChild(tr);
+    }
+    tbody.querySelectorAll("[data-quick-enroll]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        switchTab("users");
+        byId("u-card").value = btn.dataset.quickEnroll;
+        byId("u-name").focus();
+      });
+    });
+  }
+
   async function loadEvents() {
     try {
       const data = await api("/api/events");
-      const tbody = byId("events-body");
-      tbody.innerHTML = "";
-      for (const ev of data.events || []) {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `<td>${(ev.ts / 1000).toFixed(1)}s</td><td>${ev.type}</td><td>${ev.source}</td><td>${ev.user}</td><td><code>${ev.code}</code></td>`;
-        tbody.appendChild(tr);
-      }
+      const list = data.events || [];
+      const hash = JSON.stringify(list) + ":" + (state.status ? Math.floor((state.status.uptime_s || 0) / 5) : 0);
+      if (hash === state.eventsHash) return;
+      state.eventsHash = hash;
+      state.events = list;
+      renderEvents();
     } catch (err) {
       notify(`Events error: ${err.message}`, true);
     }
@@ -493,21 +753,55 @@
       (u) => !q || u.name.toLowerCase().includes(q) || u.card.toLowerCase().includes(q)
     );
     byId("users-count").textContent = String(state.users.length);
+    if (!filtered.length) {
+      tbody.innerHTML = `<tr><td colspan="7" class="muted">No matching users.</td></tr>`;
+      return;
+    }
     for (const u of filtered) {
       const tr = document.createElement("tr");
       tr.innerHTML = `
-        <td>${u.name}</td>
-        <td><code>${u.card || "—"}</code></td>
-        <td><code>${u.pin ? "****" : "—"}</code></td>
-        <td>${u.target}</td>
-        <td>${u.hits}</td>
-        <td>${u.enabled ? "Active" : "Disabled"}</td>
+        <td><strong>${esc(u.name)}</strong></td>
+        <td><code>${esc(u.card || "—")}</code></td>
+        <td><code>${u.pin ? "••••" : "—"}</code></td>
+        <td>${esc(u.target)}</td>
+        <td class="mono">${esc(u.hits)}</td>
+        <td>
+          <label class="sw-wrap" title="Toggle user active immediately">
+            <input type="checkbox" data-toggle-user="${u.id}" ${u.enabled ? "checked" : ""} />
+            <span class="sw-track"></span>
+          </label>
+        </td>
         <td class="row">
-          <button class="btn small" data-edit="${u.id}">Edit</button>
-          <button class="btn small danger" data-del="${u.id}">Delete</button>
+          <button type="button" class="btn small" data-edit="${u.id}">Edit</button>
+          <button type="button" class="btn small danger" data-del="${u.id}">Delete</button>
         </td>`;
       tbody.appendChild(tr);
     }
+    tbody.querySelectorAll("[data-toggle-user]").forEach((chk) => {
+      chk.addEventListener("change", async () => {
+        const u = state.users.find((x) => x.id === Number(chk.dataset.toggleUser));
+        if (!u) return;
+        try {
+          await api("/api/users", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              id: u.id,
+              name: u.name,
+              card: u.card,
+              pin: u.pin,
+              target: u.target,
+              enabled: chk.checked,
+            }),
+          });
+          u.enabled = chk.checked;
+          notify(`${u.name}: ${u.enabled ? "Enabled" : "Disabled"}`);
+        } catch (err) {
+          chk.checked = u.enabled;
+          notify(`Toggle failed: ${err.message}`, true);
+        }
+      });
+    });
     tbody.querySelectorAll("[data-edit]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const u = state.users.find((x) => x.id === Number(btn.dataset.edit));
@@ -519,6 +813,7 @@
         byId("u-target").value = u.target;
         byId("u-enabled").checked = u.enabled;
         byId("user-form-title").textContent = `Edit User #${u.id}`;
+        byId("u-name").focus();
       });
     });
     tbody.querySelectorAll("[data-del]").forEach((btn) => {
@@ -588,6 +883,7 @@
       byId("c-mqtt-topic").value = c.mqtt.base_topic || "";
       byId("c-mqtt-ha-pfx").value = c.mqtt.discovery_prefix || "homeassistant";
       byId("c-mqtt-ha").checked = c.mqtt.ha_discovery;
+      setCfgDirty(false);
       updateSettingsVisibility();
     } catch (err) {
       notify(`Config load failed: ${err.message}`, true);
@@ -603,6 +899,7 @@
       });
       byId("c-wifi-pass").value = "";
       byId("c-mqtt-pass").value = "";
+      setCfgDirty(false);
       notify(okMsg);
       loadStatus();
     } catch (err) {
@@ -617,7 +914,7 @@
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ action }),
       });
-      notify(`Action: ${action}`);
+      notify(`Command sent: ${action}`);
       loadStatus();
       loadEvents();
     } catch (err) {
@@ -636,26 +933,67 @@
   }
 
   function bindEvents() {
+    byId("btn-theme").addEventListener("click", toggleTheme);
+
     document.querySelectorAll(".tab").forEach((b) =>
       b.addEventListener("click", () => switchTab(b.dataset.tab))
     );
     document.querySelectorAll("[data-act]").forEach((b) =>
       b.addEventListener("click", () => sendAction(b.dataset.act))
     );
-    ["c-relay-mode", "c-sensor-mode", "c-r1-hold", "c-in3-en", "c-in3-ped", "c-wg-bits", "c-card-action"].forEach((id) =>
-      byId(id).addEventListener("change", updateSettingsVisibility)
-    );
-    byId("c-card-cooldown").addEventListener("input", updateSettingsVisibility);
 
-    byId("btn-refresh-events").addEventListener("click", loadEvents);
+    const cfgLiveIds = [
+      "c-dev-name", "c-relay-mode", "c-r1-ms", "c-r2-ms", "c-travel-ms",
+      "c-r1-hold", "c-r1-inv", "c-r2-inv", "c-sensor-mode", "c-sc-blink",
+      "c-cor-open", "c-in1-inv", "c-in2-inv", "c-in3-en", "c-in3-ped",
+      "c-in3-inv", "c-wg-bits", "c-card-action", "c-card-cooldown",
+      "c-wg-beep-ms", "c-wg-led-ms", "c-wg-denied", "c-pin-to",
+      "c-keypad-en", "c-led-low", "c-beep-low",
+    ];
+    cfgLiveIds.forEach((id) => {
+      const el = byId(id);
+      const evt = el.type === "number" || el.type === "text" ? "input" : "change";
+      el.addEventListener(evt, () => {
+        setCfgDirty(true);
+        updateSettingsVisibility();
+      });
+    });
+
+    byId("btn-refresh-events").addEventListener("click", () => {
+      state.eventsHash = "";
+      loadEvents();
+    });
+    document.querySelectorAll("[data-ev-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.eventFilter = btn.dataset.evFilter;
+        document.querySelectorAll("[data-ev-filter]").forEach((b) =>
+          b.classList.toggle("active", b.dataset.evFilter === state.eventFilter)
+        );
+        renderEvents();
+      });
+    });
+    byId("events-limit").addEventListener("change", (ev) => {
+      state.eventLimit = Number(ev.target.value || 20);
+      renderEvents();
+    });
     byId("user-search").addEventListener("input", renderUsers);
     byId("btn-user-cancel").addEventListener("click", clearUserForm);
     byId("btn-fill-scan").addEventListener("click", () => {
       if (state.lastUnknown) byId("u-card").value = state.lastUnknown.code;
     });
+    byId("btn-export-users").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ users: state.users }, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "wiegand-users-backup.json";
+      a.click();
+      URL.revokeObjectURL(a.href);
+      notify(`Exported ${state.users.length} users to JSON`);
+    });
     byId("btn-learn-add").addEventListener("click", () => {
       switchTab("users");
       if (state.lastUnknown) byId("u-card").value = state.lastUnknown.code;
+      byId("u-name").focus();
     });
     byId("btn-learn-dismiss").addEventListener("click", () => sendAction("clear_unknown"));
 
@@ -750,8 +1088,26 @@
     });
 
     byId("btn-reboot").addEventListener("click", () => sendAction("reboot"));
-    byId("btn-factory-reset").addEventListener("click", () => {
-      if (confirm("Erase all users and settings?")) sendAction("factory_reset");
+
+    const resetBtn = byId("btn-factory-reset");
+    resetBtn.addEventListener("click", () => {
+      if (!state.resetArmed) {
+        state.resetArmed = true;
+        resetBtn.classList.add("armed");
+        resetBtn.textContent = "Click again within 5 s to erase all data";
+        clearTimeout(state.resetTimer);
+        state.resetTimer = setTimeout(() => {
+          state.resetArmed = false;
+          resetBtn.classList.remove("armed");
+          resetBtn.textContent = "Factory Reset";
+        }, 5000);
+      } else {
+        state.resetArmed = false;
+        clearTimeout(state.resetTimer);
+        resetBtn.classList.remove("armed");
+        resetBtn.textContent = "Factory Reset";
+        sendAction("factory_reset");
+      }
     });
 
     function setOtaFile(file) {
@@ -794,6 +1150,7 @@
       if (!file) return notify("Select a .bin file first", true);
       const wrap = byId("ota-prog-wrap");
       const prog = byId("ota-prog");
+      const bar = byId("ota-prog-bar");
       const pct = byId("ota-prog-pct");
       const btn = byId("btn-ota-upload");
       wrap.classList.remove("hidden");
@@ -804,7 +1161,8 @@
       xhr.upload.onprogress = (ev) => {
         if (ev.lengthComputable) {
           const v = Math.round((ev.loaded / ev.total) * 100);
-          prog.value = v;
+          prog.style.width = `${v}%`;
+          bar.setAttribute("aria-valuenow", String(v));
           pct.textContent = `${v}%`;
         }
       };
@@ -825,11 +1183,14 @@
     });
   }
 
+  updateThemeButton();
   renderScenarioCards();
   bindEvents();
+  loadConfig();
   loadStatus();
   loadEvents();
   setInterval(() => {
+    if (document.hidden) return;
     loadStatus();
     if (state.activeTab === "overview") loadEvents();
   }, 2000);
