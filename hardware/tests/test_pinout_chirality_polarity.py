@@ -205,7 +205,7 @@ def test_independent_datasheet_mpn_pin_roles(board_and_bom):
                 assert (fb_res["+12V_RDR"], fb_res["GND"]) in (("140k", "10k"), ("47k", "3k3"))
             # Pin 6 (COMP): HF pole cap (47p/68p) to GND + series R-C compensation to GND
             comp_peers = peers_on(pn["6"], ref)
-            comp_caps = [r for r, _, _, val in comp_peers if r.startswith("C") and (val.startswith("68p") or val.startswith("47p"))]
+            comp_caps = [r for r, _, _, val in comp_peers if r.startswith("C") and val.startswith(("68p", "47p"))]
             comp_res = [r for r, _, _, val in comp_peers if r.startswith("R") and val in ("53k6", "51k", "68k")]
             assert len(comp_caps) == 1 and other_net_of_2pin(comp_caps[0], pn["6"]) == "GND"
             assert len(comp_res) == 1
