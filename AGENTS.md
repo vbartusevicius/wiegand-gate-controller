@@ -8,7 +8,7 @@ Nothing has run on physical hardware yet unless explicitly noted. Never claim be
 
 ## Repository map
 
-- `firmware/`: ESP32 C++17 firmware (PlatformIO / ESP-IDF), embedded gzip Web UI (`firmware/data/`), native Unity tests (`firmware/test/`), and mock Web UI server (`firmware/scripts/`).
+- `firmware/`: ESP32 C++17 firmware (PlatformIO / ESP-IDF), embedded gzip Web UI (`firmware/data/`), native Unity tests (`firmware/test/`), and host Web UI test server (`firmware/scripts/`).
 - `hardware/`: SKiDL circuit generators (`hardware/circuits/`), committed routed KiCad 10 boards (`hardware/layout/v1/`), JLCPCB/EasyEDA pin-for-pin verification (`hardware/scripts/jlc_parts.py`), fab & assembly exports (`hardware/scripts/fab_outputs.py`, `release.py`), tests (`hardware/tests/`), and frozen manufacturing releases (`hardware/releases/v1/`).
 - `mechanical/`: Parametric CadQuery enclosure (`mechanical/scripts/build_enclosure.py`), JLC3DP print plates, fit drawings, 3D renders, and solid/print-rule tests (`mechanical/tests/`).
 - `scripts/`: Shared stdlib-only GitHub Release packager (`scripts/package_release.py`) used by both CI and manual releases; unit tests in `tests/test_package_release.py`.
@@ -99,7 +99,7 @@ Follow the sibling workflow (`weather-station` / `knx-dali-gateway` / `esp-measu
   - `8 (+SC)` – `9 (COM)`: 24 V DC Gate Open Indicator output (max 3 W): **0 V when closed**, **pulsing/blinking while moving**, **steady 24 V when open** (requires standby/low-power mode disabled and `+SC` not assigned to photocell test).
   - `6 – 7 (COR)`: Potential-free dry-contact relay output; when configured for Management System mode (`par. 20 != 00`), signals **completely open**, **completely closed**, or **alarm/unlocked/low-battery**.
   - Plus dedicated gateway dry-contact sense inputs for external magnetic reed / limit switches (for doors or gates without `+SC`/`COR`).
-- **RS-485 (`16 COM`, `17 LNA`, `18 LNB`)**: Proprietary Roger Master/Slave bus (undocumented wire protocol). Omitted from the compact `v1` (`74.0 x 54.0 mm`) hardware to fit the ROGER BH30 battery compartment; can be added as a future board variant if reverse-engineered.
+- **RS-485 (`16 COM`, `17 LNA`, `18 LNB`)**: Proprietary Roger Master/Slave bus (undocumented wire protocol). Omitted from the compact `v1` (`88.0 x 60.0 mm`) hardware to fit the ROGER BH30 battery compartment; can be added as a future board variant if reverse-engineered.
 
 ### Electrical & safety rules
 

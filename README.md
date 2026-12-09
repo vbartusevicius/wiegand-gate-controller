@@ -6,9 +6,9 @@ Compact **ESP32-C6** Wiegand access-control gateway for sliding/swing gates and 
 
 ![Enclosure assembly](hardware/releases/v1/enclosure/renders/assembly.png)
 
-*3D-printed enclosure (`78.8 × 58.8 × 27.7 mm`) with engraved terminal labels and translucent `0.4 mm` status LED windows.*
+*3D-printed enclosure (`92.8 × 64.8 × 27.7 mm`) with engraved terminal labels and translucent `0.4 mm` status LED windows.*
 
-| 4-Layer PCB — Top (`74.0 × 54.0 mm`) | 4-Layer PCB — Bottom |
+| 4-Layer PCB — Top (`88.0 × 60.0 mm`) | 4-Layer PCB — Bottom |
 | :---: | :---: |
 | ![Main PCB top with components](docs/images/pcb-top.png) | ![Main PCB bottom with components](docs/images/pcb-bottom.png) |
 

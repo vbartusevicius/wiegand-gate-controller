@@ -1,9 +1,9 @@
 # Single source of truth for Wiegand Gate Controller PCBs and the compact JLC3DP enclosure
 # sized for the ROGER BH30 battery compartment.
 # Units: millimetres. Board coordinate system (main PCB, top view, +y = gate/relay edge, -y = power/reader edge):
-#   x = 0.0 .. 74.0 mm
-#   y = 0.0 .. 54.0 mm
-#   z = 0.0 at main PCB bottom face; tall/THT parts on F.Cu (+z), low-profile SMDs split across F.Cu & B.Cu
+#   x = 0.0 .. 88.0 mm
+#   y = 0.0 .. 60.0 mm
+#   z = 0.0 at main PCB bottom face; all SMT parts on F.Cu (+z) for single-sided assembly
 
 product:
   name: Wiegand Gate Controller

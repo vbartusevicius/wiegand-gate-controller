@@ -19,9 +19,9 @@
   <header class="topbar">
     <div class="topbar-inner">
       <div class="brand">
-        <span class="dot" id="hdr-dot" title="Network status"></span>
+        <span class="dot" id="hdr-dot" title="Controller connection status"></span>
         <h1 id="hdr-name">Wiegand Gate Controller</h1>
-        <span class="state-pill" id="hdr-state">Unknown</span>
+        <span class="state-pill" id="hdr-state">Connecting</span>
       </div>
 
       <nav class="tabs" role="tablist" aria-label="Main navigation">
@@ -69,13 +69,9 @@
         <div class="card hero-card">
           <div class="hero-head">
             <div>
-              <div class="kicker" id="ctl-subtitle">Gate Control</div>
-              <div class="hero-title-row">
-                <h2 id="ctl-title">Gate Control</h2>
-                <span class="badge" id="gate-badge">Unknown</span>
-              </div>
+              <div class="kicker" id="ctl-subtitle">Loading controller…</div>
+              <h2 class="hero-title" id="ctl-title">Gate Control</h2>
             </div>
-            <span class="muted mono" id="hero-link">Connecting...</span>
           </div>
 
           <div class="controls">
@@ -87,26 +83,26 @@
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
               <span>Close</span>
             </button>
-            <button type="button" class="btn lg" id="btn-act-stop" data-act="stop">
+            <button type="button" class="btn lg hidden" id="btn-act-stop" data-act="stop">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="1.5"/></svg>
-              <span>Stop</span>
+              <span>Release</span>
             </button>
-            <button type="button" class="btn lg" id="btn-act-trigger" data-act="trigger">
+            <button type="button" class="btn primary lg hidden" id="btn-act-trigger" data-act="trigger">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              <span>Pulse</span>
+              <span>Step</span>
             </button>
-            <button type="button" class="btn sel lg" id="btn-act-ped" data-act="pedestrian">
+            <button type="button" class="btn sel lg hidden" id="btn-act-ped" data-act="pedestrian">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5" r="2"/><path d="m9 20 2-6 3 2v4m-4-10 4 1 2 3"/></svg>
               <span>Pedestrian</span>
             </button>
           </div>
 
-          <div class="io-strip" title="Live hardware state (updates every 2 s)">
-            <span class="pill" id="io-r1"><i></i><span>R1: OFF</span></span>
-            <span class="pill" id="io-r2"><i></i><span>R2: OFF</span></span>
-            <span class="pill" id="io-in1"><i></i><span>IN1: OFF</span></span>
-            <span class="pill" id="io-in2"><i></i><span>IN2: OFF</span></span>
-            <span class="pill" id="io-in3"><i></i><span>IN3: OFF</span></span>
+          <div class="io-strip" title="Live hardware I/O state">
+            <span class="pill" id="io-r1"><i></i><span>R1: —</span></span>
+            <span class="pill" id="io-r2"><i></i><span>R2: —</span></span>
+            <span class="pill" id="io-in1"><i></i><span>IN1: —</span></span>
+            <span class="pill" id="io-in2"><i></i><span>IN2: —</span></span>
+            <span class="pill" id="io-in3"><i></i><span>IN3: —</span></span>
           </div>
         </div>
 
@@ -130,7 +126,7 @@
         <div class="card-head">
           <div class="row">
             <h2>Scan &amp; Access History</h2>
-            <span class="meta-chip mono" id="events-count">0</span>
+            <span class="meta-chip mono" id="events-count">—</span>
           </div>
           <div class="row">
             <div class="filter-bar" role="group" aria-label="Filter history">
@@ -143,28 +139,19 @@
               <option value="20" selected>Last 20</option>
               <option value="64">All (up to 64)</option>
             </select>
-            <button type="button" class="btn ghost small" id="btn-refresh-events">Refresh</button>
           </div>
         </div>
         <div class="table-wrap events-scroll">
           <table>
             <thead>
-              <tr><th>When</th><th>Outcome</th><th>Source</th><th>User</th><th>Code / Detail</th></tr>
+              <tr><th>When</th><th>Event</th><th>Source</th><th>User</th><th>Detail</th></tr>
             </thead>
-            <tbody id="events-body"></tbody>
+            <tbody id="events-body">
+              <tr><td colspan="5" class="muted">Loading events…</td></tr>
+            </tbody>
           </table>
         </div>
       </div>
-
-      <details class="guide">
-        <summary>Quick Start Guide (4 steps)</summary>
-        <ol class="steps">
-          <li><strong>Pick How Your Gate Works:</strong> Open <em>Gate &amp; Reader</em> and click the graphical operating flow matching your motor or door lock.</li>
-          <li><strong>Verify Terminals &amp; I/O:</strong> Check the pinned <em>Live Terminal Map</em>, then trigger Open/Close here and watch live <code>R1/R2</code> and <code>IN1–IN3</code> indicators.</li>
-          <li><strong>Enroll Keys:</strong> Scan any card or fob at the reader, then click <em>Enroll User</em> above or directly inside the event log.</li>
-          <li><strong>Connect:</strong> Configure Wi-Fi, antenna path, and Home Assistant MQTT in the <em>Network</em> tab.</li>
-        </ol>
-      </details>
     </section>
 
     <!-- USERS -->
@@ -172,13 +159,13 @@
       <div class="card">
         <div class="card-head">
           <h2 id="user-form-title">Add Key / User</h2>
-          <button type="button" class="btn sel small" id="btn-fill-scan">Use Last Scanned Tag</button>
+          <button type="button" class="btn sel small" id="btn-fill-scan" disabled>No Unregistered Tag</button>
         </div>
         <p class="hint-bar">Scan an unknown card or fob at the reader to capture its code automatically. For keypad PINs, enter 4–8 digits followed by <code>#</code> (<code>*</code> clears).</p>
         <form id="user-form" class="grid three">
           <input type="hidden" id="u-id" value="0" />
-          <label>Name <input type="text" id="u-name" placeholder="e.g. Front Keyfob" required /></label>
-          <label>Card / UHF Tag Code <input type="text" class="mono" id="u-card" placeholder="2764857 or Hex" /></label>
+          <label>Name <input type="text" id="u-name" placeholder="User or key label" required /></label>
+          <label>Card / UHF Tag Code <input type="text" class="mono" id="u-card" placeholder="Decimal or hex code" /></label>
           <label>Keypad PIN <input type="text" class="mono" id="u-pin" placeholder="4–8 digits (optional)" /></label>
           <label>Relay Target
             <select id="u-target">
@@ -192,7 +179,7 @@
             <span class="sw-wrap"><input type="checkbox" id="u-enabled" checked /><span class="sw-track"></span></span>
           </label>
           <div class="row align-end">
-            <button type="submit" class="btn primary">Save User</button>
+            <button type="submit" class="btn primary" id="btn-user-save">Save User</button>
             <button type="button" class="btn ghost" id="btn-user-cancel">Clear</button>
           </div>
         </form>
@@ -200,9 +187,9 @@
 
       <div class="card">
         <div class="card-head">
-          <h2>Enrolled Users (<span id="users-count">0</span>)</h2>
+          <h2>Enrolled Users (<span id="users-count">—</span>)</h2>
           <div class="row">
-            <input type="search" id="user-search" placeholder="Search name or code..." class="search" />
+            <input type="search" id="user-search" placeholder="Search name or code…" class="search" />
             <button type="button" class="btn ghost small" id="btn-export-users" title="Download users JSON backup">Export JSON</button>
           </div>
         </div>
@@ -211,7 +198,9 @@
             <thead>
               <tr><th>Name</th><th>Card / Tag</th><th>PIN</th><th>Target</th><th>Hits</th><th>Enabled</th><th>Actions</th></tr>
             </thead>
-            <tbody id="users-body"></tbody>
+            <tbody id="users-body">
+              <tr><td colspan="7" class="muted">Loading users…</td></tr>
+            </tbody>
           </table>
         </div>
       </div>
@@ -226,64 +215,62 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2>1. Gate &amp; Relay Operating Flow</h2>
-                  <p class="card-sub">Tap the graphical flow matching your motor or lock — fine-tune timings directly below.</p>
+                  <h2>1. Gate &amp; Relay Flow</h2>
+                  <p class="card-sub">Select how your motor or lock responds to access events.</p>
                 </div>
               </div>
               <div class="scenario-grid five" id="flow-cards"></div>
 
               <div class="sub-block">
-                <div class="grid two">
+                <div class="grid four-fields">
                   <label>Device Name <input type="text" id="c-dev-name" /></label>
-                  <label>Control Mode
-                    <select id="c-relay-mode">
-                      <option value="gate_dual">Dual-Relay (R1 = Open, R2 = Close)</option>
-                      <option value="gate_pulse">Single-Button Step (R1 = Step, R2 = Pedestrian)</option>
-                      <option value="door">Single Door Lock (R1 = Lock, R2 = Aux)</option>
-                      <option value="dual_door">Two Doors (R1 = Door 1, R2 = Door 2)</option>
-                    </select>
-                    <small class="hint" id="hint-relay-mode"></small>
-                  </label>
-                </div>
-
-                <div class="grid three">
                   <label>Relay 1 Pulse (ms)
                     <input type="number" class="mono" id="c-r1-ms" min="100" max="60000" />
-                    <small class="hint">Gate: 500–800 · Strike: 2000–5000</small>
                   </label>
                   <label>Relay 2 Pulse (ms)
                     <input type="number" class="mono" id="c-r2-ms" min="100" max="60000" />
-                    <small class="hint">Close / Pedestrian / Door 2</small>
                   </label>
-                  <label id="grp-travel">Full Travel Time (ms)
+                  <label id="grp-travel">Travel Time (ms)
                     <input type="number" class="mono" id="c-travel-ms" min="1000" max="120000" />
-                    <small class="hint">End-to-end movement time</small>
                   </label>
                 </div>
 
-                <div class="switch-grid">
-                  <label class="sw-field">
-                    <span class="sw-copy">
-                      <span class="sw-label">Keep Relay 1 latched on Open</span>
-                      <span class="sw-desc">Fail-safe maglocks or ORO hold-open (stays ON until Close)</span>
-                    </span>
-                    <span class="sw-wrap"><input type="checkbox" id="c-r1-hold" /><span class="sw-track"></span></span>
-                  </label>
-                  <label class="sw-field">
-                    <span class="sw-copy">
-                      <span class="sw-label">Invert Relay 1</span>
-                      <span class="sw-desc">Normally energized output</span>
-                    </span>
-                    <span class="sw-wrap"><input type="checkbox" id="c-r1-inv" /><span class="sw-track"></span></span>
-                  </label>
-                  <label class="sw-field">
-                    <span class="sw-copy">
-                      <span class="sw-label">Invert Relay 2</span>
-                      <span class="sw-desc">Normally energized output</span>
-                    </span>
-                    <span class="sw-wrap"><input type="checkbox" id="c-r2-inv" /><span class="sw-track"></span></span>
-                  </label>
-                </div>
+                <details class="adv-details">
+                  <summary>Advanced relay mode &amp; polarity</summary>
+                  <div class="adv-body">
+                    <label>Control Mode
+                      <select id="c-relay-mode">
+                        <option value="gate_dual">Dual-Relay (R1 = Open, R2 = Close)</option>
+                        <option value="gate_pulse">Single-Button Step (R1 = Step, R2 = Pedestrian)</option>
+                        <option value="door">Single Door Lock (R1 = Lock, R2 = Aux)</option>
+                        <option value="dual_door">Two Doors (R1 = Door 1, R2 = Door 2)</option>
+                      </select>
+                    </label>
+                    <div class="switch-grid">
+                      <label class="sw-field">
+                        <span class="sw-copy">
+                          <span class="sw-label">Latch Relay 1 on Open</span>
+                          <span class="sw-desc">Stays ON until Close (maglock / ORO)</span>
+                        </span>
+                        <span class="sw-wrap"><input type="checkbox" id="c-r1-hold" /><span class="sw-track"></span></span>
+                      </label>
+                      <label class="sw-field">
+                        <span class="sw-copy">
+                          <span class="sw-label">Invert Relay 1</span>
+                          <span class="sw-desc">Normally energized</span>
+                        </span>
+                        <span class="sw-wrap"><input type="checkbox" id="c-r1-inv" /><span class="sw-track"></span></span>
+                      </label>
+                      <label class="sw-field">
+                        <span class="sw-copy">
+                          <span class="sw-label">Invert Relay 2</span>
+                          <span class="sw-desc">Normally energized</span>
+                        </span>
+                        <span class="sw-wrap"><input type="checkbox" id="c-r2-inv" /><span class="sw-track"></span></span>
+                      </label>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
 
@@ -291,79 +278,80 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2>2. Position Sensors (IN1 / IN2) &amp; Exit Button (IN3)</h2>
-                  <p class="card-sub">Tap how the controller reads Open/Closed state — dry contacts or 12–24 V DC signals.</p>
+                  <h2>2. Position Sensors &amp; Exit Button</h2>
+                  <p class="card-sub">Select how Open/Closed state is read on IN1 / IN2 (dry contact or 5–24 V DC).</p>
                 </div>
               </div>
               <div class="scenario-grid four" id="sensor-cards"></div>
 
               <div class="sub-block">
-                <label>Position Sensing Mode
-                  <select id="c-sensor-mode">
-                    <option value="single_reed">Single Contact Switch (IN1 = Closed)</option>
-                    <option value="dual_limit">Dual Limit Switches (IN1 = Closed, IN2 = Open)</option>
-                    <option value="roger_b70">Blinking Status + Confirm (IN1, IN2)</option>
-                    <option value="timer_fallback">Timer Estimate Only (No sensors)</option>
-                  </select>
-                  <small class="hint" id="hint-sensor-mode"></small>
-                </label>
-
-                <div id="grp-blink" class="grid two">
+                <div id="grp-blink" class="grid two align-center">
                   <label>Blinking Indicator Timeout (ms)
                     <input type="number" class="mono" id="c-sc-blink" min="500" max="10000" />
-                    <small class="hint">If IN1 toggles faster than this window, state is Moving</small>
+                    <small class="hint">Toggles faster than this window report Moving</small>
                   </label>
-                  <label class="sw-field align-end">
+                  <label class="sw-field">
                     <span class="sw-copy">
                       <span class="sw-label">IN2 Confirm active = Open</span>
-                      <span class="sw-desc">Off means IN2 active = Closed (ROGER COR)</span>
+                      <span class="sw-desc">Off means IN2 active = Closed</span>
                     </span>
                     <span class="sw-wrap"><input type="checkbox" id="c-cor-open" /><span class="sw-track"></span></span>
                   </label>
                 </div>
 
-                <div class="grid two" id="grp-in-inv">
-                  <label class="sw-field">
-                    <span class="sw-copy">
-                      <span class="sw-label">Invert IN1 (NC contact)</span>
-                      <span class="sw-desc">Active when circuit opens</span>
-                    </span>
-                    <span class="sw-wrap"><input type="checkbox" id="c-in1-inv" /><span class="sw-track"></span></span>
-                  </label>
-                  <label class="sw-field">
-                    <span class="sw-copy">
-                      <span class="sw-label">Invert IN2 (NC contact)</span>
-                      <span class="sw-desc">Active when circuit opens</span>
-                    </span>
-                    <span class="sw-wrap"><input type="checkbox" id="c-in2-inv" /><span class="sw-track"></span></span>
-                  </label>
-                </div>
-
-                <hr class="sep" />
-
                 <label class="sw-field">
                   <span class="sw-copy">
                     <span class="sw-label">Enable IN3 Exit / Push Button (REX)</span>
-                    <span class="sw-desc">Physical indoor exit pushbutton wired to EXIT / 12V terminal</span>
+                    <span class="sw-desc">Physical exit button wired to EXIT / 12V terminal</span>
                   </span>
                   <span class="sw-wrap"><input type="checkbox" id="c-in3-en" /><span class="sw-track"></span></span>
                 </label>
-                <div id="grp-in3" class="grid two">
-                  <label class="sw-field">
-                    <span class="sw-copy">
-                      <span class="sw-label">IN3 triggers Pedestrian / R2</span>
-                      <span class="sw-desc">Off triggers Primary (R1)</span>
-                    </span>
-                    <span class="sw-wrap"><input type="checkbox" id="c-in3-ped" /><span class="sw-track"></span></span>
-                  </label>
-                  <label class="sw-field">
-                    <span class="sw-copy">
-                      <span class="sw-label">Invert IN3 (NC pushbutton)</span>
-                      <span class="sw-desc">Active when pushbutton opens</span>
-                    </span>
-                    <span class="sw-wrap"><input type="checkbox" id="c-in3-inv" /><span class="sw-track"></span></span>
-                  </label>
-                </div>
+
+                <details class="adv-details">
+                  <summary>Advanced sensor mode &amp; input polarity</summary>
+                  <div class="adv-body">
+                    <label>Position Sensing Mode
+                      <select id="c-sensor-mode">
+                        <option value="single_reed">Single Contact Switch (IN1 = Closed)</option>
+                        <option value="dual_limit">Dual Limit Switches (IN1 = Closed, IN2 = Open)</option>
+                        <option value="roger_b70">Blinking Status + Confirm (IN1, IN2)</option>
+                        <option value="timer_fallback">Timer Estimate Only (No sensors)</option>
+                      </select>
+                    </label>
+                    <div class="grid two" id="grp-in-inv">
+                      <label class="sw-field">
+                        <span class="sw-copy">
+                          <span class="sw-label">Invert IN1 (NC contact)</span>
+                          <span class="sw-desc">Active when circuit opens</span>
+                        </span>
+                        <span class="sw-wrap"><input type="checkbox" id="c-in1-inv" /><span class="sw-track"></span></span>
+                      </label>
+                      <label class="sw-field">
+                        <span class="sw-copy">
+                          <span class="sw-label">Invert IN2 (NC contact)</span>
+                          <span class="sw-desc">Active when circuit opens</span>
+                        </span>
+                        <span class="sw-wrap"><input type="checkbox" id="c-in2-inv" /><span class="sw-track"></span></span>
+                      </label>
+                    </div>
+                    <div id="grp-in3" class="grid two">
+                      <label class="sw-field">
+                        <span class="sw-copy">
+                          <span class="sw-label">IN3 triggers Pedestrian / R2</span>
+                          <span class="sw-desc">Off triggers Primary (R1)</span>
+                        </span>
+                        <span class="sw-wrap"><input type="checkbox" id="c-in3-ped" /><span class="sw-track"></span></span>
+                      </label>
+                      <label class="sw-field">
+                        <span class="sw-copy">
+                          <span class="sw-label">Invert IN3 (NC pushbutton)</span>
+                          <span class="sw-desc">Active when pushbutton opens</span>
+                        </span>
+                        <span class="sw-wrap"><input type="checkbox" id="c-in3-inv" /><span class="sw-track"></span></span>
+                      </label>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
 
@@ -371,8 +359,8 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2>3. Repeat / UHF Scans &amp; Wiegand Reader</h2>
-                  <p class="card-sub">Tap how duplicate scans and already-open gates are handled, plus reader feedback timings.</p>
+                  <h2>3. Wiegand Reader &amp; Repeat Scans</h2>
+                  <p class="card-sub">Choose how repeat card reads and keypad PINs behave.</p>
                 </div>
               </div>
               <div class="scenario-grid three" id="repeat-cards"></div>
@@ -388,48 +376,51 @@
                       <option value="58">Strict 58-bit (Long-range UHF)</option>
                     </select>
                   </label>
-                  <label>Card Scan Action
-                    <select id="c-card-action">
-                      <option value="toggle">Toggle (Open / Close)</option>
-                      <option value="open_only">Open Only (Never close)</option>
-                    </select>
-                  </label>
                   <label>Duplicate Cooldown (ms)
                     <input type="number" class="mono" id="c-card-cooldown" min="0" max="300000" step="500" />
-                    <small class="hint">0 = instant · 15000 ms for UHF</small>
                   </label>
-                </div>
-
-                <div class="grid four-fields">
-                  <label>Granted Beep (ms) <input type="number" class="mono" id="c-wg-beep-ms" min="0" max="2000" /></label>
-                  <label>Granted LED (ms) <input type="number" class="mono" id="c-wg-led-ms" min="200" max="10000" /></label>
-                  <label>Denied Beeps <input type="number" class="mono" id="c-wg-denied" min="0" max="10" /></label>
-                  <label>PIN Timeout (ms) <input type="number" class="mono" id="c-pin-to" min="1000" max="30000" /></label>
-                </div>
-
-                <div class="switch-grid">
-                  <label class="sw-field">
+                  <label class="sw-field align-end">
                     <span class="sw-copy">
-                      <span class="sw-label">Enable 4/8-bit Keypad PINs</span>
-                      <span class="sw-desc">4–8 digits + # (* clears)</span>
+                      <span class="sw-label">Keypad PINs</span>
+                      <span class="sw-desc">4/8-bit + # (* clears)</span>
                     </span>
                     <span class="sw-wrap"><input type="checkbox" id="c-keypad-en" /><span class="sw-track"></span></span>
                   </label>
-                  <label class="sw-field">
-                    <span class="sw-copy">
-                      <span class="sw-label">LED Active-Low</span>
-                      <span class="sw-desc">Standard Wiegand reader</span>
-                    </span>
-                    <span class="sw-wrap"><input type="checkbox" id="c-led-low" /><span class="sw-track"></span></span>
-                  </label>
-                  <label class="sw-field">
-                    <span class="sw-copy">
-                      <span class="sw-label">BEEP Active-Low</span>
-                      <span class="sw-desc">Standard Wiegand reader</span>
-                    </span>
-                    <span class="sw-wrap"><input type="checkbox" id="c-beep-low" /><span class="sw-track"></span></span>
-                  </label>
                 </div>
+
+                <details class="adv-details">
+                  <summary>Advanced reader feedback &amp; polarity</summary>
+                  <div class="adv-body">
+                    <div class="grid four-fields">
+                      <label>Card Scan Action
+                        <select id="c-card-action">
+                          <option value="toggle">Toggle (Open / Close)</option>
+                          <option value="open_only">Open Only (Never close)</option>
+                        </select>
+                      </label>
+                      <label>Granted Beep (ms) <input type="number" class="mono" id="c-wg-beep-ms" min="0" max="2000" /></label>
+                      <label>Granted LED (ms) <input type="number" class="mono" id="c-wg-led-ms" min="200" max="10000" /></label>
+                      <label>Denied Beeps <input type="number" class="mono" id="c-wg-denied" min="0" max="10" /></label>
+                    </div>
+                    <div class="grid three">
+                      <label>PIN Timeout (ms) <input type="number" class="mono" id="c-pin-to" min="1000" max="30000" /></label>
+                      <label class="sw-field align-end">
+                        <span class="sw-copy">
+                          <span class="sw-label">LED Active-Low</span>
+                          <span class="sw-desc">Standard Wiegand</span>
+                        </span>
+                        <span class="sw-wrap"><input type="checkbox" id="c-led-low" /><span class="sw-track"></span></span>
+                      </label>
+                      <label class="sw-field align-end">
+                        <span class="sw-copy">
+                          <span class="sw-label">BEEP Active-Low</span>
+                          <span class="sw-desc">Standard Wiegand</span>
+                        </span>
+                        <span class="sw-wrap"><input type="checkbox" id="c-beep-low" /><span class="sw-track"></span></span>
+                      </label>
+                    </div>
+                  </div>
+                </details>
               </div>
             </div>
           </div>
@@ -440,11 +431,13 @@
               <div class="card-head">
                 <div>
                   <h2>Live Terminal Map</h2>
-                  <p class="card-sub">Matches engraved box screw terminals · updates live</p>
+                  <p class="card-sub">Matches engraved box terminals · updates live</p>
                 </div>
                 <span class="unsaved-pill hidden" id="cfg-dirty">Unsaved</span>
               </div>
-              <div id="live-diagram" class="terminal-list"></div>
+              <div id="live-diagram" class="terminal-list">
+                <p class="muted">Loading configuration…</p>
+              </div>
               <div class="sticky-save">
                 <button type="submit" class="btn primary lg full-w" id="btn-save-cfg">Save Gate &amp; Reader Settings</button>
               </div>
@@ -466,7 +459,7 @@
                 <small class="hint">Leave empty to start setup Access Point (Wiegand-Gate-Controller-XXXX)</small>
               </label>
               <label>Wi-Fi Password
-                <input type="password" id="c-wifi-pass" placeholder="(unchanged)" />
+                <input type="password" id="c-wifi-pass" placeholder="Not set" />
               </label>
               <label>mDNS Hostname (.local)
                 <input type="text" class="mono" id="c-wifi-host" />
@@ -492,32 +485,37 @@
                 </span>
                 <span class="sw-wrap"><input type="checkbox" id="c-mqtt-en" /><span class="sw-track"></span></span>
               </label>
-              <div class="grid two">
-                <label>Broker Host <input type="text" class="mono" id="c-mqtt-host" placeholder="192.168.1.10" /></label>
-                <label>Port <input type="number" class="mono" id="c-mqtt-port" min="1" max="65535" /></label>
+              <div id="grp-mqtt" class="stack">
+                <div class="grid two">
+                  <label>Broker Host <input type="text" class="mono" id="c-mqtt-host" placeholder="Broker hostname or IP" /></label>
+                  <label>Port <input type="number" class="mono" id="c-mqtt-port" min="1" max="65535" /></label>
+                </div>
+                <div class="grid two">
+                  <label>Username <input type="text" id="c-mqtt-user" /></label>
+                  <label>Password <input type="password" id="c-mqtt-pass" placeholder="Not set" /></label>
+                </div>
+                <div class="grid two">
+                  <label>Base Topic <input type="text" class="mono" id="c-mqtt-topic" /></label>
+                  <label>HA Discovery Prefix <input type="text" class="mono" id="c-mqtt-ha-pfx" /></label>
+                </div>
+                <label class="sw-field">
+                  <span class="sw-copy">
+                    <span class="sw-label">Publish Home Assistant Auto-Discovery</span>
+                    <span class="sw-desc">Creates cover/lock, contact, VIN &amp; trigger entities</span>
+                  </span>
+                  <span class="sw-wrap"><input type="checkbox" id="c-mqtt-ha" /><span class="sw-track"></span></span>
+                </label>
               </div>
-              <div class="grid two">
-                <label>Username <input type="text" id="c-mqtt-user" /></label>
-                <label>Password <input type="password" id="c-mqtt-pass" placeholder="(unchanged)" /></label>
-              </div>
-              <div class="grid two">
-                <label>Base Topic <input type="text" class="mono" id="c-mqtt-topic" /></label>
-                <label>HA Discovery Prefix <input type="text" class="mono" id="c-mqtt-ha-pfx" /></label>
-              </div>
-              <label class="sw-field">
-                <span class="sw-copy">
-                  <span class="sw-label">Publish Home Assistant Auto-Discovery</span>
-                  <span class="sw-desc">Creates cover/lock, contact, VIN &amp; trigger entities</span>
-                </span>
-                <span class="sw-wrap"><input type="checkbox" id="c-mqtt-ha" /><span class="sw-track"></span></span>
-              </label>
             </div>
           </div>
         </div>
 
         <div class="sticky-bar-bottom">
-          <span class="muted">Changes apply immediately and reconnect Wi-Fi / MQTT</span>
-          <button type="submit" class="btn primary">Save &amp; Reconnect Network</button>
+          <div class="row">
+            <span class="unsaved-pill hidden" id="net-dirty">Unsaved</span>
+            <span class="muted">Changes apply immediately and reconnect Wi-Fi / MQTT</span>
+          </div>
+          <button type="submit" class="btn primary" id="btn-save-net">Save &amp; Reconnect Network</button>
         </div>
       </form>
     </section>
@@ -528,18 +526,17 @@
         <div class="card">
           <div class="card-head">
             <h2>Firmware Update (OTA)</h2>
-            <span class="muted mono">ESP32-C6</span>
           </div>
-          <p class="muted">Upload <code>firmware.bin</code>. Both firmware and this embedded Web UI update atomically.</p>
+          <p class="muted">Upload <code>firmware.bin</code>. Firmware and embedded Web UI update atomically.</p>
           <div class="stack">
             <label for="ota-file" class="dropzone" id="ota-drop">
-              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="17 8 12 3 7 8"/>
                 <line x1="12" y1="3" x2="12" y2="15"/>
               </svg>
               <span class="dz-title" id="ota-file-name">Drop <code>firmware.bin</code> here or click to browse</span>
-              <span class="dz-sub" id="ota-file-meta">Accepts compiled ESP32-C6 .bin image</span>
+              <span class="dz-sub" id="ota-file-meta">Select a compiled .bin release image</span>
               <input type="file" id="ota-file" accept=".bin" class="sr-only" />
             </label>
             <div class="prog-row hidden" id="ota-prog-wrap">
@@ -548,14 +545,24 @@
               </div>
               <span class="muted mono" id="ota-prog-pct">0%</span>
             </div>
-            <button type="button" class="btn primary" id="btn-ota-upload" disabled>Upload &amp; Flash</button>
+            <div>
+              <button type="button" class="btn primary" id="btn-ota-upload" disabled>Upload &amp; Flash</button>
+            </div>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-head"><h2>Maintenance &amp; Recovery</h2></div>
-          <p class="muted">Physical recovery button (<code>RST</code>): tap = reboot, hold 5 s = AP setup portal, hold 10 s = factory reset.</p>
-          <div class="stack">
+          <div class="card-head"><h2>Device Info &amp; Recovery</h2></div>
+          <dl class="kv sys-kv">
+            <dt>Firmware</dt><dd class="mono" id="sys-fw-detail">—</dd>
+            <dt>Uptime</dt><dd class="mono" id="sys-uptime">—</dd>
+            <dt>IP Address</dt><dd class="mono" id="sys-ip">—</dd>
+            <dt>MAC Address</dt><dd class="mono" id="sys-mac">—</dd>
+            <dt>Hostname</dt><dd class="mono" id="sys-host">—</dd>
+          </dl>
+          <hr class="sep" />
+          <p class="muted">Physical <code>RST</code> button: tap = reboot, hold 5 s = AP portal, hold 10 s = factory reset.</p>
+          <div class="row sys-actions">
             <button type="button" class="btn" id="btn-reboot">Reboot Device</button>
             <button type="button" class="btn danger" id="btn-factory-reset">Factory Reset</button>
           </div>
@@ -565,7 +572,7 @@
   </main>
 
   <footer class="prov-footer">
-    <span class="mono" id="hdr-meta">Loading firmware info...</span>
+    <span class="mono" id="hdr-meta">Connecting…</span>
     <span>SELV 9–32 V DC · Convenience access trigger only — never replaces gate safety photocells or E-stop</span>
   </footer>
 

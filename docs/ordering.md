@@ -6,9 +6,9 @@ All frozen manufacturing outputs live under `hardware/releases/v1/`.
 
 Upload from `hardware/releases/v1/main/`:
 
-1. **Gerbers:** `main_gerbers.zip` (4-layer `1.6 mm` FR-4, `74.0 x 54.0 mm`).
+1. **Gerbers:** `main_gerbers.zip` (4-layer `1.6 mm` FR-4, `88.0 × 60.0 mm`).
 2. **SMT Assembly BOM & CPL:** `main_bom_jlc.csv` and `main_cpl_jlc.csv`.
-   - Select **JLCPCB Standard PCBA (double-sided)** — `v1` places ~55 small SMT parts on `B.Cu`, so single-sided Economic PCBA is not eligible.
+   - Select **JLCPCB Economic PCBA (single-sided, Top only)** — all `117` JLCPCB-assembled SMT parts are placed on `F.Cu` (`0` on `B.Cu`).
    - Every JLC-assembled part in `main_bom_jlc.csv` is verified against JLCPCB/EasyEDA pad geometry and pin names (`hardware/product/jlc_reference.json`), with live stock recorded in `main_assembly_check.csv`.
    - All passives are `0805` or `1206` for easy rework.
    - WAGO 2086 SMD push-in terminals `J2A`–`J5` (`2086-1203` / `2086-1204`) are SMT-assembled by JLCPCB (`C3309626`, `C3309718`). Confirm in-cart stock for `C3309626`, `C3309718`, and `C2870609` (`TCA9534DWR`) before checkout.
@@ -30,7 +30,7 @@ Order separately and solder/assemble after PCB arrival:
 Upload `hardware/releases/v1/enclosure/print/enclosure_plate.stl` to **JLC3DP**:
 
 - **Recommended material:** MJF `PA12` (Nylon, grey/black) or UV-stabilised `ASA`.
-- **Dimensions:** `78.8 x 58.8 x 27.7 mm` main body (`94.8 mm` width across corner mounting ears).
+- **Dimensions:** `92.8 × 64.8 × 27.7 mm` main body (`108.8 mm` width across corner mounting ears).
 - Individual STLs (`base_print.stl`, `lid_print.stl`) and STEPs (`base.step`, `lid.step`, `assembly.step`) are also included in `hardware/releases/v1/enclosure/`.
 
 ## 4. Initial Firmware Flash

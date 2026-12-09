@@ -45,7 +45,6 @@ std::string ApiJson::buildStatus(const core::DeviceConfig& cfg, const RuntimeSta
     doc["fw_version"] = rt.fw_version;
     doc["uptime_s"] = static_cast<std::uint64_t>(rt.uptime_ms / 1000ULL);
     doc["vin_v"] = core::round2(rt.vin_v);
-    doc["simulated"] = rt.simulated;
 
     JsonObject net = doc["network"].to<JsonObject>();
     net["wifi_connected"] = rt.wifi_connected;
@@ -53,7 +52,9 @@ std::string ApiJson::buildStatus(const core::DeviceConfig& cfg, const RuntimeSta
     net["ip"] = rt.ip;
     net["mac"] = rt.mac;
     net["rssi"] = rt.rssi_dbm;
+    net["mqtt_enabled"] = cfg.mqtt.enabled;
     net["mqtt_connected"] = rt.mqtt_connected;
+    net["hostname"] = cfg.wifi.hostname;
     net["antenna"] = rt.active_antenna;
 
     JsonObject g = doc["gate"].to<JsonObject>();
@@ -61,6 +62,8 @@ std::string ApiJson::buildStatus(const core::DeviceConfig& cfg, const RuntimeSta
     g["mode"] = core::toString(cfg.relay.mode);
     g["sensor_mode"] = core::toString(cfg.sensor.mode);
     g["hold_open"] = gate.holdOpenActive();
+    g["relay1_hold_open"] = cfg.relay.relay1_hold_open;
+    g["in3_enabled"] = cfg.sensor.in3_enabled;
     const auto rel = gate.logicalRelays();
     g["relay1"] = rel.relay1;
     g["relay2"] = rel.relay2;

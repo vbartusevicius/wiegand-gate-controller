@@ -67,7 +67,8 @@ void GatewayApp::onWiegandEvent(const wiegand::WiegandEvent& ev, std::uint64_t n
     const bool is_pin = (ev.kind == wiegand::WiegandEvent::Kind::Pin);
     const access::AuthMatch match = is_pin ? store_.authorizePin(ev.code) : store_.peekCard(ev.code);
     const char* src_name = is_pin ? "keypad" : "wiegand";
-    last_code_ = ev.code;
+    const std::string logged_code = is_pin ? "PIN" : ev.code;
+    last_code_ = logged_code;
 
     if (match.granted) {
         const bool open_only = !is_pin && cfg_.reader.card_action == CardActionMode::OpenOnly;
@@ -88,9 +89,9 @@ void GatewayApp::onWiegandEvent(const wiegand::WiegandEvent& ev, std::uint64_t n
         last_user_ = match.user_name;
         gate_.executeAccessTarget(match.target, now_ms, open_only);
         gate_.triggerGrantedFeedback(now_ms);
-        store_.addEvent({now_ms, "granted", src_name, match.user_name, ev.code});
-        notifyAccess(true, src_name, match.user_name, ev.code, now_ms);
-        publishTag(ev.code, match.user_name, true);
+        store_.addEvent({now_ms, "granted", src_name, match.user_name, logged_code});
+        notifyAccess(true, src_name, match.user_name, logged_code, now_ms);
+        publishTag(logged_code, match.user_name, true);
         return;
     }
 
@@ -106,9 +107,9 @@ void GatewayApp::onWiegandEvent(const wiegand::WiegandEvent& ev, std::uint64_t n
         last_denied_card_ms_ = now_ms;
     }
     gate_.triggerDeniedFeedback(now_ms);
-    store_.addEvent({now_ms, "denied", src_name, "-", ev.code});
-    notifyAccess(false, src_name, "-", ev.code, now_ms);
-    publishTag(ev.code, "", false);
+    store_.addEvent({now_ms, "denied", src_name, "-", logged_code});
+    notifyAccess(false, src_name, "-", logged_code, now_ms);
+    publishTag(logged_code, "", false);
 }
 
 void GatewayApp::onInputs(gate::RawInputs inputs, std::uint64_t now_ms) {

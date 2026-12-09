@@ -395,6 +395,90 @@ void test_uhf_open_only_and_card_cooldown() {
     TEST_ASSERT_TRUE(cfg_json.find("\"card_cooldown_ms\":15000") != std::string::npos);
 }
 
+void test_api_json_contract_and_pin_masking() {
+    core::GatewayApp app;
+    core::DeviceConfig cfg = app.config();
+    cfg.device_name = "Main Entry";
+    cfg.wifi.ssid = "OfficeNet";
+    cfg.wifi.password = "wifi-secret";
+    cfg.wifi.hostname = "main-entry";
+    cfg.mqtt.enabled = true;
+    cfg.mqtt.host = "broker.local";
+    cfg.mqtt.password = "mqtt-secret";
+    cfg.relay.relay1_hold_open = true;
+    cfg.sensor.in3_enabled = false;
+    app.applyConfig(cfg);
+
+    // Config build exposes password_set without leaking plaintext secrets
+    const std::string cfg_str = web::ApiJson::buildConfig(app.config());
+    TEST_ASSERT_TRUE(cfg_str.find("wifi-secret") == std::string::npos);
+    TEST_ASSERT_TRUE(cfg_str.find("mqtt-secret") == std::string::npos);
+    JsonDocument cfg_doc;
+    TEST_ASSERT_TRUE(deserializeJson(cfg_doc, cfg_str) == DeserializationError::Ok);
+    TEST_ASSERT_TRUE(cfg_doc["wifi"]["password_set"].as<bool>());
+    TEST_ASSERT_TRUE(cfg_doc["mqtt"]["password_set"].as<bool>());
+
+    // Empty password in patch preserves existing secret
+    core::DeviceConfig patched = app.config();
+    TEST_ASSERT_TRUE(web::ApiJson::applyConfigPatch(
+        "{\"wifi\":{\"password\":\"\"},\"mqtt\":{\"password\":\"\"}}", patched));
+    TEST_ASSERT_EQUAL_STRING("wifi-secret", patched.wifi.password.c_str());
+    TEST_ASSERT_EQUAL_STRING("mqtt-secret", patched.mqtt.password.c_str());
+
+    // User upsert requires at least card or pin
+    access::UserEntry empty_user;
+    TEST_ASSERT_FALSE(
+        web::ApiJson::parseUserUpsert("{\"name\":\"Nobody\",\"card\":\"\",\"pin\":\"\"}", empty_user));
+    access::UserEntry pin_user;
+    TEST_ASSERT_TRUE(web::ApiJson::parseUserUpsert(
+        "{\"name\":\"PinOnly\",\"card\":\"\",\"pin\":\"4321\",\"target\":\"pedestrian\"}", pin_user));
+    TEST_ASSERT_EQUAL_STRING("PinOnly", pin_user.name.c_str());
+    TEST_ASSERT_EQUAL(access::RelayTarget::Pedestrian, pin_user.target);
+    TEST_ASSERT_TRUE(app.store().upsertUser(pin_user));
+
+    // Keypad granted & denied events mask raw PIN digits in /api/events
+    app.onWiegandEvent({wiegand::WiegandEvent::Kind::Pin, 4, 0, "4321", 0, 0, true}, 1000);
+    app.onWiegandEvent({wiegand::WiegandEvent::Kind::Pin, 4, 0, "9876", 0, 0, true}, 2000);
+    const std::string ev_str = web::ApiJson::buildEvents(app.store());
+    TEST_ASSERT_TRUE(ev_str.find("4321") == std::string::npos);
+    TEST_ASSERT_TRUE(ev_str.find("9876") == std::string::npos);
+    JsonDocument ev_doc;
+    TEST_ASSERT_TRUE(deserializeJson(ev_doc, ev_str) == DeserializationError::Ok);
+    TEST_ASSERT_EQUAL_STRING("denied", ev_doc["events"][0]["type"].as<const char*>());
+    TEST_ASSERT_EQUAL_STRING("keypad", ev_doc["events"][0]["source"].as<const char*>());
+    TEST_ASSERT_EQUAL_STRING("PIN", ev_doc["events"][0]["code"].as<const char*>());
+    TEST_ASSERT_EQUAL_STRING("granted", ev_doc["events"][1]["type"].as<const char*>());
+    TEST_ASSERT_EQUAL_STRING("PinOnly", ev_doc["events"][1]["user"].as<const char*>());
+    TEST_ASSERT_EQUAL_STRING("PIN", ev_doc["events"][1]["code"].as<const char*>());
+
+    // Status payload includes all backend fields needed by UI and omits mock flag
+    web::RuntimeStatus rt;
+    rt.fw_version = "2026.12.09.0000";
+    rt.uptime_ms = 42000;
+    rt.vin_v = 24.12F;
+    rt.wifi_connected = true;
+    rt.ip = "10.0.0.15";
+    rt.mac = "112233445566";
+    rt.rssi_dbm = -58;
+    rt.mqtt_connected = true;
+    rt.active_antenna = "external";
+
+    const std::string st_str = web::ApiJson::buildStatus(app.config(), rt, app.gate(), app.store());
+    JsonDocument st_doc;
+    TEST_ASSERT_TRUE(deserializeJson(st_doc, st_str) == DeserializationError::Ok);
+    TEST_ASSERT_TRUE(st_doc["simulated"].isNull());
+    TEST_ASSERT_EQUAL_STRING("Main Entry", st_doc["device_name"].as<const char*>());
+    TEST_ASSERT_EQUAL_STRING("2026.12.09.0000", st_doc["fw_version"].as<const char*>());
+    TEST_ASSERT_EQUAL_UINT64(42, st_doc["uptime_s"].as<std::uint64_t>());
+    TEST_ASSERT_TRUE(st_doc["network"]["mqtt_enabled"].as<bool>());
+    TEST_ASSERT_TRUE(st_doc["network"]["mqtt_connected"].as<bool>());
+    TEST_ASSERT_EQUAL_STRING("main-entry", st_doc["network"]["hostname"].as<const char*>());
+    TEST_ASSERT_EQUAL_STRING("external", st_doc["network"]["antenna"].as<const char*>());
+    TEST_ASSERT_TRUE(st_doc["gate"]["relay1_hold_open"].as<bool>());
+    TEST_ASSERT_FALSE(st_doc["gate"]["in3_enabled"].as<bool>());
+    TEST_ASSERT_EQUAL_UINT32(1, st_doc["users_count"].as<std::uint32_t>());
+}
+
 int main() {
     UNITY_BEGIN();
     RUN_TEST(test_wiegand_26_valid_and_bad_parity);
@@ -406,5 +490,6 @@ int main() {
     RUN_TEST(test_restart_button_and_door_hold_open);
     RUN_TEST(test_antenna_auto_selection_and_json);
     RUN_TEST(test_uhf_open_only_and_card_cooldown);
+    RUN_TEST(test_api_json_contract_and_pin_masking);
     return UNITY_END();
 }
