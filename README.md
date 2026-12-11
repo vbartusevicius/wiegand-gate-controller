@@ -6,8 +6,6 @@
   </picture>
 </p>
 
-<h1 align="center">Wiegand Gate Controller</h1>
-
 <p align="center">
   <strong>Turn any 12 V Wiegand card/keypad reader into a standalone, Home Assistant–ready gate &amp; door controller.</strong>
 </p>
