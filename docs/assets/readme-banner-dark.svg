@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 180" width="880" height="180" role="img" aria-label="Wiegand Gate Controller">
+  <rect width="880" height="180" rx="14" fill="#0d1117"/>
+  <rect x="1" y="1" width="878" height="178" rx="13" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <!-- Left: Compact enclosure & terminal motif -->
+  <g transform="translate(34,26)">
+    <rect x="0" y="10" width="144" height="106" rx="10" fill="#0d1117" stroke="#58a6ff" stroke-width="2"/>
+    <!-- Top 4 terminal blocks -->
+    <rect x="12" y="0" width="24" height="14" rx="2" fill="#58a6ff"/>
+    <rect x="42" y="0" width="24" height="14" rx="2" fill="#58a6ff"/>
+    <rect x="74" y="0" width="28" height="14" rx="2" fill="#8b949e"/>
+    <rect x="108" y="0" width="24" height="14" rx="2" fill="#8b949e"/>
+    <!-- Bottom 2 terminal blocks -->
+    <rect x="14" y="112" width="32" height="14" rx="2" fill="#d29922"/>
+    <rect x="54" y="112" width="54" height="14" rx="2" fill="#3fb950"/>
+    <!-- Internal PCB trace lines & ESP32-C6 chip -->
+    <rect x="48" y="42" width="48" height="36" rx="4" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+    <text x="72" y="64" text-anchor="middle" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11" font-weight="700" fill="#e6edf3">C6</text>
+    <path d="M24 14 V32 H56 M54 14 V42 M88 14 V32 H80 M30 112 V88 H56 M81 112 V78" fill="none" stroke="#58a6ff" stroke-width="1.4" opacity="0.65"/>
+    <!-- NET / GATE status LEDs + RST button -->
+    <circle cx="116" cy="94" r="5" fill="#3fb950"/>
+    <circle cx="130" cy="94" r="5" fill="#58a6ff"/>
+    <rect x="14" y="88" width="14" height="12" rx="3" fill="none" stroke="#8b949e" stroke-width="1.5"/>
+  </g>
+  <!-- Right: Wordmark & telemetry strip -->
+  <g transform="translate(212,48)">
+    <text x="0" y="0" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="1.6" fill="#58a6ff">OPEN-SOURCE ACCESS CONTROL GATEWAY</text>
+    <text x="0" y="42" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="34" font-weight="800" fill="#e6edf3">Wiegand Gate Controller</text>
+    <text x="0" y="72" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#8b949e">12 V Wiegand readers to gate controllers &amp; Home Assistant · 500-user offline Web UI</text>
+    <g transform="translate(0,90)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="600">
+      <rect x="0" y="0" width="98" height="24" rx="5" fill="#0d1117" stroke="#30363d"/>
+      <text x="49" y="16" text-anchor="middle" fill="#e6edf3">9–32 V DC</text>
+      <rect x="108" y="0" width="128" height="24" rx="5" fill="#0d1117" stroke="#30363d"/>
+      <text x="172" y="16" text-anchor="middle" fill="#e6edf3">2× Form-C Relays</text>
+      <rect x="246" y="0" width="118" height="24" rx="5" fill="#0d1117" stroke="#30363d"/>
+      <text x="305" y="16" text-anchor="middle" fill="#e6edf3">3× Opto Inputs</text>
+      <rect x="374" y="0" width="136" height="24" rx="5" fill="#0d1117" stroke="#30363d"/>
+      <text x="442" y="16" text-anchor="middle" fill="#3fb950">1-Sided 88×60 mm</text>
+    </g>
+  </g>
+</svg>
