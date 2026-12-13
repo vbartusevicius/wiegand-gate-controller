@@ -93,10 +93,13 @@ def test_footprint_jedec_ccw_chirality(board_and_bom):
         fp = board.FindFootprintByReference(ref)
         mpn = row["MPN"]
         if ref.startswith("J"):
-            # Terminal blocks: two inline SMD pads per pole, monotonic pole spacing along connector axis
+            # Terminal blocks: 3.5 mm pitch THT screw terminals, monotonic pole spacing along connector axis
+            assert fp.GetAttributes() & pcbnew.FP_THROUGH_HOLE, f"{ref} ({mpn}) must be through-hole THT"
             by_pole: dict[int, list[tuple[float, float]]] = defaultdict(list)
             for pad in fp.Pads():
                 if pad.GetNumber().isdigit():
+                    drill_mm = pcbnew.ToMM(pad.GetDrillSize().x)
+                    assert 1.15 <= drill_mm <= 1.35, f"{ref} pad {pad.GetNumber()} drill {drill_mm:.2f} mm out of [1.15, 1.35]"
                     by_pole[int(pad.GetNumber())].append(mount_view_xy(fp, pad.GetPosition().x, pad.GetPosition().y))
             poles = sorted(by_pole)
             assert len(poles) >= 2
@@ -429,3 +432,44 @@ def test_diode_polarity_and_silkscreen_marks(board_and_bom):
             cy = (pcbnew.ToMM(c_bb.GetTop()) + pcbnew.ToMM(c_bb.GetBottom())) / 2
             nearest = min(pad_xy, key=lambda n: math.hypot(cx - pad_xy[n][0], cy - pad_xy[n][1]))
             assert nearest == "1", f"{ref} silkscreen Pin-1 dot closest to pad {nearest}, expected pad 1"
+
+
+def test_tht_screw_terminals_pinout_and_single_sided_smt(board_and_bom):
+    """Verify all 7 THT screw terminals match exact 1:1 pin-to-net mapping, are excluded from JLC SMT, and 0 B.Cu parts."""
+    board, bom_by_ref = board_and_bom
+    bottom_refs = [fp.GetReference() for fp in board.Footprints() if fp.IsFlipped()]
+    assert bottom_refs == [], f"Expected 100% single-sided Top-only assembly (0 B.Cu parts), got {bottom_refs}"
+
+    expected_terminals = {
+        "J1": ("KF350-3.5-2P", "C474892", {"1": "VIN_RAW", "2": "GND"}),
+        "J2A": ("KF350-3.5-3P", "C474893", {"1": "+12V_RDR_OUT", "2": "GND", "3": "WG_D0_TERM"}),
+        "J2B": ("KF350-3.5-3P", "C474893", {"1": "WG_D1_TERM", "2": "WG_LED_TERM", "3": "WG_BEEP_TERM"}),
+        "J3A": ("KF350-3.5-3P", "C474893", {"1": "R1_COM", "2": "R1_NO", "3": "R1_NC"}),
+        "J3B": ("KF350-3.5-3P", "C474893", {"1": "R2_COM", "2": "R2_NO", "3": "R2_NC"}),
+        "J4": ("LXW128V-3.50-4P", "C53447011", {"1": "IN1_P", "2": "IN1_N", "3": "IN2_P", "4": "IN2_N"}),
+        "J5": ("LXW128V-3.50-4P", "C53447011", {"1": "IN3_P", "2": "IN3_N", "3": "+12V_RDR_OUT", "4": "GND"}),
+    }
+
+    rel_dir = REPO / "hardware/releases" / VARIANT
+    with open(rel_dir / "main/main_bom_jlc.csv", newline="") as f:
+        jlc_refs = {r.strip() for row in csv.DictReader(f) for r in row["Designator"].split(",") if r.strip()}
+    with open(rel_dir / "main/main_cpl_jlc.csv", newline="") as f:
+        cpl_refs = {row["Designator"].strip() for row in csv.DictReader(f) if row["Designator"].strip()}
+    with open(rel_dir / "main/main_hand_fit.csv", newline="") as f:
+        hand_fit = {row["Designator"].strip(): row for row in csv.DictReader(f)}
+    with open(rel_dir / "order_lcsc.csv", newline="") as f:
+        order_lcsc = {row["LCSC Part Number"].strip(): row for row in csv.DictReader(f)}
+
+    for ref, (mpn, lcsc, expected_nets) in expected_terminals.items():
+        fp = board.FindFootprintByReference(ref)
+        assert fp is not None, f"Missing terminal {ref}"
+        assert fp.GetAttributes() & pcbnew.FP_THROUGH_HOLE, f"{ref} must be THT"
+        assert pad_nets(fp) == expected_nets, f"{ref} pin-to-net mismatch: {pad_nets(fp)} != {expected_nets}"
+        assert bom_by_ref[ref]["MPN"] == mpn
+        assert bom_by_ref[ref]["LCSC"] == lcsc
+        assert bom_by_ref[ref]["Assembly"] == "hand-fit"
+        assert bom_by_ref[ref]["Type"] == "THT"
+        assert ref not in jlc_refs, f"{ref} must be excluded from main_bom_jlc.csv"
+        assert ref not in cpl_refs, f"{ref} must be excluded from main_cpl_jlc.csv"
+        assert ref in hand_fit and hand_fit[ref]["LCSC"] == lcsc
+        assert lcsc in order_lcsc and f"main:{ref}" in order_lcsc[lcsc]["Designators"]

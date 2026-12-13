@@ -11,12 +11,6 @@
   description: Female sockets soldered onto main U3
   source: Mouser 200-CES10702GS / Digi-Key
   category: electronics
-- item: 2-pole 3.5 mm SMD push-in terminal block
-  qty: 1
-  part: WAGO 2086-1202/700-000/997-604 (2-pole 3.5 mm SMD push-in)
-  description: Hand-soldered onto main J1 (not stocked at JLCPCB)
-  source: Digi-Key 2946-2086-1202/700-000/997-604CT-ND / Mouser
-  category: electronics
 - item: External 2.4 GHz U.FL Adhesive Antenna (optional, recommended)
   qty: 1
   part: Molex 1461530100 (100 mm coax, LCSC C152350) or 1461530200 (200 mm)
@@ -28,8 +22,8 @@
 - item: 3D-printed enclosure (base + lid print plate)
   qty: 1
   part: enclosure/print/enclosure_plate.stl (MJF PA12 or UV-stabilised ASA)
-  description: Compact 78.8 x 58.8 x 27.7 mm enclosure (94.8 mm across ears) sized
-    for the ROGER BH30 battery bay
+  description: Compact 92.8 x 64.8 x 27.7 mm enclosure (108.8 mm across ears, 28.3
+    mm over button bump) sized for the ROGER BH30 battery bay
   source: JLC3DP (PA12 / ASA)
   category: printed
 - item: M3 Stainless Fastener Set

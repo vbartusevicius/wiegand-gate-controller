@@ -117,22 +117,6 @@ def add_3d_models(board):
             m = pcbnew.FP_3DMODEL()
             m.m_Filename = "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm.step"
             fp.Add3DModel(m)
-        elif fp_name in (
-            "TerminalBlock_WAGO_2086-1202_SMD",
-            "TerminalBlock_WAGO_2086-1203_SMD",
-            "TerminalBlock_WAGO_2086-1204_SMD",
-        ):
-            poles = {"TerminalBlock_WAGO_2086-1202_SMD": 2, "TerminalBlock_WAGO_2086-1203_SMD": 3, "TerminalBlock_WAGO_2086-1204_SMD": 4}[fp_name]
-            cx = (poles - 1) * 1.75
-            for i in reversed(range(len(models))):
-                del models[i]
-            m = pcbnew.FP_3DMODEL()
-            m.m_Filename = (
-                f"${{KICAD10_3DMODEL_DIR}}/TerminalBlock_Phoenix.3dshapes/"
-                f"TerminalBlock_Phoenix_PT-1,5-{poles}-3.5-H_1x0{poles}_P3.50mm_Horizontal.step"
-            )
-            m.m_Offset = pcbnew.VECTOR3D(-cx, -2.0, 0)
-            fp.Add3DModel(m)
         elif fp_name == "XIAO_ESP32C6_Header":
             for i in reversed(range(len(models))):
                 del models[i]

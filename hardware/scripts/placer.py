@@ -483,82 +483,89 @@ def uncross_and_align_passives(
 
     flips = 0
     aligned = 0
-    for fp in sorted(board.Footprints(), key=lambda f: f.GetReference()):
-        if not _is_symmetric_two_pin_passive(fp):
-            continue
-        ref = fp.GetReference()
-        side = "back" if fp.IsFlipped() else "front"
-        rot = round(fp.GetOrientationDegrees()) % 360
-        cx, cy = pcbnew.ToMM(fp.GetPosition().x), -pcbnew.ToMM(fp.GetPosition().y)
-        pads = sorted((p for p in fp.Pads() if p.GetNumber()), key=lambda p: p.GetNumber())
-        n1, n2 = pads[0].GetNetname(), pads[1].GetNetname()
-        p1 = (pcbnew.ToMM(pads[0].GetPosition().x), -pcbnew.ToMM(pads[0].GetPosition().y))
-        p2 = (pcbnew.ToMM(pads[1].GetPosition().x), -pcbnew.ToMM(pads[1].GetPosition().y))
-
-        pref = [explicit_parents[ref]] if ref in explicit_parents else []
-        shared = _find_shared_parent_pins(board, ref, n1, n2, all_refs, preferred_refs=pref, ref_xy=(cx, cy))
-        if shared is not None:
-            _, t1, t2 = shared
-        else:
-            t1 = nearest_other_pad(ref, n1, (cx, cy))
-            t2 = nearest_other_pad(ref, n2, (cx, cy))
-            if t1 is None or t2 is None:
+    for _pass in range(5):
+        pass_flips = 0
+        pass_aligned = 0
+        for fp in sorted(board.Footprints(), key=lambda f: f.GetReference()):
+            if not _is_symmetric_two_pin_passive(fp):
                 continue
+            ref = fp.GetReference()
+            side = "back" if fp.IsFlipped() else "front"
+            rot = round(fp.GetOrientationDegrees()) % 360
+            cx, cy = pcbnew.ToMM(fp.GetPosition().x), -pcbnew.ToMM(fp.GetPosition().y)
+            pads = sorted((p for p in fp.Pads() if p.GetNumber()), key=lambda p: p.GetNumber())
+            n1, n2 = pads[0].GetNetname(), pads[1].GetNetname()
+            p1 = (pcbnew.ToMM(pads[0].GetPosition().x), -pcbnew.ToMM(pads[0].GetPosition().y))
+            p2 = (pcbnew.ToMM(pads[1].GetPosition().x), -pcbnew.ToMM(pads[1].GetPosition().y))
 
-        # 1. Zero-courtyard 180 deg uncrossing
-        rot_180 = (rot + 180) % 360
-        geoms_180 = measure_footprint(fp, side, (rot_180,))[rot_180]
-        p1_off = next((x, y) for x, y, n in geoms_180.pads[n1] if n == pads[0].GetNumber())
-        p2_off = next((x, y) for x, y, n in geoms_180.pads[n2] if n == pads[1].GetNumber())
-        p1_180 = (cx + p1_off[0], cy + p1_off[1])
-        p2_180 = (cx + p2_off[0], cy + p2_off[1])
+            pref = [explicit_parents[ref]] if ref in explicit_parents else []
+            shared = _find_shared_parent_pins(board, ref, n1, n2, all_refs, preferred_refs=pref, ref_xy=(cx, cy))
+            if shared is not None:
+                _, t1, t2 = shared
+            else:
+                t1 = nearest_other_pad(ref, n1, (cx, cy))
+                t2 = nearest_other_pad(ref, n2, (cx, cy))
+                if t1 is None or t2 is None:
+                    continue
 
-        sc_cur = score_pads(p1, p2, t1, t2)
-        sc_180 = score_pads(p1_180, p2_180, t1, t2)
-        if sc_180 < sc_cur - 1e-4:
-            fp.SetOrientationDegrees(rot_180)
-            rot = rot_180
-            p1, p2 = p1_180, p2_180
-            sc_cur = sc_180
-            flips += 1
+            # 1. Zero-courtyard 180 deg uncrossing
+            rot_180 = (rot + 180) % 360
+            geoms_180 = measure_footprint(fp, side, (rot_180,))[rot_180]
+            p1_off = next((x, y) for x, y, n in geoms_180.pads[n1] if n == pads[0].GetNumber())
+            p2_off = next((x, y) for x, y, n in geoms_180.pads[n2] if n == pads[1].GetNumber())
+            p1_180 = (cx + p1_off[0], cy + p1_off[1])
+            p2_180 = (cx + p2_off[0], cy + p2_off[1])
 
-        # 2. Adjacent pin-pair midpoint alignment (<= 4.0 mm apart on shared parent, clash-free)
-        if shared is not None:
-            pin_span = math.hypot(t2[0] - t1[0], t2[1] - t1[1])
-            mid = (0.5 * (t1[0] + t2[0]), 0.5 * (t1[1] + t2[1]))
-            if 0.2 <= pin_span <= 4.0 and math.hypot(cx - mid[0], cy - mid[1]) <= 6.0:
-                ux, uy = (t2[0] - t1[0]) / pin_span, (t2[1] - t1[1]) / pin_span
-                pvx, pvy = p2[0] - p1[0], p2[1] - p1[1]
-                plen = math.hypot(pvx, pvy)
-                if plen > 0.1 and abs((pvx * ux + pvy * uy) / plen) > 0.9:
-                    proj = (mid[0] - cx) * ux + (mid[1] - cy) * uy
-                    nx = round((cx + proj * ux) / GRID_MM) * GRID_MM
-                    ny = round((cy + proj * uy) / GRID_MM) * GRID_MM
-                    if math.hypot(nx - cx, ny - cy) >= GRID_MM:
-                        cand_box = _fp_board_bbox(fp, nx, ny, side, rot)
-                        in_bounds = (
-                            cand_box[0] >= edge_margin
-                            and cand_box[1] >= edge_margin
-                            and cand_box[2] <= w_mm - edge_margin
-                            and cand_box[3] <= h_mm - edge_margin
-                        )
-                        if in_bounds and not any(_boxes_overlap(cand_box, ob, 0.0) for ob in static_obs[side]):
-                            clash = False
-                            for ofp in board.Footprints():
-                                if ofp.GetReference() == ref or ("back" if ofp.IsFlipped() else "front") != side:
-                                    continue
-                                ocx, ocy = pcbnew.ToMM(ofp.GetPosition().x), -pcbnew.ToMM(ofp.GetPosition().y)
-                                orot = round(ofp.GetOrientationDegrees()) % 360
-                                obox = _fp_board_bbox(ofp, ocx, ocy, side, orot)
-                                if _boxes_overlap(cand_box, obox, 0.25):
-                                    clash = True
-                                    break
-                            if not clash:
-                                dx_s, dy_s = nx - cx, ny - cy
-                                sc_new = score_pads((p1[0] + dx_s, p1[1] + dy_s), (p2[0] + dx_s, p2[1] + dy_s), t1, t2)
-                                if sc_new <= sc_cur + 1e-4:
-                                    fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(nx), pcbnew.FromMM(-ny)))
-                                    aligned += 1
+            sc_cur = score_pads(p1, p2, t1, t2)
+            sc_180 = score_pads(p1_180, p2_180, t1, t2)
+            if sc_180 < sc_cur - 1e-4:
+                fp.SetOrientationDegrees(rot_180)
+                rot = rot_180
+                p1, p2 = p1_180, p2_180
+                sc_cur = sc_180
+                flips += 1
+                pass_flips += 1
+
+            # 2. Adjacent pin-pair midpoint alignment (<= 4.0 mm apart on shared parent, clash-free)
+            if shared is not None:
+                pin_span = math.hypot(t2[0] - t1[0], t2[1] - t1[1])
+                mid = (0.5 * (t1[0] + t2[0]), 0.5 * (t1[1] + t2[1]))
+                if 0.2 <= pin_span <= 4.0 and math.hypot(cx - mid[0], cy - mid[1]) <= 6.0:
+                    ux, uy = (t2[0] - t1[0]) / pin_span, (t2[1] - t1[1]) / pin_span
+                    pvx, pvy = p2[0] - p1[0], p2[1] - p1[1]
+                    plen = math.hypot(pvx, pvy)
+                    if plen > 0.1 and abs((pvx * ux + pvy * uy) / plen) > 0.9:
+                        proj = (mid[0] - cx) * ux + (mid[1] - cy) * uy
+                        nx = round((cx + proj * ux) / GRID_MM) * GRID_MM
+                        ny = round((cy + proj * uy) / GRID_MM) * GRID_MM
+                        if math.hypot(nx - cx, ny - cy) >= GRID_MM:
+                            cand_box = _fp_board_bbox(fp, nx, ny, side, rot)
+                            in_bounds = (
+                                cand_box[0] >= edge_margin
+                                and cand_box[1] >= edge_margin
+                                and cand_box[2] <= w_mm - edge_margin
+                                and cand_box[3] <= h_mm - edge_margin
+                            )
+                            if in_bounds and not any(_boxes_overlap(cand_box, ob, 0.0) for ob in static_obs[side]):
+                                clash = False
+                                for ofp in board.Footprints():
+                                    if ofp.GetReference() == ref or ("back" if ofp.IsFlipped() else "front") != side:
+                                        continue
+                                    ocx, ocy = pcbnew.ToMM(ofp.GetPosition().x), -pcbnew.ToMM(ofp.GetPosition().y)
+                                    orot = round(ofp.GetOrientationDegrees()) % 360
+                                    obox = _fp_board_bbox(ofp, ocx, ocy, side, orot)
+                                    if _boxes_overlap(cand_box, obox, 0.25):
+                                        clash = True
+                                        break
+                                if not clash:
+                                    dx_s, dy_s = nx - cx, ny - cy
+                                    sc_new = score_pads((p1[0] + dx_s, p1[1] + dy_s), (p2[0] + dx_s, p2[1] + dy_s), t1, t2)
+                                    if sc_new <= sc_cur + 1e-4:
+                                        fp.SetPosition(pcbnew.VECTOR2I(pcbnew.FromMM(nx), pcbnew.FromMM(-ny)))
+                                        aligned += 1
+                                        pass_aligned += 1
+        if pass_flips == 0 and pass_aligned == 0:
+            break
 
     return {"flips": flips, "aligned": aligned}
 

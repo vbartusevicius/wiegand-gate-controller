@@ -21,41 +21,41 @@ frame:
   pours:
     - { net: GND, layers: [In1.Cu], region: { x0: 0.5, y0: 0.5, x1: 87.5, y1: 59.5 } }
   silk_labels:
-    - { text: "VIN+",  x: 3.75,  y: 14.3, layer: F.SilkS }
-    - { text: "GND",   x: 7.25,  y: 14.3, layer: F.SilkS }
-    - { text: "12V",   x: 12.10, y: 14.3, layer: F.SilkS }
-    - { text: "GND",   x: 15.60, y: 14.3, layer: F.SilkS }
-    - { text: "D0",    x: 19.10, y: 14.3, layer: F.SilkS }
-    - { text: "D1",    x: 23.70, y: 14.3, layer: F.SilkS }
-    - { text: "LED",   x: 27.20, y: 14.3, layer: F.SilkS }
-    - { text: "BEEP",  x: 30.70, y: 14.3, layer: F.SilkS }
-    - { text: "R1X",   x: 3.70,  y: 44.9, layer: F.SilkS }
-    - { text: "R1O",   x: 7.20,  y: 44.9, layer: F.SilkS }
-    - { text: "R1C",   x: 10.70, y: 44.9, layer: F.SilkS }
-    - { text: "R2X",   x: 15.30, y: 44.9, layer: F.SilkS }
-    - { text: "R2O",   x: 18.80, y: 44.9, layer: F.SilkS }
-    - { text: "R2C",   x: 22.30, y: 44.9, layer: F.SilkS }
-    - { text: "IN2-",  x: 27.75, y: 44.9, layer: F.SilkS }
-    - { text: "IN2+",  x: 31.25, y: 44.9, layer: F.SilkS }
-    - { text: "IN1-",  x: 34.75, y: 44.9, layer: F.SilkS }
-    - { text: "IN1+",  x: 38.25, y: 44.9, layer: F.SilkS }
-    - { text: "GND",   x: 43.75, y: 44.9, layer: F.SilkS }
-    - { text: "+12",   x: 47.25, y: 44.9, layer: F.SilkS }
-    - { text: "IN3-",  x: 50.75, y: 44.9, layer: F.SilkS }
-    - { text: "IN3+",  x: 54.25, y: 44.9, layer: F.SilkS }
+    - { text: "VIN+",  x: 3.75,  y: 10.4, layer: F.SilkS }
+    - { text: "GND",   x: 7.25,  y: 10.4, layer: F.SilkS }
+    - { text: "12V",   x: 12.25, y: 10.4, layer: F.SilkS }
+    - { text: "GND",   x: 15.75, y: 10.4, layer: F.SilkS }
+    - { text: "D0",    x: 19.25, y: 10.4, layer: F.SilkS }
+    - { text: "D1",    x: 24.25, y: 10.4, layer: F.SilkS }
+    - { text: "LED",   x: 27.75, y: 10.4, layer: F.SilkS }
+    - { text: "BEEP",  x: 31.25, y: 10.4, layer: F.SilkS }
+    - { text: "R1X",   x: 3.75,  y: 49.6, layer: F.SilkS }
+    - { text: "R1O",   x: 7.25,  y: 49.6, layer: F.SilkS }
+    - { text: "R1C",   x: 10.75, y: 49.6, layer: F.SilkS }
+    - { text: "R2X",   x: 15.75, y: 49.6, layer: F.SilkS }
+    - { text: "R2O",   x: 19.25, y: 49.6, layer: F.SilkS }
+    - { text: "R2C",   x: 22.75, y: 49.6, layer: F.SilkS }
+    - { text: "IN2-",  x: 27.75, y: 49.6, layer: F.SilkS }
+    - { text: "IN2+",  x: 31.25, y: 49.6, layer: F.SilkS }
+    - { text: "IN1-",  x: 34.75, y: 49.6, layer: F.SilkS }
+    - { text: "IN1+",  x: 38.25, y: 49.6, layer: F.SilkS }
+    - { text: "GND",   x: 43.75, y: 49.6, layer: F.SilkS }
+    - { text: "+12",   x: 47.25, y: 49.6, layer: F.SilkS }
+    - { text: "IN3-",  x: 50.75, y: 49.6, layer: F.SilkS }
+    - { text: "IN3+",  x: 54.25, y: 49.6, layer: F.SilkS }
     - { text: "RST",   x: 41.5,  y: 2.0,  layer: F.SilkS }
     - { text: "NET",   x: 52.0,  y: 1.5,  layer: F.SilkS }
     - { text: "GATE",  x: 64.0,  y: 1.5,  layer: F.SilkS }
 
 # Explicit per-ref datasheet max heights (mm) for tall/exceptional parts.
 heights:
-  J1: 8.3
-  J2A: 8.3
-  J2B: 8.3
-  J3A: 8.3
-  J3B: 8.3
-  J4: 8.3
-  J5: 8.3
+  J1: 8.8
+  J2A: 8.8
+  J2B: 8.8
+  J3A: 8.8
+  J3B: 8.8
+  J4: 8.5
+  J5: 8.5
   U3: 11.0
   K1: 9.4
   K2: 9.4
@@ -83,24 +83,25 @@ footprint_heights:
   L_Sunlord_SWPA6045S: 4.5               # SWPA6045S inductor, max 4.5
   Relay_DPDT_Omron_G6S-2F_2A: 9.4        # Omron G6S-2F relay
   SW_SPST_B3U-1000P: 1.5                 # Omron B3U-1000P tact switch
-  TerminalBlock_WAGO_2086-1202_SMD: 8.3  # WAGO 2086 SMD terminal block
-  TerminalBlock_WAGO_2086-1203_SMD: 8.3
-  TerminalBlock_WAGO_2086-1204_SMD: 8.3
+  TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal: 8.8  # KF350-3.5-2P (C474892)
+  TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal: 8.8  # KF350-3.5-3P (C474893)
+  TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal: 8.5  # LXW128V-3.50-4P (C53447011)
   XIAO_ESP32C6_Header: 11.0              # XIAO module on Samtec CES-107 sockets
 
 # Mechanical & enclosure-mated anchors only (all other 109 active/passive parts solved by 2-stage CP-SAT)
+# Note: TerminalBlock_Phoenix_PT-1,5-*-3.5-H origin is Pad 1; rot=0 wire-entry faces -y, rot=180 faces +y.
 anchors:
-  J1:  { x: 5.5,  y: 7.5,  rot: 0,   side: front }
-  J2A: { x: 15.6, y: 7.5,  rot: 0,   side: front }
-  J2B: { x: 27.2, y: 7.5,  rot: 0,   side: front }
-  SW1: { x: 41.5, y: 6.2,  rot: 0,   side: front }
-  D6:  { x: 52.0, y: 6.2,  rot: 180, side: front }
-  D7:  { x: 64.0, y: 6.2,  rot: 180, side: front }
-  J3A: { x: 7.2,  y: 52.5, rot: 180, side: front }
-  J3B: { x: 18.8, y: 52.5, rot: 180, side: front }
-  J4:  { x: 33.0, y: 52.5, rot: 180, side: front }
-  J5:  { x: 49.0, y: 52.5, rot: 180, side: front }
-  U3:  { x: 12.5, y: 27.0, rot: 90,  side: front }
+  J1:  { x: 3.75,  y: 5.8,  rot: 0,   side: front }
+  J2A: { x: 12.25, y: 5.8,  rot: 0,   side: front }
+  J2B: { x: 24.25, y: 5.8,  rot: 0,   side: front }
+  SW1: { x: 41.5,  y: 6.2,  rot: 0,   side: front }
+  D6:  { x: 52.0,  y: 6.2,  rot: 180, side: front }
+  D7:  { x: 64.0,  y: 6.2,  rot: 180, side: front }
+  J3A: { x: 10.75, y: 54.2, rot: 180, side: front }
+  J3B: { x: 22.75, y: 54.2, rot: 180, side: front }
+  J4:  { x: 38.25, y: 54.2, rot: 180, side: front }
+  J5:  { x: 54.25, y: 54.2, rot: 180, side: front }
+  U3:  { x: 12.5,  y: 27.0, rot: 90,  side: front }
 
 # 3D enclosure PCB support ledges, lid hold-down pins, button spring-tab pocket & XIAO RF antenna clearance
 keepouts:

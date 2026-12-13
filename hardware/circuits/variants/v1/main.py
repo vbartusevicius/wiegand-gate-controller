@@ -1,21 +1,21 @@
-"""V1 main board (74.0 x 54.0 mm, 4 layers, 1.6 mm):
-  Bottom edge (-y), WAGO 2086 SMD push-in terminals (3.5 mm pitch, side entry):
-    - J1  (2086-1202, 2P): 1=VIN+ (9-32V), 2=GND
-    - J2A (2086-1203, 3P): 1=+12V_RDR, 2=GND, 3=WG_D0
-    - J2B (2086-1203, 3P): 1=WG_D1, 2=WG_LED, 3=WG_BEEP
-  Top edge (+y), WAGO 2086 SMD push-in terminals (3.5 mm pitch, side entry):
-    - J3A (2086-1203, 3P): 1=R1_COM, 2=R1_NO, 3=R1_NC
-    - J3B (2086-1203, 3P): 1=R2_COM, 2=R2_NO, 3=R2_NC
-    - J4  (2086-1204, 4P): 1=IN1+, 2=IN1-, 3=IN2+, 4=IN2-
-    - J5  (2086-1204, 4P): 1=IN3+, 2=IN3-, 3=+12V_AUX, 4=GND
+"""V1 main board (88.0 x 60.0 mm, 4 layers, 1.6 mm):
+  Bottom edge (-y), vertical 3.5 mm THT screw terminals (side wire entry, top screws, hand-fit):
+    - J1  (KF350-3.5-2P, C474892, 2P): 1=VIN+ (9-32V), 2=GND
+    - J2A (KF350-3.5-3P, C474893, 3P): 1=+12V_RDR, 2=GND, 3=WG_D0
+    - J2B (KF350-3.5-3P, C474893, 3P): 1=WG_D1, 2=WG_LED, 3=WG_BEEP
+  Top edge (+y), vertical 3.5 mm THT screw terminals (side wire entry, top screws, hand-fit):
+    - J3A (KF350-3.5-3P, C474893, 3P): 1=R1_COM, 2=R1_NO, 3=R1_NC
+    - J3B (KF350-3.5-3P, C474893, 3P): 1=R2_COM, 2=R2_NO, 3=R2_NC
+    - J4  (LXW128V-3.50-4P, C53447011, 4P): 1=IN1+, 2=IN1-, 3=IN2+, 4=IN2-
+    - J5  (LXW128V-3.50-4P, C53447011, 4P): 1=IN3+, 2=IN3-, 3=+12V_AUX, 4=GND
 """
 
 from blocks import gate_io, mcu_xiao, power_24v, wiegand_io
 from common import block, part, power, power_flag, src
 
-WAGO_2P = "gateway_fp:TerminalBlock_WAGO_2086-1202_SMD"
-WAGO_3P = "gateway_fp:TerminalBlock_WAGO_2086-1203_SMD"
-WAGO_4P = "gateway_fp:TerminalBlock_WAGO_2086-1204_SMD"
+TERM_2P = "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal"
+TERM_3P = "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal"
+TERM_4P = "TerminalBlock_Phoenix:TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal"
 
 
 def term2(value, ref, source):
@@ -23,8 +23,8 @@ def term2(value, ref, source):
         "Connector",
         "Screw_Terminal_01x02",
         value,
-        WAGO_2P,
-        src(mpn="2086-1202/700-000/997-604", mfr="WAGO", hand=True, source=source),
+        TERM_2P,
+        src(mpn="KF350-3.5-2P", mfr="Cixi Kefa Elec", lcsc="C474892", hand=True, source=source),
         ref=ref,
     )
 
@@ -34,8 +34,8 @@ def term3(value, ref, source):
         "Connector",
         "Screw_Terminal_01x03",
         value,
-        WAGO_3P,
-        src(mpn="2086-1203/700-000/997-605", mfr="WAGO", lcsc="C3309626", source=source),
+        TERM_3P,
+        src(mpn="KF350-3.5-3P", mfr="Cixi Kefa Elec", lcsc="C474893", hand=True, source=source),
         ref=ref,
     )
 
@@ -45,8 +45,8 @@ def term4(value, ref, source):
         "Connector",
         "Screw_Terminal_01x04",
         value,
-        WAGO_4P,
-        src(mpn="2086-1204/700-000/997-605", mfr="WAGO", lcsc="C3309718", source=source),
+        TERM_4P,
+        src(mpn="LXW128V-3.50-4P", mfr="LXWCONN", lcsc="C53447011", hand=True, source=source),
         ref=ref,
     )
 

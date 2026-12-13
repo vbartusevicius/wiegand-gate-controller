@@ -91,6 +91,12 @@ def assembly_files(board, out, checks):
             kicad = round(fp.GetOrientationDegrees()) % 360
             layer = "Bottom" if fp.IsFlipped() else "Top"
             w.writerow([c.ref, c.lcsc, by_ref[c.ref]["mpn"], c.jlc_footprint, layer, kicad, c.placement.rotation, c.stock, "OK"])
+    with open(out / f"{board}_hand_fit.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["Designator", "Value", "Manufacturer part", "LCSC", "Notes"])
+        for p in sorted(by_ref.values(), key=lambda x: x["ref"]):
+            if p["assembly"] == "hand":
+                w.writerow([p["ref"], p["value"], p["mpn"], p.get("lcsc", ""), p["source"]])
 
 
 def main(version=VARIANT, boards=BOARDS):

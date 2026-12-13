@@ -1263,90 +1263,6 @@
         "16": "VCC"
       }
     },
-    "C3309626": {
-      "record": {
-        "componentModelEn": "2086-1203/700-000/997-605",
-        "componentBrandEn": "WAGO",
-        "componentSpecificationEn": "SMD,P=3.5mm",
-        "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2404031521_WAGO-2086-1203-700-000-997-605_C3309626.pdf",
-        "componentLibraryType": "expand",
-        "attributes": [
-          {
-            "attribute_name_en": "Operating Temperature",
-            "component_code": "C3309626",
-            "attribute_value_name": "-60℃~+105℃"
-          }
-        ]
-      },
-      "footprint": null,
-      "pads": null,
-      "pin_names": {}
-    },
-    "C3309718": {
-      "record": {
-        "componentModelEn": "2086-1204/700-000/997-605",
-        "componentBrandEn": "WAGO",
-        "componentSpecificationEn": "SMD,P=3.5mm",
-        "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2404031524_WAGO-2086-1204-700-000-997-605_C3309718.pdf",
-        "componentLibraryType": "expand",
-        "attributes": [
-          {
-            "attribute_name_en": "Operating Temperature",
-            "component_code": "C3309718",
-            "attribute_value_name": "-60℃~+105℃"
-          }
-        ]
-      },
-      "footprint": "CONN-SMD_4P-P3.50_2086-1204",
-      "pads": [
-        [
-          "1",
-          -5.249925999999967,
-          -4.400042000000082
-        ],
-        [
-          "1",
-          -5.249925999999967,
-          4.400041999999966
-        ],
-        [
-          "2",
-          -1.7500599999999678,
-          -4.400042000000082
-        ],
-        [
-          "2",
-          -1.7500599999999678,
-          4.400041999999966
-        ],
-        [
-          "3",
-          1.7500600000000832,
-          -4.400042000000082
-        ],
-        [
-          "3",
-          1.7500600000000832,
-          4.400041999999966
-        ],
-        [
-          "4",
-          5.249926000000082,
-          -4.400042000000082
-        ],
-        [
-          "4",
-          5.249926000000082,
-          4.400041999999966
-        ]
-      ],
-      "pin_names": {
-        "1": "1",
-        "2": "2",
-        "3": "3",
-        "4": "4"
-      }
-    },
     "C42379244": {
       "record": {
         "componentModelEn": "EL357N(C)(TA)-G",
@@ -1467,6 +1383,78 @@
         "9": "EP"
       }
     },
+    "C474892": {
+      "record": {
+        "componentModelEn": "KF350-3.5-2P",
+        "componentBrandEn": "Cixi Kefa Elec",
+        "componentSpecificationEn": "Plugin,P=3.5mm",
+        "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2303171000_Cixi-Kefa-Elec-KF350-3-5-2P_C474892.pdf",
+        "componentLibraryType": "expand",
+        "attributes": [
+          {
+            "attribute_name_en": "Operating Temperature",
+            "component_code": "C474892",
+            "attribute_value_name": "-40℃~+105℃"
+          }
+        ]
+      },
+      "footprint": "CONN-TH_P3.50_KF350-3.5-2P",
+      "pads": [
+        [
+          "1",
+          -1.7499329999999418,
+          -0.0
+        ],
+        [
+          "2",
+          1.7499330000000572,
+          -0.0
+        ]
+      ],
+      "pin_names": {
+        "1": "1",
+        "2": "2"
+      }
+    },
+    "C474893": {
+      "record": {
+        "componentModelEn": "KF350-3.5-3P",
+        "componentBrandEn": "Cixi Kefa Elec",
+        "componentSpecificationEn": "Plugin,P=3.5mm",
+        "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2303171000_Cixi-Kefa-Elec-KF350-3-5-3P_C474893.pdf",
+        "componentLibraryType": "expand",
+        "attributes": [
+          {
+            "attribute_name_en": "Operating Temperature",
+            "component_code": "C474893",
+            "attribute_value_name": "-40℃~+105℃"
+          }
+        ]
+      },
+      "footprint": "CONN-TH_3P-P3.50_KF350-3.5-3P",
+      "pads": [
+        [
+          "1",
+          -3.500120000000051,
+          -0.0
+        ],
+        [
+          "2",
+          -0.00012700000002587332,
+          -0.0
+        ],
+        [
+          "3",
+          3.499865999999999,
+          -0.0
+        ]
+      ],
+      "pin_names": {
+        "1": "1",
+        "2": "2",
+        "3": "3"
+      }
+    },
     "C47546": {
       "record": {
         "componentModelEn": "BAT54S,215",
@@ -1569,6 +1557,51 @@
       "pin_names": {
         "2": "2",
         "1": "1"
+      }
+    },
+    "C53447011": {
+      "record": {
+        "componentModelEn": "LXW128V-3.50-4P",
+        "componentBrandEn": "LXWCONN",
+        "componentSpecificationEn": "Plugin,P=3.5mm",
+        "dataManualUrl": null,
+        "componentLibraryType": "expand",
+        "attributes": [
+          {
+            "attribute_name_en": "Operating Temperature",
+            "component_code": "C53447011",
+            "attribute_value_name": "-40℃~+105℃"
+          }
+        ]
+      },
+      "footprint": "CONN-TH_4P-P3.50-KF350-4P-3.5MM",
+      "pads": [
+        [
+          "4",
+          5.249900600000031,
+          -0.00012700000002587332
+        ],
+        [
+          "3",
+          1.7500346000000317,
+          -0.00012700000002587332
+        ],
+        [
+          "2",
+          -1.750085400000019,
+          -0.00012700000002587332
+        ],
+        [
+          "1",
+          -5.249951400000018,
+          -0.00012700000002587332
+        ]
+      ],
+      "pin_names": {
+        "1": "1",
+        "2": "2",
+        "3": "3",
+        "4": "4"
       }
     },
     "C7394037": {

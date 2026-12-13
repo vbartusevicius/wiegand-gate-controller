@@ -38,7 +38,7 @@ UTILITY_ITEMS = [
         "item": "3D-printed enclosure (base + lid print plate)",
         "qty": 1,
         "part": "enclosure/print/enclosure_plate.stl (MJF PA12 or UV-stabilised ASA)",
-        "description": "Compact 78.8 x 58.8 x 27.7 mm enclosure (94.8 mm across ears) sized for the ROGER BH30 battery bay",
+        "description": "Compact 92.8 x 64.8 x 27.7 mm enclosure (108.8 mm across ears, 28.3 mm over button bump) sized for the ROGER BH30 battery bay",
         "source": "JLC3DP (PA12 / ASA)",
         "category": "printed",
     },
@@ -123,18 +123,6 @@ def collect_assembly_parts(variant, spec):
                 "part": "Samtec CES-107-02-G-S (1x7 2.54 mm female header, 5.08 mm tall)",
                 "description": f"Female sockets soldered onto {locs}",
                 "source": "Mouser 200-CES10702GS / Digi-Key",
-                "category": "electronics",
-            }
-        )
-    if "2086-1202/700-000/997-604" in hand_by_mpn:
-        locs = ", ".join(hand_by_mpn["2086-1202/700-000/997-604"]["locs"])
-        items.append(
-            {
-                "item": "2-pole 3.5 mm SMD push-in terminal block",
-                "qty": len(hand_by_mpn["2086-1202/700-000/997-604"]["locs"]),
-                "part": "WAGO 2086-1202/700-000/997-604 (2-pole 3.5 mm SMD push-in)",
-                "description": f"Hand-soldered onto {locs} (not stocked at JLCPCB)",
-                "source": "Digi-Key 2946-2086-1202/700-000/997-604CT-ND / Mouser",
                 "category": "electronics",
             }
         )

@@ -1,8 +1,8 @@
 """Parametric CadQuery compact enclosure for Wiegand Gate Controller & JLC3DP print plate.
 
 Coordinate frame = PCB frame:
-  PCB: x = 0..74.0, y = 0..54.0, z = 0..1.6 mm
-  Base floor: z = -5.2..-3.2 (2.0 mm thick), bottom clearance z = -3.2..0.0
+  PCB: x = 0..88.0, y = 0..60.0, z = 0..1.6 mm
+  Base floor: z = -5.2..-3.2 (2.0 mm thick), bottom clearance z = -3.2..0.0 (THT_DROP = 3.2 mm)
   Lid cavity ceiling: z = 20.5, lid roof: z = 20.5..22.5 (total height = 27.7 mm)
 """
 
@@ -69,9 +69,9 @@ SW1_XY = (41.5, 6.2)
 LED_NET_XY = (52.0, 6.2)
 LED_GATE_XY = (64.0, 6.2)
 
-# Terminal cutouts from components_main.json bounding boxes (+0.35 mm margin) for WAGO 2086 SMD push-in blocks
-BOTTOM_CUTOUTS = ((1.3, 33.2),)
-TOP_CUTOUTS = ((1.25, 56.7),)
+# Terminal cutouts from components_main.json bounding boxes (+0.30 mm margin) for 3.5 mm THT screw terminals
+BOTTOM_CUTOUTS = ((1.2, 33.8),)
+TOP_CUTOUTS = ((1.2, 56.8),)
 USB_Y = 27.0
 
 
@@ -88,8 +88,8 @@ def make_base():
     )
     base = base.cut(cavity)
 
-    # 4 PCB support ledges in verified B.Cu component-free zones (z = Z_FLOOR_TOP .. 0.0)
-    for lx, ly in ((1.5, 15.0), (1.5, 39.0), (PCB_W - 1.5, 4.0), (PCB_W - 1.5, 26.0)):
+    # 4 PCB support ledges in verified B.Cu component-free zones (z = Z_FLOOR_TOP .. 0.0), synced with layout_main.yaml
+    for lx, ly in ((1.5, 15.0), (1.5, 45.0), (PCB_W - 1.5, 4.0), (PCB_W - 1.5, 29.0)):
         ledge = cq.Workplane("XY").workplane(offset=Z_FLOOR_TOP).center(lx, ly).rect(3.0, 3.0).extrude(THT_DROP)
         base = base.union(ledge)
 
@@ -106,7 +106,7 @@ def make_base():
         slot = cq.Workplane("XY").workplane(offset=Z_BASE_BOT - 0.1).center(lx, ly).rect(3.5, 8.0).extrude(4.5)
         base = base.union(lug).cut(slot)
 
-    # Cutouts for bottom WAGO 2086 terminals J1, J2A, J2B on -Y wall (z = 1.5..Z_SPLIT, closed by lid)
+    # Cutouts for bottom 3.5 mm THT screw terminals J1, J2A, J2B on -Y wall (z = 1.5..Z_SPLIT, closed by lid)
     for wx0, wx1 in BOTTOM_CUTOUTS:
         cut = (
             cq.Workplane("XY")
@@ -117,7 +117,7 @@ def make_base():
         )
         base = base.cut(cut)
 
-    # Cutouts for top WAGO 2086 terminals J3A, J3B, J4, J5 on +Y wall (z = 1.5..Z_SPLIT, closed by lid)
+    # Cutouts for top 3.5 mm THT screw terminals J3A, J3B, J4, J5 on +Y wall (z = 1.5..Z_SPLIT, closed by lid)
     for wx0, wx1 in TOP_CUTOUTS:
         cut = (
             cq.Workplane("XY")
@@ -156,7 +156,7 @@ def lid_legends():
         ("WIEGAND GATE CONTROLLER", (PCB_W * 0.5, PCB_H * 0.56), 3.1, 0),
         # Bottom edge row (aligned with RST / NET / GATE)
         ("PWR", (5.5, lbl_y), 2.3, 0),
-        ("WIEGAND", (21.4, lbl_y), 2.3, 0),
+        ("WIEGAND", (21.75, lbl_y), 2.3, 0),
         ("RST", (SW1_XY[0], lbl_y), 2.5, 0),
         ("NET", (LED_NET_XY[0], lbl_y), 2.5, 0),
         ("GATE", (LED_GATE_XY[0], lbl_y), 2.5, 0),
@@ -166,32 +166,32 @@ def lid_legends():
         # Bottom terminal pins (J1, J2A, J2B at y = 3.8)
         ("V+", (3.75, 3.8), 1.9, 90),
         ("GND", (7.25, 3.8), 1.9, 90),
-        ("12V", (12.10, 3.8), 1.9, 90),
-        ("GND", (15.60, 3.8), 1.9, 90),
-        ("D0", (19.10, 3.8), 1.9, 90),
-        ("D1", (23.70, 3.8), 1.9, 90),
-        ("LED", (27.20, 3.8), 1.9, 90),
-        ("BEEP", (30.70, 3.8), 1.8, 90),
+        ("12V", (12.25, 3.8), 1.9, 90),
+        ("GND", (15.75, 3.8), 1.9, 90),
+        ("D0", (19.25, 3.8), 1.9, 90),
+        ("D1", (24.25, 3.8), 1.9, 90),
+        ("LED", (27.75, 3.8), 1.9, 90),
+        ("BEEP", (31.25, 3.8), 1.8, 90),
         # Top edge group headers
-        ("RELAY 1", (7.2, 43.2), 2.1, 0),
-        ("RELAY 2", (18.8, 43.2), 2.1, 0),
-        ("SENSORS", (33.0, 43.2), 2.1, 0),
-        ("EXIT / 12V", (49.0, 43.2), 2.1, 0),
-        # Top terminal pins (J3A, J3B, J4, J5 at y = 50.0)
-        ("NC", (3.70, 50.0), 1.9, 90),
-        ("NO", (7.20, 50.0), 1.9, 90),
-        ("COM", (10.70, 50.0), 1.8, 90),
-        ("NC", (15.30, 50.0), 1.9, 90),
-        ("NO", (18.80, 50.0), 1.9, 90),
-        ("COM", (22.30, 50.0), 1.8, 90),
-        ("IN2-", (27.75, 50.0), 1.8, 90),
-        ("IN2+", (31.25, 50.0), 1.8, 90),
-        ("IN1-", (34.75, 50.0), 1.8, 90),
-        ("IN1+", (38.25, 50.0), 1.8, 90),
-        ("GND", (43.75, 50.0), 1.8, 90),
-        ("+12V", (47.25, 50.0), 1.8, 90),
-        ("IN3-", (50.75, 50.0), 1.8, 90),
-        ("IN3+", (54.25, 50.0), 1.8, 90),
+        ("RELAY 1", (7.25, 49.0), 2.1, 0),
+        ("RELAY 2", (19.25, 49.0), 2.1, 0),
+        ("SENSORS", (33.0, 49.0), 2.1, 0),
+        ("EXIT / 12V", (49.0, 49.0), 2.1, 0),
+        # Top terminal pins (J3A, J3B, J4, J5 at y = 56.0)
+        ("NC", (3.75, 56.0), 1.9, 90),
+        ("NO", (7.25, 56.0), 1.9, 90),
+        ("COM", (10.75, 56.0), 1.8, 90),
+        ("NC", (15.75, 56.0), 1.9, 90),
+        ("NO", (19.25, 56.0), 1.9, 90),
+        ("COM", (22.75, 56.0), 1.8, 90),
+        ("IN2-", (27.75, 56.0), 1.8, 90),
+        ("IN2+", (31.25, 56.0), 1.8, 90),
+        ("IN1-", (34.75, 56.0), 1.8, 90),
+        ("IN1+", (38.25, 56.0), 1.8, 90),
+        ("GND", (43.75, 56.0), 1.8, 90),
+        ("+12V", (47.25, 56.0), 1.8, 90),
+        ("IN3-", (50.75, 56.0), 1.8, 90),
+        ("IN3+", (54.25, 56.0), 1.8, 90),
     ]
 
 
@@ -228,8 +228,8 @@ def make_lid():
     usb_cut = cq.Workplane("XY").workplane(offset=Z_SPLIT - 0.2).center(X0 + WALL / 2, USB_Y).rect(WALL + 2.0, 11.0).extrude(2.5)
     lid = lid.cut(usb_cut)
 
-    # PCB hold-down corner pins from lid ceiling (stop at z = PCB_T + 0.3 mm over bare zones)
-    for px, py in ((1.8, 39.0), (PCB_W - 1.8, 4.0)):
+    # PCB hold-down corner pins from lid ceiling (stop at z = PCB_T + 0.3 mm over bare zones, synced with layout_main.yaml)
+    for px, py in ((1.5, 44.7), (PCB_W - 1.8, 4.0)):
         pin = cq.Workplane("XY").workplane(offset=PCB_T + 0.3).center(px, py).circle(1.3).extrude(Z_CAVITY_TOP - PCB_T - 0.2)
         lid = lid.union(pin)
 
