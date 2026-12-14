@@ -55,8 +55,10 @@ def test_tht_terminal_clearances_3d_clashes_and_screwdriver_access():
     sys.path.insert(0, str(REPO / "mechanical/scripts"))
     import build_enclosure as be
 
-    comps_path = REPO / "hardware/build" / SPEC["active_variant"] / "main/components_main.json"
-    assert comps_path.exists(), "Run EDA layout sync before CAD tests"
+    build_comps = REPO / "hardware/build" / SPEC["active_variant"] / "main/components_main.json"
+    release_comps = REPO / "hardware/releases" / SPEC["active_variant"] / "main/components_main.json"
+    comps_path = build_comps if build_comps.exists() else release_comps
+    assert comps_path.exists(), "Run EDA layout sync or release before CAD tests"
     comps = json.loads(comps_path.read_text())
 
     base = cq.importers.importStep(str(BUILD / "base.step"))

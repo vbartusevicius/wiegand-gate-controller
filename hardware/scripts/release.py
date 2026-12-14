@@ -120,6 +120,9 @@ def main(version=VARIANT, boards=BOARDS):
             shutil.copy(layout_path(board).with_suffix(suffix), out)
         fab_outputs.export_fab(layout_path(board), parts(board), out, board, gerber_layers(pcb))
         assembly_files(board, out, checks)
+        comps = REPO / "hardware/build" / VARIANT / board / f"components_{board}.json"
+        if comps.exists():
+            shutil.copy(comps, out / comps.name)
         glb = REPO / "hardware/build" / VARIANT / board / f"{board}.glb"
         export_flags = [
             "--grid-origin",
