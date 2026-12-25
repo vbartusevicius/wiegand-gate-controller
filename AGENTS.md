@@ -23,7 +23,7 @@ Generated/build outputs (`hardware/build/`, `mechanical/build/`, `firmware/.pio/
 
 All EDA, CAD, linting and firmware compilation/test commands run in Docker via `compose.yaml` profiles. Never require host installations of KiCad, SKiDL, `fastroute`, CadQuery, PlatformIO, `clang-tidy`, or `ruff`.
 
-- `eda` (`docker/eda/Dockerfile`): Multi-arch (`amd64` / `arm64`) Ubuntu 24.04 + KiCad 10 PPA (`kicad`, `kicad-footprints`, `kicad-symbols`, `kicad-templates`, `kicad-packages3d`, `pcbnew` Python bindings, `kicad-cli`, `libngspice0`), Python venv (`skidl==2.3.0`, `kinet2pcb==1.1.4`, `ortools==9.15.6755`, `pyyaml`, `pytest`, `pillow`, `shapely`), `fix_fp_lib_table.py`, and **`fastroute`** (`0.1.14`, SHA-256 pinned per architecture).
+- `eda` (`docker/eda/Dockerfile`): Multi-arch (`amd64` / `arm64`) Debian 13 trixie + exact-versioned KiCad 10.0.9 from trixie-backports pinned to immutable snapshot.debian.org apt content (`kicad`, `kicad-footprints`, `kicad-symbols`, `kicad-templates`, `kicad-packages3d`, `pcbnew` Python bindings, `kicad-cli`, `libngspice0`), Python venv (`skidl==2.3.0`, `kinet2pcb==1.1.4`, `ortools==9.15.6755`, `pyyaml`, `pytest`, `pillow`, `shapely`), `fix_fp_lib_table.py`, and **`fastroute`** (`0.1.14`, SHA-256 pinned per architecture).
 - `cad` (`docker/cad/Dockerfile`): `python:3.13-slim-trixie` + `cadquery==2.8.0`, `pyyaml`, `pytest` (plus X11/OpenGL/OSMesa libs for offscreen renders).
 - `cpp-lint` (`docker/cpp-lint/Dockerfile`): `python:3.13-slim-trixie` + `clang-format`, `clang-tidy`, `g++`, `make`, `git`, `platformio`.
 - `lint` (`docker/lint/Dockerfile`): `python:3.13-slim-trixie` + `ruff`.
