@@ -3,8 +3,15 @@
 # Figures marked (est.) until live JLCPCB Standard PCBA + Mouser/JLC3DP checkout quotes land.
 currency: EUR
 vat_rate_lt: 0.21
-last_updated: "2026-12-03"
-confidence: gate_reviewed_estimate
+last_updated: "2026-12-26"
+confidence: refreshed_qty5_live_prices
+basis_qty5_2026_12_26:
+  smt_parts: "$50.9/order from product/orders/stock-2026-12-26.csv (sum need*price; excl. THT terminals + antenna)"
+  extended_unique: 30 # per gate review 2026-12-03; main_assembly_check.csv lacks Library column (est.)
+  pcba_tier: "Economic top-only: main_assembly_check.csv shows 100% Top placements (earlier double-sided note is stale)"
+  jlc_fees_usd: "setup 8.18 + stencil 1.53 + feeders 30x3.07=92.10 + joints ~0.9 (jlcpcb.com/help/article/pcb-assembly-price, 2026-10-22)"
+  bare_pcb_usd: 15 # 4L 5pcs (est.)
+  usd_to_eur: 0.93 # (est. 2026-12-26)
 
 bom_snapshot:
   source_files:
@@ -13,9 +20,9 @@ bom_snapshot:
     - "docs/ordering.md"
     - "product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03.md"
   boards_per_unit: 1
-  smt_unique_lines: 41 # 45 BOM rows across 41 unique LCSC parts (~55 bottom-side placements -> Standard double-sided PCBA)
-  jlc_extended_unique_parts: 30 # $90 (~EUR 83)/order feeder fees (31 in jlc_reference.json incl. off-board)
-  jlc_pcba_tier: "Standard PCBA (double-sided mandatory for v1; ~EUR 25-30 base setup)"
+  smt_unique_lines: 38 # main_bom_jlc.csv; main_assembly_check.csv 2026-12-26 shows 100% Top placements (no bottom)
+  jlc_extended_unique_parts: 30 # ~$92 Economic feeder fees/order (31 in jlc_reference.json incl. off-board; Library column absent from release check - est.)
+  jlc_pcba_tier: "Economic PCBA top-only (all-Top assembly check); Standard single-side fallback $25.56 setup + $1.53/part"
   hand_fit_items: 5 # WAGO J1, XIAO ESP32-C6 (Mouser $6.38 / Seeed), 2x Samtec CES-107-02-G-S, optional Molex U.FL, 4x M3
   enclosure_process: "JLC3DP ASA (EUR 7-10) or MJF PA12 (EUR 14-18) at qty 5-50; off-the-shelf IP65 + CNC plate at qty 100+"
 
@@ -31,15 +38,16 @@ fixed_nre_est_eur:
 
 tiers:
   qty_5:
-    pcb_smt_parts_eur: 23.00 # Bare 4L PCB + SMT components (est.)
-    jlc_setup_and_feeders_amortized_eur: 22.00 # Standard double-sided setup + ~EUR 83 Extended feeders / 5u (est.)
-    hand_fit_parts_eur: 15.50 # XIAO EUR 6.20, 2x Samtec EUR 4.20, WAGO J1 EUR 1.80, U.FL EUR 2.80, M3 EUR 0.50 (est.)
+    pcb_smt_parts_eur: 12.40 # bare 4L PCB ~EUR 14 + SMT parts $50.9*0.93/5 = EUR 9.5 + joints ~EUR 0.2 (stock-2026-12-26.csv)
+    jlc_setup_and_feeders_amortized_eur: 18.90 # Economic setup+stencil+30 Extended feeders $101.8*0.93/5 (JLCPCB fee page 2026-10-22)
+    hand_fit_parts_eur: 13.40 # XIAO EUR 6 + 2x Samtec EUR 4 + KF350/LXW128V THT EUR 1.40 + U.FL antenna EUR 1.50 + M3 EUR 0.50 (stock CSV + order_elsewhere.csv)
     enclosure_eur: 11.00 # JLC3DP ASA (~EUR 9-12) or PA12 (~EUR 15-18) (est.)
     packaging_and_freight_eur: 7.50 # (est.)
+    inbound_vat_and_duty_eur: 6.00 # 21% LT VAT on ~EUR 120 inbound + ~3% PCB duty (est.)
     assembly_and_test_labor_eur: 10.00 # 20 min @ EUR 30/hr (est.)
-    yield_scrap_eur: 4.50 # ~5% (est.)
-    landed_cogs_eur: 93.50 # EVT is R&D, total cash outlay ~EUR 480-550
-    gross_margin_pct: -5.1
+    yield_scrap_eur: 4.00 # ~5% (est.)
+    landed_cogs_eur: 83.20 # total cash outlay ~EUR 415-430 for the 5-unit order (est.)
+    gross_margin_pct: 6.5 # At EUR 89 ex-VAT
 
   qty_25:
     pcb_smt_parts_eur: 18.00 # (est.)
@@ -52,7 +60,7 @@ tiers:
     landed_cogs_eur: 60.50
     gross_margin_pct: 32.0 # At EUR 89 ex-VAT (23.4% at EUR 79)
 
-  qty_50:
+  qty_50: # STALE - not recomputed 2026-12-26 (basis predates live stock CSV and Economic-vs-Standard re-tiering)
     pcb_smt_parts_eur: 15.50 # (est.)
     jlc_setup_and_feeders_amortized_eur: 2.40 # (est.)
     hand_fit_parts_eur: 12.00 # (est.)
@@ -63,7 +71,7 @@ tiers:
     landed_cogs_eur: 50.00
     gross_margin_pct: 43.8 # At EUR 89 ex-VAT (36.7% at EUR 79)
 
-  qty_100:
+  qty_100: # STALE - not recomputed 2026-12-26
     pcb_smt_parts_eur: 13.80 # (est. v1 architecture + Basic-library passive cleanup)
     jlc_setup_and_feeders_amortized_eur: 1.10 # (est. after cutting ~14 Extended passives)
     hand_fit_parts_eur: 10.50 # (est.)
@@ -74,7 +82,7 @@ tiers:
     landed_cogs_eur: 41.50 # v1 ~EUR 41.50 (53.4% GM @ EUR 89; ~EUR 30 / 66% GM with v2 bare ESP32-C6-MINI-1)
     gross_margin_pct: 53.4 # Borderline at v1 -> v2 single-sided/bare-C6 clears >=55% easily even at EUR 79
 
-  qty_500:
+  qty_500: # STALE - not recomputed 2026-12-26
     pcb_smt_parts_eur: 11.80 # (est. v2 bare ESP32-C6-MINI-1 SMT + Basic passives)
     jlc_setup_and_feeders_amortized_eur: 0.30 # (est.)
     hand_fit_parts_eur: 3.00 # Only optional U.FL + M3 screws (est.)

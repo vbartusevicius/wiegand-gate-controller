@@ -1521,44 +1521,6 @@
         "2": "2"
       }
     },
-    "C49678": {
-      "record": {
-        "componentModelEn": "CC0805KRX7R9BB104",
-        "componentBrandEn": "YAGEO",
-        "componentSpecificationEn": "0805",
-        "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_YAGEO-CC0805KRX7R9BB104_C49678.pdf",
-        "componentLibraryType": "base",
-        "attributes": [
-          {
-            "attribute_name_en": "Voltage Rating",
-            "component_code": "C49678",
-            "attribute_value_name": "50V"
-          },
-          {
-            "attribute_name_en": "Capacitance",
-            "component_code": "C49678",
-            "attribute_value_name": "100nF"
-          }
-        ]
-      },
-      "footprint": "C0805",
-      "pads": [
-        [
-          "2",
-          0.9999979999999742,
-          -0.0
-        ],
-        [
-          "1",
-          -0.9999979999999742,
-          -0.0
-        ]
-      ],
-      "pin_names": {
-        "2": "2",
-        "1": "1"
-      }
-    },
     "C53447011": {
       "record": {
         "componentModelEn": "LXW128V-3.50-4P",

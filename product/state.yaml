@@ -7,17 +7,14 @@ commercial_role: "Pilot & cash-flow pathfinder (fastest SELV-only path to first 
 stage: P2_EVT_READY_TO_ORDER
 physical_units_built: 0
 units_sold: 0
-last_pulse_date: "2026-12-13"
+last_pulse_date: "2026-12-26"
 
-next_action: "Run independent /gate-review on the updated v1 THT screw-terminal ECO snapshot, commit & tag frozen v1 release, execute 5-unit EVT order (JLCPCB Economic Top-only PCBA + LCSC hand-fit THT terminals C474892/C474893/C53447011 + Mouser/Seeed XIAO + Craftcloud EU/own FDM ASA), and log physical bring-up under bench/results/"
+next_action: "Commit and tag the frozen v1 release, inspect the JLC placement preview, then owner may place the 5-prototype order; log bring-up under bench/results/"
 
 open_blockers:
-  - "Pre-upload hygiene: run fresh /gate-review on the v1 THT terminal ECO snapshot, then commit & tag frozen v1 release before uploading hardware/releases/v1/ to JLCPCB / JLC3DP"
-  - "Supply chain (P2 GO / P3 watch): XIAO ESP32-C6 0-stock/4-wk LT at Digi-Key (order from Mouser/Seeed); C53447011 (LXW128V-3.50-4P) live LCSC stock 389 pcs (2026-12-13 snapshot, sufficient for 5u EVT & ~190u pilot)"
-  - "0 physical EVT boards ordered or tested on real ROGER BH30/610/HS (B70/1DC) + Wiegand reader"
-  - "Margin risk (P3 gate): refresh product/economics.yaml after THT screw-terminal ECO (est. -EUR 158.36 landed/5u & qty-100 GM lift from 53.4% toward ~68% (est.)); verify against live JLCPCB Economic Top-only cart quote"
-  - "EU compliance dossier (P4 gate): drafted in product/compliance/dossier-2026-12-03.md (NOTICES.md + docs/wiring.md Machinery/trademark disclaimers closed) — accredited RED/EMC (both antenna configs), EN 18031-1/-2, RoHS/WEEE/GPSR execution pending post-EVT"
-
+  - "Commit + tag frozen v1 release before upload"
+  - "JLC placement preview inspection pending"
+  - "0 physical EVT boards tested on real ROGER B70/1DC + Wiegand reader"
 completed_ecos:
   - date: "2026-12-13"
     title: "Replace 7x WAGO 2086 SMD push-in terminals with vertical 3.5 mm THT screw terminals (100% Top-only SMT)"
@@ -107,6 +104,8 @@ reviews:
       supply_chain: "GO (P2-EVT)"
       compliance: "GO (P2-EVT; NOTICES.md + wiring.md closed) / CONDITIONAL-FIX (P4-Sales)"
       finance: "GO (P2-EVT) / MARGIN_RISK (P3)"
+  - date: "2026-12-26"
+    file: "product/reviews/gate-EVT-2026-12-26.md"
 orders:
   - date: "2026-12-03"
     qty: 5

@@ -28,7 +28,7 @@
     <text x="0" y="72" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="15" fill="#8b949e">12 V Wiegand readers to gate controllers &amp; Home Assistant · 500-user offline Web UI</text>
     <g transform="translate(0,90)" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="11.5" font-weight="600">
       <rect x="0" y="0" width="98" height="24" rx="5" fill="#0d1117" stroke="#30363d"/>
-      <text x="49" y="16" text-anchor="middle" fill="#e6edf3">9–32 V DC</text>
+      <text x="49" y="16" text-anchor="middle" fill="#e6edf3">24 V DC nominal</text>
       <rect x="108" y="0" width="128" height="24" rx="5" fill="#0d1117" stroke="#30363d"/>
       <text x="172" y="16" text-anchor="middle" fill="#e6edf3">2× Form-C Relays</text>
       <rect x="246" y="0" width="118" height="24" rx="5" fill="#0d1117" stroke="#30363d"/>

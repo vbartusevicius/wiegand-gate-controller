@@ -42,7 +42,7 @@ PASSIVES = {
     ("C", "47p C0G 50V", "0805"): ("C14857", "Samsung", "CL21C470JBANNNC"),
     ("C", "22n 50V", "0805"): ("C1729", "Samsung", "CL21B223KBANNNC"),
     ("C", "33n 50V", "0805"): ("C1739", "FH", "0805B333K500NT"),
-    ("C", "100n 50V", "0805"): ("C49678", "YAGEO", "CC0805KRX7R9BB104"),
+    ("C", "100n 50V", "0805"): ("C28233", "Samsung", "CL21B104KCFNNNE"),
     ("C", "100n 100V", "0805"): ("C28233", "Samsung", "CL21B104KCFNNNE"),
     ("C", "1u 50V", "0805"): ("C28323", "Samsung", "CL21B105KBFNNNE"),
     ("C", "2u2 100V", "1206"): ("C170101", "Samsung", "CL31B225KCHSNNE"),

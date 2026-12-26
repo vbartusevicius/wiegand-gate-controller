@@ -69,13 +69,19 @@ def assembly_files(board, out, checks):
     groups = {}
     for p in by_ref.values():
         if p["assembly"] == "jlc":
-            key = (p["value"], p["footprint"].split(":")[1], p["lcsc"])
-            groups.setdefault(key, []).append(p["ref"])
+            groups.setdefault(p["lcsc"], []).append(p)
     with open(out / f"{board}_bom_jlc.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["Comment", "Designator", "Footprint", "LCSC Part #"])
-        for (value, footprint, lcsc), refs in sorted(groups.items()):
-            w.writerow([value, ",".join(sorted(refs)), footprint, lcsc])
+        rows = []
+        for lcsc, items in groups.items():
+            values = {p["value"] for p in items}
+            comment = next(iter(values)) if len(values) == 1 else min((p["mpn"] or p["value"] for p in items), key=lambda s: (len(s), s))
+            footprint = min(p["footprint"].split(":")[1] for p in items)
+            refs = ",".join(sorted(p["ref"] for p in items))
+            rows.append((comment, refs, footprint, lcsc))
+        for row in sorted(rows):
+            w.writerow(row)
     pcb = pcbnew.LoadBoard(str(layout_path(board)))
     with open(out / f"{board}_cpl_jlc.csv", "w", newline="") as f:
         w = csv.writer(f)

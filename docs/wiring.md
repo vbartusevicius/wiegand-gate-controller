@@ -4,13 +4,13 @@
 
 ## Board Terminal Pinout (`v1`)
 
-All field terminals are **WAGO 2086** 3.5 mm pitch SMD push-in CAGE CLAMP connectors (`0.14–1.5 mm²`, solid or ferruled wire; press the push-button on the front entry face to release).
+All field terminals are hand-fitted vertical **3.5 mm pitch THT screw terminals** (`300 V / 10 A`): `KF350-3.5-2P` on `J1`, `KF350-3.5-3P` on `J2A/J2B/J3A/J3B`, and `LXW128V-3.50-4P` on `J4/J5` (`0.5–1.5 mm²` typical wire range; check the terminal datasheet for the exact wire preparation).
 
 ### Bottom Edge (`-Y`)
 
 | Box Label | Terminal | Pin | PCB Label | Function |
 | :--- | :--- | :--- | :--- | :--- |
-| `PWR` | `J1` (2P) | 1 | `VIN+` (`V+`) | 9–32 V DC supply input (1.1 A PTC fused + reverse-polarity protected) |
+| `PWR` | `J1` (2P) | 1 | `VIN+` (`V+`) | 24 V DC nominal supply input (9–32 V hardware envelope; see power-budget note below; 1.1 A PTC fused + reverse-polarity protected) |
 | `PWR` | `J1` (2P) | 2 | `GND` | Supply ground |
 | `WIEGAND` | `J2A` (3P) | 1 | `12V` | +12 V DC reader supply (1.1 A PTC fused, TVS clamped) |
 | `WIEGAND` | `J2A` (3P) | 2 | `GND` | Reader ground |
@@ -37,6 +37,15 @@ All field terminals are **WAGO 2086** 3.5 mm pitch SMD push-in CAGE CLAMP connec
 | `EXIT / 12V` | `J5` (4P) | 2 | `IN3-` | Opto Input 3 cathode (`-`) |
 | `EXIT / 12V` | `J5` (4P) | 3 | `+12` (`+12V`) | +12 V DC auxiliary wetting supply (shared with fused `+12V_RDR_OUT`) |
 | `EXIT / 12V` | `J5` (4P) | 4 | `GND` | Auxiliary ground |
+
+## Input Voltage & 12 V Reader Power Budget
+
+Use a **`24 V` nominal SELV supply** (the ROGER `B70/1DC` accessory output is ideal). The protection and buck converters tolerate `9–32 V`, but that is not the full-load operating range:
+
+- The `+12V_RDR` buck runs at about `610 kHz`; with the TPS54360 minimum off-time its practical maximum duty cycle is about `92%`, so `12 V / 0.92 = 13.0 V` before switch, inductor, fuse and copper losses. Allow approximately **`>= 13.5 V` input** for a regulated 12 V reader output.
+- Both the input and reader output use `1.1 A` PTCs. A heavily loaded reader output can draw about `12 V × 1.1 A = 13.2 W`; after buck inefficiency plus the 5 V logic/relay loads, the input PTC's `1.1 A` limit makes the full load margin input-voltage dependent. In round numbers the input fuse can supply only `9.9 W` at `9 V`, `14.9 W` at `13.5 V`, `19.8 W` at `18 V`, and `26.4 W` at `24 V` before losses.
+
+Therefore: **`24 V nominal; 9–13 V input: logic and relays only`** (the 12 V reader/aux output may be absent or current-limited). Do not power a reader, or use `J5.3 (+12)` as a wetting supply for power-hungry external devices, below approximately `13.5–18 V` depending on load; use the 24 V nominal input for the rated full load.
 
 ## ROGER BH30/610/HS (`B70/1DC`) Wiring
 
@@ -79,4 +88,4 @@ Because `IN1`–`IN3` are isolated `EL357N` optocoupler inputs (`4.4 kΩ` series
 
 ## Trademark Disclaimer
 
-**ROGER** (`BH30/610/HS`, `B70/1DC`), **ZKAccess** (`C3-100`), **WAGO** (`2086`, `CAGE CLAMP`), **Seeed Studio** (`XIAO`), and **Home Assistant** are trademarks or registered trademarks of their respective owners. This project is an independent, compatible access-control gateway with no affiliation with, sponsorship by, or endorsement from any of those trademark holders.
+**ROGER** (`BH30/610/HS`, `B70/1DC`), **ZKAccess** (`C3-100`), **Seeed Studio** (`XIAO`), and **Home Assistant** are trademarks or registered trademarks of their respective owners. This project is an independent, compatible access-control gateway with no affiliation with, sponsorship by, or endorsement from any of those trademark holders.

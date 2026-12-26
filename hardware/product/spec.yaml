@@ -29,7 +29,7 @@ enclosure:
 
 variants:
   v1:
-    description: "Compact ESP32-C6 Wiegand + ROGER BH30/610/HS Gate & Door Controller (9-32V in, 12V reader, 2x Form-C relays, 3x opto inputs, 2x RGB LED, Restart button)"
+    description: "Compact ESP32-C6 Wiegand + ROGER BH30/610/HS Gate & Door Controller (24V nominal input; 9-13V logic/relays only, 12V reader output at >=13.5V input, 2x Form-C relays, 3x opto inputs, 2x RGB LED, Restart button)"
     boards: [main]
 
 boards:
