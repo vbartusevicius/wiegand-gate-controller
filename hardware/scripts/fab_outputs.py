@@ -26,6 +26,7 @@ def annotated_board(pcb_path: Path, parts: list[dict], workdir: Path) -> Path:
         for name, value in (("MPN", p.get("mpn", "")), ("Manufacturer", p.get("mfr", "")), ("LCSC", p.get("lcsc", ""))):
             if value:
                 fp.SetField(name, value)
+                fp.GetField(name).SetVisible(False)
         if p["assembly"] == "none":
             fp.SetDNP(True)
             fp.SetExcludedFromBOM(True)
