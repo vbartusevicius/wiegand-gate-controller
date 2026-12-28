@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-26T01:47:01",
+    "date": "2026-12-28T10:28:25",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",

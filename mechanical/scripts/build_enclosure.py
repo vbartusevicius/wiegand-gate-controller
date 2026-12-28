@@ -49,14 +49,22 @@ BUTTON_TAB = {
     "slot": MIN_PRINT_GAP,
     "thickness": 0.7,
     "nub": 1.4,
-    "nub_gap": 0.1,
+    "nub_gap": 0.3,  # switch height tolerance is +0.15 mm; a held button is a factory reset
     "boss": 2.2,
     "boss_height": 0.6,
     "boss_round": 0.25,
 }
 BUTTON_CROSS = {"bar": 0.5, "depth": 0.35}
 
-# Corner clamping screw ears (M3x12 socket head + M3 nut) on left/right walls
+SW1_HEIGHT = 1.6                        # Omron B3U-1000P, 1.6 +0.15/-0.10 mm (datasheet p. A-241)
+
+# Corner clamping screw ears (DIN 912 M3 socket head + DIN 934 M3 nut) on left/right walls
+SCREW_LEN = 20.0
+SCREW_HEAD_D, SCREW_HEAD_H = 5.5, 3.0
+SCREW_SEAT_DEPTH = 7.5                  # head sits this deep in the lid, so the tip ends inside the base
+NUT_AF, NUT_H = 5.5, 2.4                # largest nut
+NUT_POCKET_AF, NUT_POCKET_DEPTH = 5.8, 2.5
+Z_SCREW_SEAT = Z_LID_TOP - SCREW_SEAT_DEPTH
 EARS = [
     (X0 - 3.5, 11.0),
     (X0 - 3.5, PCB_H - 11.0),
@@ -73,6 +81,15 @@ LED_GATE_XY = (64.0, 6.2)
 BOTTOM_CUTOUTS = ((1.2, 33.8),)
 TOP_CUTOUTS = ((1.2, 56.8),)
 USB_Y = 27.0
+# The corner ledges keep the board from tipping when a terminal screw is pressed down
+LEDGES = (
+    (1.5, 1.5), (1.5, 15.0), (1.5, 45.0), (1.5, PCB_H - 1.5),
+    (PCB_W - 1.5, 4.0), (PCB_W - 1.5, 29.0), (PCB_W - 1.5, PCB_H - 1.5),
+)
+# A USB-C plug body (12.35 x 6.5 mm at most) must enter the wall: the receptacle sits behind it.
+# Height covers the module on a 5.08 mm socket with a 2.54 mm pin spacer up to Seeed's 3D model on this footprint.
+USB_W = 13.5
+USB_Z = (8.2, 16.8)
 
 
 def make_base():
@@ -88,15 +105,21 @@ def make_base():
     )
     base = base.cut(cavity)
 
-    # 4 PCB support ledges in verified B.Cu component-free zones (z = Z_FLOOR_TOP .. 0.0), synced with layout_main.yaml
-    for lx, ly in ((1.5, 15.0), (1.5, 45.0), (PCB_W - 1.5, 4.0), (PCB_W - 1.5, 29.0)):
+    # PCB support ledges in B.Cu component-free zones (z = Z_FLOOR_TOP .. 0.0), synced with layout_main.yaml
+    for lx, ly in LEDGES:
         ledge = cq.Workplane("XY").workplane(offset=Z_FLOOR_TOP).center(lx, ly).rect(3.0, 3.0).extrude(THT_DROP)
         base = base.union(ledge)
 
     # M3 clamping ears + mounting zip-tie/screw tabs
     for ex, ey in EARS:
         ear = cq.Workplane("XY").workplane(offset=Z_BASE_BOT).center(ex, ey).circle(4.5).extrude(Z_SPLIT - Z_BASE_BOT)
-        nut_hex = cq.Workplane("XY").workplane(offset=Z_BASE_BOT - 0.1).center(ex, ey).polygon(6, 6.3).extrude(2.6)
+        nut_hex = (
+            cq.Workplane("XY")
+            .workplane(offset=Z_BASE_BOT - 0.1)
+            .center(ex, ey)
+            .polygon(6, NUT_POCKET_AF, circumscribed=True)
+            .extrude(NUT_POCKET_DEPTH + 0.1)
+        )
         hole = cq.Workplane("XY").workplane(offset=Z_BASE_BOT - 0.1).center(ex, ey).circle(1.7).extrude(Z_SPLIT - Z_BASE_BOT + 1.0)
         base = base.union(ear).cut(nut_hex).cut(hole)
 
@@ -131,10 +154,10 @@ def make_base():
     # USB-C service cutout on -X wall
     usb_cut = (
         cq.Workplane("XY")
-        .workplane(offset=7.5)
+        .workplane(offset=USB_Z[0])
         .center(X0 + WALL / 2, USB_Y)
-        .rect(WALL + 2.0, 11.0)
-        .extrude(Z_SPLIT - 7.0)
+        .rect(WALL + 2.0, USB_W)
+        .extrude(Z_SPLIT - USB_Z[0] + 0.5)
     )
     # Optional external U.FL antenna coax exit notch on +X wall (z = Z_SPLIT-3.2 .. Z_SPLIT)
     ant_cut = (
@@ -154,6 +177,7 @@ def lid_legends():
     lbl_y = SW1_XY[1] + 4.8
     return [
         ("WIEGAND GATE CONTROLLER", (PCB_W * 0.5, PCB_H * 0.56), 3.1, 0),
+        ("MAX 30V DC - SELV ONLY", (PCB_W * 0.5, PCB_H * 0.44), 2.3, 0),
         # Bottom edge row (aligned with RST / NET / GATE)
         ("PWR", (5.5, lbl_y), 2.3, 0),
         ("WIEGAND", (21.75, lbl_y), 2.3, 0),
@@ -220,12 +244,18 @@ def make_lid():
     # M3 clamping ears on lid
     for ex, ey in EARS:
         ear = cq.Workplane("XY").workplane(offset=Z_SPLIT).center(ex, ey).circle(4.5).extrude(Z_LID_TOP - Z_SPLIT)
-        cbore = cq.Workplane("XY").workplane(offset=Z_LID_TOP - 3.2).center(ex, ey).circle(3.0).extrude(3.5)
+        cbore = cq.Workplane("XY").workplane(offset=Z_SCREW_SEAT).center(ex, ey).circle(3.0).extrude(SCREW_SEAT_DEPTH + 0.3)
         hole = cq.Workplane("XY").workplane(offset=Z_SPLIT - 0.2).center(ex, ey).circle(1.7).extrude(Z_LID_TOP - Z_SPLIT + 0.5)
         lid = lid.union(ear).cut(cbore).cut(hole)
 
     # USB-C service cutout on -X wall (crosses Z_SPLIT = 10.5)
-    usb_cut = cq.Workplane("XY").workplane(offset=Z_SPLIT - 0.2).center(X0 + WALL / 2, USB_Y).rect(WALL + 2.0, 11.0).extrude(2.5)
+    usb_cut = (
+        cq.Workplane("XY")
+        .workplane(offset=Z_SPLIT - 0.2)
+        .center(X0 + WALL / 2, USB_Y)
+        .rect(WALL + 2.0, USB_W)
+        .extrude(USB_Z[1] - Z_SPLIT + 0.2)
+    )
     lid = lid.cut(usb_cut)
 
     # PCB hold-down corner pins from lid ceiling (stop at z = PCB_T + 0.3 mm over bare zones, synced with layout_main.yaml)
@@ -280,7 +310,7 @@ def make_lid():
     )
     bump = bump.cut(cross)
 
-    sw1_top_z = PCB_T + 1.5
+    sw1_top_z = PCB_T + SW1_HEIGHT
     plunger = (
         cq.Workplane("XY")
         .workplane(offset=sw1_top_z + bt["nub_gap"])

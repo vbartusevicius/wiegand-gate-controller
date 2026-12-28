@@ -1,6 +1,6 @@
 # Wiring & ROGER BH30/610/HS (`B70/1DC`) Guide
 
-> **Safety & Machinery Interlock Notice:** Disconnect mains power from the gate controller before wiring. All gateway terminals (`J1`–`J5`) are SELV/low-voltage (`<= 32 V DC` supply; dry-contact relays rated **`<= 30 V DC / 2 A` SELV only**) — never connect AC mains or hazardous voltages to any terminal. This gateway provides convenience access triggering only and is **not a safety component** under Machinery Directive 2006/42/EC / Regulation (EU) 2023/1230: **never bypass, interrupt, or replace gate photocells, safety edges, force limiters, or emergency-stop circuits** (all safety interlocks must remain wired directly to the `B70/1DC` or host gate controller, and relay contact welding is not a safety function).
+> **Safety & Machinery Interlock Notice:** Disconnect mains power from the gate controller before wiring. All gateway terminals (`J1`–`J5`) are SELV/low-voltage (`<= 32 V DC` supply; dry-contact relays rated **`<= 30 V DC / 0.5 A` SELV only**) — never connect AC mains or hazardous voltages to any terminal. This gateway provides convenience access triggering only and is **not a safety component** under Machinery Directive 2006/42/EC / Regulation (EU) 2023/1230: **never bypass, interrupt, or replace gate photocells, safety edges, force limiters, or emergency-stop circuits** (all safety interlocks must remain wired directly to the `B70/1DC` or host gate controller, and relay contact welding is not a safety function).
 
 ## Board Terminal Pinout (`v1`)
 
@@ -23,10 +23,10 @@ All field terminals are hand-fitted vertical **3.5 mm pitch THT screw terminals*
 
 | Box Label | Terminal | Pin | PCB Label | Function |
 | :--- | :--- | :--- | :--- | :--- |
-| `RELAY 1` | `J3A` (3P) | 1 | `R1C` (`COM`) | Relay 1 Common (potential-free dry contact, 2 A / 30 V DC max) |
+| `RELAY 1` | `J3A` (3P) | 1 | `R1C` (`COM`) | Relay 1 Common (potential-free dry contact, 0.5 A / 30 V DC max) |
 | `RELAY 1` | `J3A` (3P) | 2 | `R1O` (`NO`) | Relay 1 Normally Open (`R1_NO`) |
 | `RELAY 1` | `J3A` (3P) | 3 | `R1X` (`NC`) | Relay 1 Normally Closed (`R1_NC`) |
-| `RELAY 2` | `J3B` (3P) | 1 | `R2C` (`COM`) | Relay 2 Common (potential-free dry contact, 2 A / 30 V DC max) |
+| `RELAY 2` | `J3B` (3P) | 1 | `R2C` (`COM`) | Relay 2 Common (potential-free dry contact, 0.5 A / 30 V DC max) |
 | `RELAY 2` | `J3B` (3P) | 2 | `R2O` (`NO`) | Relay 2 Normally Open (`R2_NO`) |
 | `RELAY 2` | `J3B` (3P) | 3 | `R2X` (`NC`) | Relay 2 Normally Closed (`R2_NC`) |
 | `SENSORS` | `J4` (4P) | 1 | `IN1+` | Opto Input 1 anode (`+`, 5–24 V DC active or via `+12` pull-up) |
@@ -44,6 +44,8 @@ Use a **`24 V` nominal SELV supply** (the ROGER `B70/1DC` accessory output is id
 
 - The `+12V_RDR` buck runs at about `610 kHz`; with the TPS54360 minimum off-time its practical maximum duty cycle is about `92%`, so `12 V / 0.92 = 13.0 V` before switch, inductor, fuse and copper losses. Allow approximately **`>= 13.5 V` input** for a regulated 12 V reader output.
 - Both the input and reader output use `1.1 A` PTCs. A heavily loaded reader output can draw about `12 V × 1.1 A = 13.2 W`; after buck inefficiency plus the 5 V logic/relay loads, the input PTC's `1.1 A` limit makes the full load margin input-voltage dependent. In round numbers the input fuse can supply only `9.9 W` at `9 V`, `14.9 W` at `13.5 V`, `19.8 W` at `18 V`, and `26.4 W` at `24 V` before losses.
+
+- Heat lowers what a PTC carries (Littelfuse 2920L110/60): `1.10 A` at 20 °C, `0.91 A` at 40 °C, `0.73 A` at 60 °C. In a gate box in the sun, plan for at most `0.7 A` on the 12 V output.
 
 Therefore: **`24 V nominal; 9–13 V input: logic and relays only`** (the 12 V reader/aux output may be absent or current-limited). Do not power a reader, or use `J5.3 (+12)` as a wetting supply for power-hungry external devices, below approximately `13.5–18 V` depending on load; use the 24 V nominal input for the rated full load.
 

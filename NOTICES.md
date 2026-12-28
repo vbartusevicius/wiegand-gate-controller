@@ -2,8 +2,18 @@
 
 ## Project Licensing (`LICENSE.md`)
 
-- `firmware/`, `docker/`, `docs/`: **MIT License**
+- `firmware/`, `docs/`: **MIT License**
 - `hardware/`, `mechanical/`: **CERN Open Hardware Licence Version 2 — Permissive (`CERN-OHL-P-2.0`)**
+
+---
+
+## Third-Party Part Data
+
+Part data in `hardware/product/jlc_reference.json`: **JLCEDA/EasyEDA Official Library (嘉立创EDA/EasyEDA官方库)**, <https://lceda.cn/>, <https://easyeda.com>, and the JLCPCB parts catalogue. Copyright belongs to JLCEDA/EasyEDA. It is used here only to check footprints and is not covered by this project's licences; its own notice is in the file.
+
+## Trademarks
+
+ROGER, ZKAccess, Seeed Studio, Home Assistant and other names belong to their owners. This is an independent compatible controller, not affiliated with or endorsed by them.
 
 ---
 

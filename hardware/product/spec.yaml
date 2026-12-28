@@ -19,7 +19,7 @@ envelope:
   outer_height: 29.5
   wall: 2.0
   min_clearance_to_pcb: 0.4
-  fasteners: "4 x M3x12 stainless socket head screws + 4 x M3 hex nuts"
+  fasteners: "4 x M3x20 stainless socket head screws + 4 x M3 hex nuts"
 
 enclosure:
   material: PA12-or-ASA
@@ -58,7 +58,7 @@ derived:
     led_data:
       pin: D3/GPIO21
       net: LED_DATA
-      note: 2x WS2812B-MINI-V3J RGB LEDs via 5V buffer
+      note: 2x WS2812B-MINI-V6 RGB LEDs via 5V buffer
     i2c_sda:
       pin: D4/GPIO22
       net: I2C_SDA

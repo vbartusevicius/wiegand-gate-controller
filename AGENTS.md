@@ -9,10 +9,10 @@ Nothing has run on physical hardware yet unless explicitly noted. Never claim be
 ## Repository map
 
 - `firmware/`: ESP32 C++17 firmware (PlatformIO / ESP-IDF), embedded gzip Web UI (`firmware/data/`), native Unity tests (`firmware/test/`), and host Web UI test server (`firmware/scripts/`).
-- `hardware/`: SKiDL circuit generators (`hardware/circuits/`), committed routed KiCad 10 boards (`hardware/layout/v1/`), JLCPCB/EasyEDA pin-for-pin verification (`hardware/scripts/jlc_parts.py`), fab & assembly exports (`hardware/scripts/fab_outputs.py`, `release.py`), tests (`hardware/tests/`), and frozen manufacturing releases (`hardware/releases/v1/`).
+- `hardware/`: SKiDL circuit generators (`hardware/circuits/`), committed routed KiCad 10 boards (`hardware/layout/v1/`), this product's facts for the shared `board` command (`hardware/circuits/project.py`, `tooling:` in `spec.yaml`), its own placement and routing (`hardware/scripts/layout.py`, `placer.py`, `track_*.py`), tests (`hardware/tests/`), and frozen manufacturing releases (`hardware/releases/v1/`).
 - `mechanical/`: Parametric CadQuery enclosure (`mechanical/scripts/build_enclosure.py`), JLC3DP print plates, fit drawings, 3D renders, and solid/print-rule tests (`mechanical/tests/`).
 - `scripts/`: Shared stdlib-only GitHub Release packager (`scripts/package_release.py`) used by both CI and manual releases; unit tests in `tests/test_package_release.py`.
-- `docker/`: One folder per container image (`eda`, `cad`, `lint`, `cpp-lint`), orchestrated from root `compose.yaml`.
+- `compose.yaml`: Shared toolchain images from [hardware-toolchains](https://github.com/vbartusevicius/hardware-toolchains), pinned by tag and digest. This repository has no Dockerfiles.
 - `docs/`: Wiring guide (`docs/wiring.md`, including ROGER B70/1DC) and JLCPCB/JLC3DP ordering instructions (`docs/ordering.md`).
 
 Generated/build outputs (`hardware/build/`, `mechanical/build/`, `firmware/.pio/`, generated `WebAssets.hpp`, generated `BuildVersion.h`) are never edited by hand and are git-ignored (except frozen `hardware/releases/<v>/` manufacturing snapshots).
@@ -23,10 +23,14 @@ Generated/build outputs (`hardware/build/`, `mechanical/build/`, `firmware/.pio/
 
 All EDA, CAD, linting and firmware compilation/test commands run in Docker via `compose.yaml` profiles. Never require host installations of KiCad, SKiDL, `fastroute`, CadQuery, PlatformIO, `clang-tidy`, or `ruff`.
 
-- `eda` (`docker/eda/Dockerfile`): Multi-arch (`amd64` / `arm64`) Debian 13 trixie + exact-versioned KiCad 10.0.9 from trixie-backports pinned to immutable snapshot.debian.org apt content (`kicad`, `kicad-footprints`, `kicad-symbols`, `kicad-templates`, `kicad-packages3d`, `pcbnew` Python bindings, `kicad-cli`, `libngspice0`), Python venv (`skidl==2.3.0`, `kinet2pcb==1.1.4`, `ortools==9.15.6755`, `pyyaml`, `pytest`, `pillow`, `shapely`), `fix_fp_lib_table.py`, and **`fastroute`** (`0.1.14`, SHA-256 pinned per architecture).
-- `cad` (`docker/cad/Dockerfile`): `python:3.13-slim-trixie` + `cadquery==2.8.0`, `pyyaml`, `pytest` (plus X11/OpenGL/OSMesa libs for offscreen renders).
-- `cpp-lint` (`docker/cpp-lint/Dockerfile`): `python:3.13-slim-trixie` + `clang-format`, `clang-tidy`, `g++`, `make`, `git`, `platformio`.
-- `lint` (`docker/lint/Dockerfile`): `python:3.13-slim-trixie` + `ruff`.
+- `eda` (`valentas/hardware-eda`): KiCad 10 with libraries and 3D models, SKiDL, ngspice, OR-Tools, `fastroute`, KiCadRoutingTools, pytest, and the `board` command (`board help`).
+- `cad` (`valentas/hardware-cad`): CadQuery, VTK renders without a display, `rsvg-convert`, pytest, and `boardkit.project` for reading the spec.
+- `cpp-lint` (`valentas/hardware-firmware`): PlatformIO, g++ with sanitizers, `clang-format-19`, `clang-tidy-19`.
+- `lint`: the official `ruff` image.
+
+Update a tool in `hardware-toolchains`, never here; then move the pins in `compose.yaml` and rerun all tests.
+
+`hardware/scripts/{gen_circuits,release,jlc_parts,order_parts,render_board}.py` and `hardware/circuits/{common,product_spec}.py` only point to the shared `boardkit` package in the image. Fix shared behaviour in `hardware-toolchains`; put facts about this product in `hardware/circuits/project.py` or under `tooling:` in `spec.yaml`.
 
 Standard invocations from repo root:
 
@@ -50,7 +54,7 @@ Follow the sibling workflow (`weather-station` / `knx-dali-gateway` / `esp-measu
 1. **Product spec (`hardware/product/spec.yaml`)**: Single source of truth for board outlines, enclosure envelope, voltage domains, and variants.
 2. **SKiDL circuits (`hardware/circuits/`)**:
    - Every part carries `Manufacturer`, `Manufacturer_Part_Number`, `LCSC`, `Source`, and `Assembly` (`jlc`, `hand`, or `none`).
-   - Passives (`PASSIVES` dict in `common.py`) are **0805 or larger** (no 0603/0402 unless physically unavoidable and explicitly documented) for easy rework/hand-soldering; ICs use leaded packages where available.
+   - Passives (`PASSIVES` dict in `project.py`) are **0805 or larger** (no 0603/0402 unless physically unavoidable and explicitly documented) for easy rework/hand-soldering; ICs use leaded packages where available.
    - Create explicit-reference parts last so adding/removing auto-referenced passives does not renumber `R`/`C` designators.
    - `gen_circuits.py` outputs `hardware/build/<v>/<board>/{<board>.net, parts.json}`.
 3. **Two-stage CP-SAT placement, `fastroute` autorouting, planar loop/stub pruning & octilinear track smoothing (`hardware/scripts/{placer,layout,track_pruner,track_smoother}.py`)**:
@@ -70,16 +74,16 @@ Follow the sibling workflow (`weather-station` / `knx-dali-gateway` / `esp-measu
      - `<board>_gerbers.zip` (Gerber X2 + Excellon PTH/NPTH + IPC-D-356 netlist)
      - `<board>_odb.zip` (ODB++)
      - `<board>_bom_jlc.csv` & `<board>_cpl_jlc.csv` (JLCPCB SMT assembly format, with verified EasyEDA rotation offsets)
-     - `<board>_bom.csv` & `<board>_cpl.csv` (generic MPN BOM & KiCad position file)
-     - `<board>.glb` (3D board with `kicad-packages3d` models) and `top`/`bottom`/`in1`/`in2`/`overlay` SVG/PNG renders
-   - Plus top-level `order_lcsc.csv` / `order_elsewhere.csv` and `enclosure/` print-ready STLs/STEPs + colored VTK renders (`base`, `lid`, `assembly`).
+     - `<board>_bom.csv` & `<board>_cpl.csv` (generic MPN BOM & positions of the machine-fitted parts)
+     - `<board>.step` (3D board with its parts) and `top`/`bottom`/`in1`/`in2`/`overlay` SVG renders
+   - Plus top-level `order_lcsc.csv` / `order_elsewhere.csv` and `enclosure/` print-ready STLs/STEPs + colored VTK renders (`base`, `lid`, `assembly`, `exploded`).
 
 ---
 
 ## Mechanical & JLC3DP enclosure pipeline (`mechanical/`)
 
 - Built parametrically in **CadQuery** (`mechanical/scripts/build_enclosure.py`) from board outlines and `layout_main.yaml` coordinates, with engraved cover terminal/UI labels and thin `0.4 mm` translucent LED diffuser skins.
-- Exports assembled `.stl`/`.step` + **JLC3DP-ready print plates** (`enclosure/print/*.stl`) with parts spaced `>= 6 mm` apart so MJF/SLS/SLA printing never fuses gaps; `render_assembly3d.py` renders colored VTK PNGs and clean SVGs.
+- Exports assembled `.stl`/`.step` + **JLC3DP-ready print plates** (`enclosure/print/*.stl`) with parts spaced `>= 6 mm` apart so MJF/SLS/SLA printing never fuses gaps; `render_assembly3d.py` renders colored VTK PNGs, an exploded view with the real board (`exploded.png`, from the board's STEP file) and clean SVGs.
 - Automated `mechanical/tests/` verify board-to-case clearance, fastener/hole alignment, wall thickness, snap/print rules, and single-solid print meshes.
 
 ---
@@ -126,7 +130,7 @@ Follow the sibling workflow (`weather-station` / `knx-dali-gateway` / `esp-measu
 
 Keep GitHub Releases minimal, self-contained, and grouped by hardware variant (one set when only `v1` exists; `<project>-<variant>-*` if multiple variants exist):
 
-- **Hardware (`wiegand-gate-controller-hardware.zip`):** Single archive containing `boards/<board>/` (Gerbers, ODB++, JLCPCB & generic BOM/CPL, routed PCB, 3D `.glb`, renders), `enclosure/` (JLC3DP print plate, STLs, STEPs, renders), and top-level `order_lcsc.csv`, `order_elsewhere.csv`, `assembly_parts.csv`.
+- **Hardware (`wiegand-gate-controller-hardware.zip`):** Single archive containing `boards/<board>/` (Gerbers, ODB++, JLCPCB & generic BOM/CPL, routed PCB, 3D `.step`, renders), `enclosure/` (JLC3DP print plate, STLs, STEPs, renders), and top-level `order_lcsc.csv`, `order_elsewhere.csv`, `assembly_parts.csv`.
 - **Firmware (`usb-flash-firmware.bin`, `firmware.bin`):** Only the two direct-flash `.bin` images (initial `0x0` USB-C image + Web UI OTA image) — never attach loose intermediate `.lpf`, `.json`, `.elf`, `.map`, or `.svg` files.
 - **Checksums (`SHA256SUMS.txt`):** SHA-256 checksums covering every release file.
 - **Exclude developer/tooling clutter:** Never attach `.py`, `.sh`, `.mjs`, native test/simulator binaries, or ungrouped discipline-only archives (`*-pcb*.zip`, `*-enclosure*.zip`).

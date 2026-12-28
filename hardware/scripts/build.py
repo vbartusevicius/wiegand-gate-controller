@@ -4,6 +4,7 @@ import argparse
 import os
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
@@ -39,8 +40,11 @@ def run_eda(boards, *, fresh=False, do_release=False, do_test=False):
             layout.route(b)
         layout.tidy_silk(b)
         render_board.render(b, "routed", placement=False)
+        # The export stays in hardware/build, where the enclosure's exploded view looks for this board
+        with tempfile.TemporaryDirectory() as copy:
+            release.export_model("step", b, Path(copy))
     if do_release:
-        rc = release.main(variant, target_boards)
+        rc = release.main(target_boards)
         if rc:
             sys.exit(rc)
     if do_test:

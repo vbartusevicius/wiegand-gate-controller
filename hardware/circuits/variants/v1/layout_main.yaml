@@ -56,14 +56,14 @@ heights:
   J3B: 8.8
   J4: 8.5
   J5: 8.5
-  U3: 11.0
+  U3: 13.1
   K1: 9.4
   K2: 9.4
   L1: 4.5
   L2: 4.5
-  D6: 1.6
-  D7: 1.6
-  SW1: 1.5
+  D6: 1.9
+  D7: 1.9
+  SW1: 1.6
 
 # Datasheet max package heights (mm) per footprint; every placed footprint MUST
 # resolve to either a `heights[ref]` override or an entry here (no default).
@@ -78,15 +78,15 @@ footprint_heights:
   Everlight_EL357N_SOP-4: 2.0            # Everlight EL357N optocoupler, max 2.0
   TI_SO-PowerPAD-8_ThermalVias: 1.7      # TPS54360DDAR SO-8 PowerPAD, max 1.7
   TI_TCA9534DWR_SOIC-16: 2.65            # TI TCA9534DWR DW SOIC-16, max 2.65
-  Fuse_2920_7451Metric: 1.6              # 2920L110/60V PTC resettable fuse
-  LED_WS2812B-MINI-V3J: 1.6              # Worldsemi WS2812B-MINI RGB LED (conservative incl. lens)
+  Fuse_2920_7451Metric: 2.0              # Littelfuse 2920L110/60, max 2.0 (datasheet p.5)
+  LED_WS2812B-MINI-V6: 1.9               # Worldsemi WS2812B-Mini-V6, max 1.9 (datasheet p.2)
   L_Sunlord_SWPA6045S: 4.5               # SWPA6045S inductor, max 4.5
   Relay_DPDT_Omron_G6S-2F_2A: 9.4        # Omron G6S-2F relay
-  SW_SPST_B3U-1000P: 1.5                 # Omron B3U-1000P tact switch
+  SW_SPST_B3U-1000P: 1.6                 # Omron B3U-1000P tact switch, 1.6 +0.15/-0.10
   TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal: 8.8  # KF350-3.5-2P (C474892)
   TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal: 8.8  # KF350-3.5-3P (C474893)
   TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal: 8.5  # LXW128V-3.50-4P (C53447011)
-  XIAO_ESP32C6_Header: 11.0              # XIAO module on Samtec CES-107 sockets
+  XIAO_ESP32C6_Header: 13.1              # XIAO module on Samtec CES-107 sockets (top of the USB-C shell in the 3D model)
 
 # Mechanical & enclosure-mated anchors only (all other 109 active/passive parts solved by 2-stage CP-SAT)
 # Note: TerminalBlock_Phoenix_PT-1,5-*-3.5-H origin is Pad 1; rot=0 wire-entry faces -y, rot=180 faces +y.
@@ -106,6 +106,9 @@ anchors:
 # 3D enclosure PCB support ledges, lid hold-down pins, button spring-tab pocket & XIAO RF antenna clearance
 keepouts:
   - { name: base_ledge_bl, side: back,  x0: 0.0,  y0: 13.0, x1: 3.5,  y1: 17.0 }
+  - { name: base_ledge_corner_bl, side: back, x0: 0.0,  y0: 0.0,  x1: 3.5,  y1: 3.5 }
+  - { name: base_ledge_corner_tl, side: back, x0: 0.0,  y0: 56.5, x1: 3.5,  y1: 60.0 }
+  - { name: base_ledge_corner_tr, side: back, x0: 84.5, y0: 56.5, x1: 88.0, y1: 60.0 }
   - { name: base_ledge_tl, side: back,  x0: 0.0,  y0: 43.0, x1: 3.5,  y1: 47.0 }
   - { name: base_ledge_br, side: back,  x0: 84.5, y0: 2.0,  x1: 88.0, y1: 6.0 }
   - { name: base_ledge_mr, side: back,  x0: 84.5, y0: 27.0, x1: 88.0, y1: 31.0 }

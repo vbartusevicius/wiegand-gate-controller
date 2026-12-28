@@ -36,7 +36,7 @@ def build(gnd, v3, v5, v12, wg_led_drv, wg_beep_drv, wg_d0_mcu, wg_d1_mcu):
         "Polyfuse",
         "1.1A",
         FUSE2920,
-        src(mpn="2920L110/60V", mfr="Littelfuse", lcsc="C49318488", source="Reader/Aux +12V 1.1A PTC"),
+        src(mpn="2920L110/60MR", mfr="Littelfuse", lcsc="C315903", source="Reader/Aux +12V 1.1A PTC"),
         ref="F2",
     )
     f2[1] += v12

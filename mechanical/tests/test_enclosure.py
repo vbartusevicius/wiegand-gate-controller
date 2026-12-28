@@ -46,6 +46,7 @@ def test_print_plate_meshes_valid():
     for view in ("base", "lid", "assembly"):
         assert (BUILD / f"renders/{view}.svg").stat().st_size > 2000
         assert (BUILD / f"renders/{view}.png").stat().st_size > 2000
+    assert (BUILD / "renders/exploded.png").stat().st_size > 50000
 
 
 def test_tht_terminal_clearances_3d_clashes_and_screwdriver_access():
@@ -137,3 +138,90 @@ def test_tht_terminal_clearances_3d_clashes_and_screwdriver_access():
                 ob = other["bbox"]
                 if ob["x0"] < px + 1.75 and ob["x1"] > px - 1.75 and ob["y0"] < py + 1.75 and ob["y1"] > py - 1.75:
                     raise AssertionError(f"{ref} pin {pnum} screwdriver access blocked by {other['ref']}")
+
+
+def test_screws_reach_their_nuts():
+    """Measured on the exported parts: seat, nut pocket and the screw from the parts list."""
+    import re
+    import sys
+
+    sys.path.insert(0, str(REPO / "mechanical/scripts"))
+    import build_enclosure as be
+
+    length = float(re.search(r"M3x(\d+)", SPEC["envelope"]["fasteners"]).group(1))
+    assert length == be.SCREW_LEN
+    base = cq.importers.importStep(str(BUILD / "base.step"))
+    lid = cq.importers.importStep(str(BUILD / "lid.step"))
+
+    def rod(x, y, z0, z1, diameter):
+        return cq.Workplane("XY").workplane(offset=z0).center(x, y).circle(diameter / 2).extrude(z1 - z0)
+
+    def volume(shape, part):
+        return sum(s.Volume() for s in shape.intersect(part).solids().vals())
+
+    for ex, ey in be.EARS:
+        seat = be.Z_SCREW_SEAT
+        assert volume(rod(ex, ey, seat + 0.01, be.Z_LID_TOP, be.SCREW_HEAD_D), lid) < 0.01, "screw head does not enter"
+        assert volume(rod(ex, ey, seat - 0.5, seat, be.SCREW_HEAD_D), lid) > 5.0, "nothing under the screw head"
+        shank = rod(ex, ey, seat - length, seat, 3.0)
+        assert volume(shank, lid) + volume(shank, base) < 0.01, "screw does not pass"
+        nut = (
+            cq.Workplane("XY").workplane(offset=be.Z_BASE_BOT).center(ex, ey)
+            .polygon(6, be.NUT_AF + 0.2, circumscribed=True).extrude(be.NUT_H)
+        )
+        assert volume(nut, base) < 0.01, "the largest M3 nut does not fit its pocket"
+        roof = be.Z_BASE_BOT + be.NUT_POCKET_DEPTH
+        assert volume(rod(ex, ey, roof, roof + 0.5, be.NUT_AF), base) > 5.0, "nothing holds the nut"
+        tip = seat - length
+        assert roof - tip >= 0.8 * be.NUT_H, f"screw reaches only {roof - tip:.1f} mm into the nut"
+        assert tip >= be.Z_BASE_BOT, "screw sticks out of the base"
+
+
+def test_reset_button_is_not_held_and_usb_plug_enters():
+    import sys
+
+    sys.path.insert(0, str(REPO / "mechanical/scripts"))
+    import build_enclosure as be
+
+    base = cq.importers.importStep(str(BUILD / "base.step"))
+    lid = cq.importers.importStep(str(BUILD / "lid.step"))
+    x, y = be.SW1_XY
+    tallest_switch = cq.Workplane("XY").workplane(offset=be.PCB_T).center(x, y).circle(0.75).extrude(1.75 + 0.1)
+    assert not tallest_switch.intersect(lid).solids().vals(), "the lid presses the reset button"
+    # plug body 12.35 x 6.5 mm around the receptacle: 5.08 mm socket + 2.54 mm spacer, and the board's 3D model
+    for centre in (12.0, 13.1):
+        plug = cq.Workplane("YZ", origin=(be.X0 - 5, be.USB_Y, centre)).rect(12.35, 6.5).extrude(5 + be.WALL + be.CLEAR)
+        for part in (base, lid):
+            assert not plug.intersect(part).solids().vals(), f"USB-C plug at z = {centre} hits the wall"
+
+
+def test_board_does_not_tip_under_a_screwdriver():
+    """Every terminal screw lies inside the area spanned by the support ledges."""
+    import sys
+
+    sys.path.insert(0, str(REPO / "mechanical/scripts"))
+    import build_enclosure as be
+
+    pads = [
+        (x, y)
+        for c in json.loads((REPO / "hardware/releases/v1/main/components_main.json").read_text())
+        if c["ref"].startswith("J")
+        for x, y, _ in c["pads"]
+    ]
+    assert len(pads) == 22
+    points = sorted(be.LEDGES)
+
+    def half(pts):
+        out = []
+        for p in pts:
+            while len(out) > 1 and cross(out[-2], out[-1], p) <= 0:
+                out.pop()
+            out.append(p)
+        return out[:-1]
+
+    def cross(a, b, p):
+        return (b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])
+
+    hull = half(points) + half(points[::-1])
+    for pad in pads:
+        assert all(cross(a, b, pad) > 0 for a, b in zip(hull, hull[1:] + hull[:1])), f"board tips at {pad}"

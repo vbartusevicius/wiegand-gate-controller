@@ -33,6 +33,9 @@
 > [!IMPORTANT]
 > **Pre-EVT status (`0` physical units built).** Hardware `v1` passes KiCad DRC (`0` errors, `0` unrouted), CP-SAT placement, copper `ngspice` simulation, JLCPCB pin-for-pin checks, CadQuery fit checks, and native/sanitized firmware tests. All ratings below are design targets pending 5-unit EVT bring-up (`product/state.yaml`).
 
+> [!WARNING]
+> **Low voltage only, and not a safety device.** Every terminal is for SELV up to 30 V DC; never connect mains. Keep all gate photocells, safety edges and emergency stops wired to the gate controller itself, and do not move a gate remotely without them. The setup Wi-Fi and the Web UI have no login yet: use it only on an isolated or trusted network.
+
 ---
 
 ## Try It in 60 Seconds
@@ -75,9 +78,13 @@ flowchart LR
 | ![Main PCB top with components](docs/images/pcb-top.png) | ![Main PCB bottom with copper](docs/images/pcb-bottom.png) |
 
 - **9–32 V DC protected power (`PWR`):** Polyfuse, reverse-polarity `SS36` diode, `SMAJ36A` TVS clamp, supply ADC monitor, and dual `TPS54360` bucks (`+5 V` logic + fused `+12 V` reader supply).
-- **Wiegand & isolated I/O:** 5 V-tolerant Schmitt-buffered `D0`/`D1` + open-drain `LED`/`BEEP`; 2× Form-C relays (`2 A / 30 V DC` max target); 3× opto-isolated inputs (`5–24 V DC` or dry contact).
-- **Tool-free install:** `WAGO 2086` push-in terminals (`3.5 mm` pitch), `Seeed XIAO ESP32-C6` (automatic internal vs. external U.FL antenna RSSI selection via the `ANT` slot), dual `WS2812B` LEDs (`NET`, `GATE`), and recessed `RST` button.
-- **JLCPCB Economic PCBA ready:** `100%` single-sided `F.Cu` (`117` top / `0` bottom SMT placements, `24` JLCPCB Basic / `17` Extended parts) inside a compact `92.8 × 64.8 × 27.7 mm` PA12/ASA enclosure.
+- **Wiegand & isolated I/O:** 5 V-tolerant Schmitt-buffered `D0`/`D1` + open-drain `LED`/`BEEP`; 2× Form-C relays (`0.5 A / 30 V DC` max); 3× opto-isolated inputs (`5–24 V DC` or dry contact).
+- **Simple install:** vertical screw terminals (`3.5 mm` pitch), `Seeed XIAO ESP32-C6` (automatic internal vs. external U.FL antenna RSSI selection via the `ANT` slot), dual `WS2812B` LEDs (`NET`, `GATE`), and `RST` button.
+- **JLCPCB assembly ready (Standard, top side):** `100%` single-sided `F.Cu` (`111` top / `0` bottom SMT placements, `22` JLCPCB Basic / `15` Extended parts) inside a compact `92.8 × 64.8 × 27.7 mm` PA12/ASA enclosure.
+
+<p align="center">
+  <img src="hardware/releases/v1/enclosure/renders/exploded.png" alt="Exploded view: four M3x20 screws, engraved lid, main board with the XIAO module and screw terminals, base, and nuts" width="560">
+</p>
 
 Guides: **[Wiring & Controller Integration](docs/wiring.md)** · **[PCB, BOM & Enclosure Ordering](docs/ordering.md)**
 

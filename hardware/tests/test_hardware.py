@@ -1,5 +1,6 @@
 """Hardware verification tests (`eda` container)."""
 
+import csv
 import json
 import subprocess
 from pathlib import Path
@@ -18,7 +19,7 @@ XIAO_ANT = box(XIAO_ANT_MM["x0"], -XIAO_ANT_MM["y1"], XIAO_ANT_MM["x1"], -XIAO_A
 CU_LAYERS = {pcbnew.F_Cu: "F.Cu", pcbnew.In1_Cu: "In1.Cu", pcbnew.In2_Cu: "In2.Cu", pcbnew.B_Cu: "B.Cu"}
 
 BACK_MAX_HEIGHT_MM = 2.7   # enclosure THT_DROP 3.2 mm minus >= 0.5 mm clearance
-UNDER_U3_MAX_HEIGHT_MM = 4.5  # Samtec CES-107-02-G-S socket height 5.08 mm minus >= 0.5 mm
+UNDER_U3_MAX_HEIGHT_MM = 4.5  # Samtec CES-107 socket height 5.08 mm minus >= 0.5 mm
 
 
 def _mm(v):
@@ -158,3 +159,14 @@ def test_all_components_have_explicit_datasheet_heights():
         and c["height"] > UNDER_U3_MAX_HEIGHT_MM
     ]
     assert under_u3 == [], f"F.Cu parts under U3 exceed {UNDER_U3_MAX_HEIGHT_MM} mm: {under_u3}"
+
+
+def test_both_xiao_versions_are_in_the_parts_list():
+    """Either XIAO version may be bought. Both need trimmed pins: the sockets
+    take 2.62-4.06 mm (Samtec CES catalogue page F-226)."""
+    rows = list(csv.DictReader((REPO / "hardware/releases" / VARIANT / "assembly_parts.csv").open()))
+    text = {r[next(iter(r))]: " ".join(r.values()) for r in rows}
+    xiao = text["MCU module (socketed)"]
+    assert "102010636" in xiao and "113991254" in xiao
+    assert "trim the pins to 3.5 mm" in xiao
+    assert "CES-107-01" in text["XIAO sockets (hand-soldered)"]

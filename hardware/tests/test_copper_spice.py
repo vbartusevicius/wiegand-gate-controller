@@ -352,7 +352,7 @@ SPICE_MODELS = """\
 .model D_TVS15 D(IS=1e-12 N=1.05 RS=0.12 BV=17.2 IBV=1e-3 CJO=450p)
 .model D_IRLED D(IS=1e-16 N=1.35 RS=1.5 BV=6.0 IBV=1e-4 CJO=15p)
 .model Q_3904 NPN(IS=1e-14 BF=180 BR=4 VAF=100 RB=15 RC=0.4 RE=0.2 CJE=4.5p CJC=3.5p TF=300p TR=50n)
-* Averaged Current-Mode TPS54360DDAR Buck Regulator (Ridley/SLVSBB4 gm=92uS, gm_ps=5.2A/V, C^inf tanh)
+* Averaged Current-Mode TPS54360DDAR Buck Regulator (SLVSBB4G p.7: gm = 350 uA/V, gm_ps = 12 A/V; C^inf tanh)
 .subckt TPS54360 boot vin en rt fb comp gnd sw ep
 R_ep ep gnd 1m
 R_en_in en gnd 500Meg
@@ -363,17 +363,17 @@ B_bst boot_src sw V = 5.5 * V(en_g, gnd)
 R_bst boot_src boot 50
 V_comp_mid comp_mid gnd DC 1.05
 R_ea comp comp_mid 25Meg
-B_gm gnd comp I = V(en_g, gnd) * 92e-6 * 0.25 * tanh((0.800 - V(fb, gnd)) / 0.25)
+B_gm gnd comp I = V(en_g, gnd) * 350e-6 * 0.25 * tanh((0.800 - V(fb, gnd)) / 0.25)
 B_c_lo gnd comp I = 1e-3 * step01(-0.20 - V(comp, gnd), 0.05)
 B_c_hi comp gnd I = 1e-3 * step01(V(comp, gnd) - 2.35, 0.05)
 * Current-loop high-frequency pole (~240 kHz) buffered so COMP pin sees high-Z 25 MOhm
 B_cm_buf vcm_b gnd V = V(comp, gnd)
 R_cm vcm_b vcm 1k
 C_cm vcm gnd 660p
-* Controlled current-mode stage: strictly non-negative 0..3.8A, gm_ps ~ 5.2 A/V, smooth dropout clamp
-B_isw gnd sw I = V(en_g, gnd) * 3.8 * step01(V(vcm, gnd) - 1.05, 0.365) * step01(V(vin, gnd) - V(sw, gnd) - 0.20, 0.15)
+* Controlled current-mode stage: strictly non-negative 0..3.8A, gm_ps = 3.8 / (2 * 0.158) = 12 A/V, smooth dropout clamp
+B_isw gnd sw I = V(en_g, gnd) * 3.8 * step01(V(vcm, gnd) - 1.05, 0.158) * step01(V(vin, gnd) - V(sw, gnd) - 0.20, 0.15)
 R_sw_shunt sw gnd 10k
-B_iin vin gnd I = V(en_g, gnd) * 3.8 * step01(V(vcm, gnd) - 1.05, 0.365) * step01(V(vin, gnd) - V(sw, gnd) - 0.20, 0.15) * step01(V(sw, gnd), 0.2) * rail50(V(sw, gnd)) / (0.90 * (6.0 + 30.0 * step01(V(vin, gnd) - 21.0, 10.0))) + V(en_g, gnd) * 150e-6 + 5e-6
+B_iin vin gnd I = V(en_g, gnd) * 3.8 * step01(V(vcm, gnd) - 1.05, 0.158) * step01(V(vin, gnd) - V(sw, gnd) - 0.20, 0.15) * step01(V(sw, gnd), 0.2) * rail50(V(sw, gnd)) / (0.90 * (6.0 + 30.0 * step01(V(vin, gnd) - 21.0, 10.0))) + V(en_g, gnd) * 150e-6 + 5e-6
 .ends TPS54360
 * Everlight EL357N(C) SOP-4 Optocoupler (CTR = 1.5, smooth C^inf saturation)
 .subckt EL357N a k e c
@@ -420,7 +420,7 @@ B_hi hi_i 0 V = step01(V(a, gnd) - 1.40, 0.08)
 B_drv gnd y I = V(en_i) * (rail50(V(vcc, gnd)) * V(hi_i) - rail50(V(y, gnd))) / 25.0
 R_oz y gnd 50Meg
 .ends SN74AHCT1G125
-* Worldsemi WS2812B-MINI-V3J Addressable RGB LED (1=VDD, 2=DOUT reshaped buffer, 3=VSS, 4=DIN)
+* Worldsemi WS2812B-MINI-V6 Addressable RGB LED (1=VDD, 2=DOUT reshaped buffer, 3=VSS, 4=DIN)
 .subckt WS2812B vdd dout vss din
 R_din din vss 20Meg
 C_din din vss 15p
@@ -480,6 +480,7 @@ def build_spice_deck(
     extra_lines: list[str],
     break_fb_ref: str | None = None,
     sw1_closed: bool = False,
+    bulk_scale: float = 1.0,
 ) -> list[str]:
     """Emit a complete SPICE netlist from pure copper-extracted nodes + BOM MPN/values."""
     lines = ["Copper-Extracted Wiegand Gate Controller", *SPICE_MODELS.splitlines()]
@@ -511,7 +512,9 @@ def build_spice_deck(
                 # Ceramic MLCC ESR (~8 mOhm for 1206 bulk, ~15 mOhm for 0805)
                 esr = 0.008 if "1206" in row["Package"] else 0.015
                 lines.append(f"R_esr_{ref} {n1} esr_{ref} {esr}")
-                lines.append(f"C_{ref} esr_{ref} {n2} {c_f:.6g}")
+                # Buck output capacitors (22u / 47u) lose capacitance under DC bias; bulk_scale models that
+                c_eff = c_f * bulk_scale if c_f >= 20e-6 else c_f
+                lines.append(f"C_{ref} esr_{ref} {n2} {c_eff:.6g}")
             else:
                 lines.append(f"C_{ref} {n1} {n2} {c_f:.6g}")
 
@@ -523,7 +526,7 @@ def build_spice_deck(
             lines.append(f"L_{ref} lmid_{ref} {pnode(ref, '2')} {l_h:.6g}")
 
         elif ref.startswith("F"):
-            # Littelfuse 2920L110/60V 1.1A PTC resettable fuse (~0.16 Ohm cold + copper trace R)
+            # Littelfuse 2920L110/60MR 1.1A PTC resettable fuse (~0.16 Ohm cold + copper trace R)
             r_cu = cu.node_parasitics.get(pnode(ref, "1"), (0.0, 0.0))[0] + cu.node_parasitics.get(pnode(ref, "2"), (0.0, 0.0))[0]
             lines.append(f"R_{ref} {pnode(ref, '1')} {pnode(ref, '2')} {0.16 + r_cu:.5f}")
 
@@ -576,7 +579,7 @@ def build_spice_deck(
             pins = [pnode(ref, p) for p in ("1", "2", "3", "4", "5")]
             lines.append(f"X_{ref} {' '.join(pins)} SN74AHCT1G125")
 
-        elif mpn == "WS2812B-MINI-V3J":
+        elif mpn == "WS2812B-MINI-V6":
             pins = [pnode(ref, p) for p in ("1", "2", "3", "4")]
             lines.append(f"X_{ref} {' '.join(pins)} WS2812B")
 
@@ -713,18 +716,21 @@ def test_power_protection_regulation_uvlo_and_headroom(copper_and_spice):
 
 
 def test_buck_loop_stability_and_adc_noise(copper_and_spice):
-    """Verify .ac loop phase margin >= 45 deg on both TPS54360 bucks and .noise (`setplot noise1`) on VIN_ADC."""
+    """Verify .ac loop phase margin >= 60 deg on both TPS54360 bucks and .noise (`setplot noise1`) on VIN_ADC."""
     cu, ng = copper_and_spice
     n_vin_raw = cu.pad_node[("J1", "1")]
     n_v12_rdr = cu.pad_node[("J2A", "1")]
 
     # 1. Middlebrook AC loop-gain stability check on U1 (+5V @ 500 mA nominal load) and U2 (+12V_RDR @ 500 mA nominal load)
     n_v5 = cu.pad_node[("L1", "2")]
-    for buck_ref, load_line in (("U1", f"R_l5 {n_v5} 0 10"), ("U2", f"R_rdr {n_v12_rdr} 0 24")):
+    # with the output capacitors at their marked value and at 25 % of it (X5R 1206 near its rated voltage, assumed worst case)
+    rails = (("U1", f"R_l5 {n_v5} 0 10"), ("U2", f"R_rdr {n_v12_rdr} 0 24"))
+    for (buck_ref, load_line), bulk_scale in ((rail, scale) for rail in rails for scale in (1.0, 0.25)):
         n_div_fb = cu.pad_node[(buck_ref, "5")]
         deck_ac = build_spice_deck(
             cu,
             break_fb_ref=buck_ref,
+            bulk_scale=bulk_scale,
             extra_lines=[
                 f"V_in {n_vin_raw} 0 DC 24.0",
                 *([load_line] if load_line else []),

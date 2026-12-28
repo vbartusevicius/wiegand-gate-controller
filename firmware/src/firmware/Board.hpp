@@ -9,7 +9,7 @@
 //   D0  / GPIO0  = VIN_ADC     (ADC1_CH0: 9-32 V DC input monitor via 100k/10k divider)
 //   D1  / GPIO1  = BTN_RESTART (SW1 Restart / AP Setup / Factory Reset button, active LOW)
 //   D2  / GPIO2  = WG_D0       (Wiegand Data 0 via 5V-tolerant Schmitt buffer, falling edge)
-//   D3  / GPIO21 = LED_DATA    (2x WS2812B-MINI-V3J RGB LEDs via 74AHCT1G125 buffer)
+//   D3  / GPIO21 = LED_DATA    (2x WS2812B-MINI-V6 RGB LEDs via 74AHCT1G125 buffer)
 //   D4  / GPIO22 = I2C_SDA     (PCA9534 8-bit I/O expander @ 0x20)
 //   D5  / GPIO23 = I2C_SCL     (I2C clock, 400 kHz)
 //   D9  / GPIO20 = WG_D1       (Wiegand Data 1 via 5V-tolerant Schmitt buffer, falling edge)
@@ -34,7 +34,8 @@ constexpr gpio_num_t exp_int_pin = GPIO_NUM_18;
 // Seeed XIAO ESP32-C6 internal FM8625H RF switch (selects external U.FL flex dipole antenna):
 constexpr gpio_num_t rf_switch_power_pin = GPIO_NUM_3;
 constexpr gpio_num_t rf_antenna_select_pin = GPIO_NUM_14;
-constexpr std::int8_t wifi_max_tx_power_quarter_dbm = 82;
+// 16.5 dBm: leaves 3.5 dB of antenna gain below the EU limit of 20 dBm EIRP until it is measured
+constexpr std::int8_t wifi_max_tx_power_quarter_dbm = 66;
 
 constexpr std::uint8_t i2c_addr_pca9534 = 0x20;
 constexpr std::uint32_t i2c_speed_hz = 400000;

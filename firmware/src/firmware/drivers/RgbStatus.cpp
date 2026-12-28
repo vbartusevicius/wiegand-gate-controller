@@ -12,7 +12,8 @@ bool RgbStatus::init() {
     strip_cfg.strip_gpio_num = board::led_data_pin;
     strip_cfg.max_leds = 2;
     strip_cfg.color_component_format = LED_STRIP_COLOR_COMPONENT_FMT_GRB;
-    strip_cfg.led_model = LED_MODEL_WS2812;
+    // WS2812B-MINI-V6 needs T1L >= 0.58 us; the WS2812 preset sends 0.3 us, the SK6812 one 0.6 us
+    strip_cfg.led_model = LED_MODEL_SK6812;
     strip_cfg.flags.invert_out = false;
 
     led_strip_rmt_config_t rmt_cfg{};

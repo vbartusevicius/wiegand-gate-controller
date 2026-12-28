@@ -209,7 +209,7 @@ def test_independent_datasheet_mpn_pin_roles(board_and_bom):
             # Pin 6 (COMP): HF pole cap (47p/68p) to GND + series R-C compensation to GND
             comp_peers = peers_on(pn["6"], ref)
             comp_caps = [r for r, _, _, val in comp_peers if r.startswith("C") and val.startswith(("68p", "47p"))]
-            comp_res = [r for r, _, _, val in comp_peers if r.startswith("R") and val in ("53k6", "51k", "68k")]
+            comp_res = [r for r, _, _, val in comp_peers if r.startswith("R") and val in ("10k", "13k")]
             assert len(comp_caps) == 1 and other_net_of_2pin(comp_caps[0], pn["6"]) == "GND"
             assert len(comp_res) == 1
             cc_net = other_net_of_2pin(comp_res[0], pn["6"])
@@ -245,8 +245,8 @@ def test_independent_datasheet_mpn_pin_roles(board_and_bom):
             assert pn["1"] == "WG_D0_IN" and pn["6"] == "WG_D0_MCU"
             assert pn["3"] == "WG_D1_IN" and pn["4"] == "WG_D1_MCU"
 
-        elif mpn == "WS2812B-MINI-V3J":
-            # Worldsemi WS2812B-MINI-V3J: 1=VDD(+5V), 2=DOUT, 3=VSS(GND), 4=DIN
+        elif mpn == "WS2812B-MINI-V6":
+            # Worldsemi WS2812B-MINI-V6: 1=VDD(+5V), 2=DOUT, 3=VSS(GND), 4=DIN
             assert pn["1"] == "+5V" and pn["3"] == "GND"
             if ref == "D6":
                 assert pn["4"] == "LED_DIN" and pn["2"] == "LED_CHAIN1"
@@ -398,7 +398,7 @@ def test_diode_polarity_and_silkscreen_marks(board_and_bom):
                 # Single reverse-protection diode across opto LED (1=INx_N -> 3=INx_LED_A)
                 assert pn["1"].endswith("_N") and pn["3"].endswith("_LED_A"), f"{ref} opto clamp wrong: {pn}"
 
-        elif mpn == "WS2812B-MINI-V3J":
+        elif mpn == "WS2812B-MINI-V6":
             # Verify physical silkscreen Pin-1 circle is closest to Pad 1 (VDD)
             pad_xy = {
                 p.GetNumber(): (pcbnew.ToMM(p.GetPosition().x), pcbnew.ToMM(p.GetPosition().y))
