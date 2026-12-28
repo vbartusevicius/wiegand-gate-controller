@@ -18,7 +18,7 @@ All measured results must be logged under `bench/results/<YYYY-MM-DD>-<test>/` (
 | Step | Check | Pass Criterion | Action on Fail |
 | --- | --- | --- | --- |
 | 0.1 | Visual inspection (Top) | Verify polarity marks on `D1` (`SMAJ36A`), `D2`/`D3`/`D9` (`SS36`), `D5`/`D14`/`D15` (`SS14`), `D6`/`D7` (`WS2812B`), `D8` (`SMAJ15A`), `U1`/`U2` (`TPS54360`), `U4` (`TCA9534`), `U8–U10` (`EL357N`), `K1`/`K2` (`G6S-2F`), and screw-terminal `J1–J5` orientation (wire entries face the board edge) | Do NOT power; log photo & rework |
-| 0.2 | Hand-soldered parts | Solder the seven screw terminals `J1–J5` (KF350-3.5 / LXW128V-3.50) and `2x` Samtec `CES-107-02-G-S` headers onto `U3` (keep XIAO **unplugged** for Stage 1A) | Check no solder bridges on adjacent pins |
+| 0.2 | Hand-soldered parts | Solder the seven screw terminals `J1–J5` (KF350-3.5 / LXW128V-3.50) and `2x` Samtec `CES-107-01-G-S` or `-02-G-S` sockets onto `U3` (keep XIAO **unplugged** for Stage 1A). Prepare the XIAO as in `docs/ordering.md`, "XIAO versions" | No solder bridges on adjacent pins; tails `<= 2.5 mm` under the board; XIAO header pins `2.7–4.0 mm` below the plastic; header plastic sits flat on the sockets |
 | 0.3 | Rail-to-GND ohmmeter checks (XIAO unplugged) | `VIN_RAW` (`J1.1`), `+12V_READER`, `+5V`, `+3V3` to `GND` all `> 1 kΩ` (after cap charge) | Locate short before powering |
 | 0.4 | Mechanical fit dry-run | Check XIAO `U3` header solder tails on `B.Cu` (`0` bottom SMT parts) clear base floor (`THT_DROP = 3.2 mm`); check board drops cleanly onto corner ledges and lid closes with `4x M3x20` | Log caliper deltas vs `build_enclosure.py` |
 

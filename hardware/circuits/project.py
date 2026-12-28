@@ -82,8 +82,8 @@ def assembly_parts(variant, spec, parts):
             {
                 "item": "MCU module (socketed)",
                 "qty": len(hand_by_mpn["102010636"]["locs"]),
-                "part": "Seeed Studio XIAO ESP32C6 Pre-Soldered (SKU 102010636)",
-                "description": f"Plugs into two 1x7 2.54 mm female sockets ({locs})",
+                "part": "ONE of: Seeed Studio XIAO ESP32C6 Pre-Soldered (SKU 102010636), or plain XIAO ESP32C6 (SKU 113991254, two loose 1x7 headers included)",
+                "description": f"Plugs into two 1x7 2.54 mm female sockets ({locs}). Plain version: solder its headers first, pins down. Both versions: trim the pins to 3.5 mm (2.7-4.0) below the black plastic",
                 "source": "Digi-Key 1597-102010636-ND / Mouser / Seeed Studio",
                 "category": "electronics",
             }
@@ -92,8 +92,8 @@ def assembly_parts(variant, spec, parts):
             {
                 "item": "XIAO sockets (hand-soldered)",
                 "qty": 2 * len(hand_by_mpn["102010636"]["locs"]),
-                "part": "Samtec CES-107-02-G-S (1x7 2.54 mm female header, 5.08 mm tall)",
-                "description": f"Female sockets soldered onto {locs}",
+                "part": "Samtec CES-107-01-G-S, or CES-107-02-G-S with its tails cut (1x7 2.54 mm female header, 5.08 mm tall; any plating)",
+                "description": f"Female sockets soldered onto {locs}. Cut the -02 tails to 2.5 mm or less under the board",
                 "source": "Mouser 200-CES10702GS / Digi-Key",
                 "category": "electronics",
             }

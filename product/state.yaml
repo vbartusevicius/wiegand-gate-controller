@@ -12,7 +12,7 @@ last_pulse_date: "2026-12-28"
 next_action: "Owner orders 5 boards at JLCPCB (Standard, top side, ENIG, edge rails removed, DDP). Find XIAO and Samtec stock. Print one enclosure first."
 
 open_blockers:
-  - "No confirmed EU stock of XIAO 102010636 and Samtec CES-107-02-G-S on 2026-12-28"
+  - "No confirmed EU stock on 2026-12-28 of the XIAO (102010636 or plain 113991254) and Samtec CES-107-01/-02 sockets"
   - "ROGER BH30 battery tray is probably too narrow (est. 62-72 mm for 64.8 mm plus side wires); owner accepted this on 2026-12-28 and keeps the board shape"
   - "0 physical EVT boards tested on real ROGER B70/1DC + Wiegand reader"
 completed_ecos:
