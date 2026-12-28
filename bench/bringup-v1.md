@@ -17,8 +17,8 @@ All measured results must be logged under `bench/results/<YYYY-MM-DD>-<test>/` (
 
 | Step | Check | Pass Criterion | Action on Fail |
 | --- | --- | --- | --- |
-| 0.1 | Visual inspection (Top) | Verify polarity marks on `D1` (`SMAJ36A`), `D2`/`D3`/`D9` (`SS36`), `D5`/`D14`/`D15` (`SS14`), `D6`/`D7` (`WS2812B`), `D8` (`SMAJ15A`), `U1`/`U2` (`TPS54360`), `U4` (`TCA9534`), `U8–U10` (`EL357N`), `K1`/`K2` (`G6S-2F`), and WAGO `J2A–J5` orientation | Do NOT power; log photo & rework |
-| 0.2 | Hand-soldered parts | Solder `J1` (WAGO 2086-1202) and `2x` Samtec `CES-107-02-G-S` headers onto `U3` (keep XIAO **unplugged** for Stage 1A) | Check no solder bridges on adjacent pins |
+| 0.1 | Visual inspection (Top) | Verify polarity marks on `D1` (`SMAJ36A`), `D2`/`D3`/`D9` (`SS36`), `D5`/`D14`/`D15` (`SS14`), `D6`/`D7` (`WS2812B`), `D8` (`SMAJ15A`), `U1`/`U2` (`TPS54360`), `U4` (`TCA9534`), `U8–U10` (`EL357N`), `K1`/`K2` (`G6S-2F`), and screw-terminal `J1–J5` orientation (wire entries face the board edge) | Do NOT power; log photo & rework |
+| 0.2 | Hand-soldered parts | Solder the seven screw terminals `J1–J5` (KF350-3.5 / LXW128V-3.50) and `2x` Samtec `CES-107-02-G-S` headers onto `U3` (keep XIAO **unplugged** for Stage 1A) | Check no solder bridges on adjacent pins |
 | 0.3 | Rail-to-GND ohmmeter checks (XIAO unplugged) | `VIN_RAW` (`J1.2`), `+12V_READER`, `+5V`, `+3V3` to `GND` all `> 1 kΩ` (after cap charge) | Locate short before powering |
 | 0.4 | Mechanical fit dry-run | Check XIAO `U3` header solder tails on `B.Cu` (`0` bottom SMT parts) clear base floor (`THT_DROP = 3.2 mm`); check board drops cleanly onto corner ledges and lid closes with `4x M3x12` | Log caliper deltas vs `build_enclosure.py` |
 
@@ -54,7 +54,7 @@ Set bench PSU to **`24.0 V`**, current limit **`I_lim = 100 mA`**. Connect to `J
 | `EVT-WG` | Wiegand Reader (`J2A`/`J2B`) | Connect 12 V reader; scan 26-bit & 34-bit cards + PIN keypad; capture `D0`/`D1` at `U6` (`SN74LVC2G17`) output; toggle `WG_LED` & `WG_BEEP` | 100% card/PIN decode across 20 scans; `3.3 V` clean logic edges; open-drain LED/BEEP works |
 | `EVT-OPT` | Opto Inputs `IN1–IN3` (`J4`/`J5`) | Test (a) dry-contact closure and (b) `12 V` and `24 V` DC active signal + `1 Hz` blinking pulse (simulating B70/1DC `+SC`) | Crisp `TCA9534` `/INT` (`GPIO18`) interrupts; no false triggers |
 | `EVT-BTN` | `SW1` (`GPIO1`) | Verify short tap / AP setup / factory reset timings match firmware | Clean debounce, expected state transitions |
-| `EVT-WAGO` | SMD Terminal Strength (`HW-R5`) | Perform `10x` wire insert/release cycles on WAGO `2086-12xx` terminals using `0.5–1.0 mm²` wire | Zero pad lifting or cracked solder fillets under magnification |
+| `EVT-TERM` | Screw terminal strength | Clamp and release `0.5–1.0 mm²` wire `10x` in each terminal type (`KF350-3.5-2P`, `KF350-3.5-3P`, `LXW128V-3.50-4P`), then pull each wire by hand | Wire stays clamped; no cracked solder joints or moving terminals under magnification |
 
 ---
 

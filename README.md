@@ -76,8 +76,8 @@ flowchart LR
 
 - **9–32 V DC protected power (`PWR`):** Polyfuse, reverse-polarity `SS36` diode, `SMAJ36A` TVS clamp, supply ADC monitor, and dual `TPS54360` bucks (`+5 V` logic + fused `+12 V` reader supply).
 - **Wiegand & isolated I/O:** 5 V-tolerant Schmitt-buffered `D0`/`D1` + open-drain `LED`/`BEEP`; 2× Form-C relays (`2 A / 30 V DC` max target); 3× opto-isolated inputs (`5–24 V DC` or dry contact).
-- **Tool-free install:** `WAGO 2086` push-in terminals (`3.5 mm` pitch), `Seeed XIAO ESP32-C6` (automatic internal vs. external U.FL antenna RSSI selection via the `ANT` slot), dual `WS2812B` LEDs (`NET`, `GATE`), and recessed `RST` button.
-- **JLCPCB Economic PCBA ready:** `100%` single-sided `F.Cu` (`117` top / `0` bottom SMT placements, `24` JLCPCB Basic / `17` Extended parts) inside a compact `92.8 × 64.8 × 27.7 mm` PA12/ASA enclosure.
+- **Simple install:** vertical screw terminals (`3.5 mm` pitch), `Seeed XIAO ESP32-C6` (automatic internal vs. external U.FL antenna RSSI selection via the `ANT` slot), dual `WS2812B` LEDs (`NET`, `GATE`), and recessed `RST` button.
+- **JLCPCB Economic PCBA ready:** `100%` single-sided `F.Cu` (`111` top / `0` bottom SMT placements, `23` JLCPCB Basic / `15` Extended parts) inside a compact `92.8 × 64.8 × 27.7 mm` PA12/ASA enclosure.
 
 Guides: **[Wiring & Controller Integration](docs/wiring.md)** · **[PCB, BOM & Enclosure Ordering](docs/ordering.md)**
 
