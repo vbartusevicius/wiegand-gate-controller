@@ -7,6 +7,16 @@
 
 ---
 
+## Third-Party Part Data
+
+Part data in `hardware/product/jlc_reference.json`: **JLCEDA/EasyEDA Official Library (嘉立创EDA/EasyEDA官方库)**, <https://lceda.cn/>, <https://easyeda.com>, and the JLCPCB parts catalogue. Copyright belongs to JLCEDA/EasyEDA. It is used here only to check footprints and is not covered by this project's licences; its own notice is in the file.
+
+## Trademarks
+
+ROGER, ZKAccess, Seeed Studio, Home Assistant and other names belong to their owners. This is an independent compatible controller, not affiliated with or endorsed by them.
+
+---
+
 ## Third-Party Firmware & Build Components
 
 The following third-party software components are declared in `firmware/dependencies.lock` and `firmware/platformio.ini`. No GPL or AGPL components are linked into the target firmware image.

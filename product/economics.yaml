@@ -4,12 +4,12 @@
 currency: EUR
 vat_rate_lt: 0.21
 last_updated: "2026-12-28"
-confidence: refreshed_qty5_live_prices
+confidence: qty5_refreshed_2026_12_28_other_tiers_stale
 basis_qty5_2026_12_28:
-  smt_parts: "$44.30/order from product/orders/stock-2026-12-28.csv (5 boards, without attrition; excl. terminals)"
-  extended_unique: 15 # counted from the Library column of main_assembly_check.csv
-  pcba_tier: "Economic, top side only (111 Top / 0 Bottom placements)"
-  jlc_fees_usd: "setup 8.18 + stencil 1.53 + feeders 15x3.07=46.05 + joints ~0.9 (jlcpcb.com/help/article/pcb-assembly-price, 2026-10-22)"
+  smt_parts: "$48.41/order: part prices from product/orders/stock-2026-12-28.csv with JLCPCB's attrition quantities"
+  extended_unique: 14 # counted from the Library column of main_assembly_check.csv
+  pcba_tier: "Standard, top side only: JLCPCB lists C52941386 (D6/D7) as Standard Only"
+  jlc_fees_usd: "setup 25.56 + stencil 8.21 + feeders 37x1.53=56.61 + joints 2.32 + packing 0.50 = 93.20 (jlcpcb.com/help/article/pcb-assembly-price, 2026-12-28); fixture up to 16.42 and baking not included"
   bare_pcb_usd: 25.20 # jlcpcb.com quote with the released Gerbers, 2026-12-28: 4L 5 pcs 8.00 + ENIG 17.20; shipping estimate 25.54
   usd_to_eur: 0.93 # (est. 2026-12-26)
 
@@ -20,9 +20,9 @@ bom_snapshot:
     - "docs/ordering.md"
     - "product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03.md"
   boards_per_unit: 1
-  smt_unique_lines: 38 # main_bom_jlc.csv; main_assembly_check.csv 2026-12-28 shows 100% Top placements (no bottom)
-  jlc_extended_unique_parts: 15 # ~$46 Economic feeder fees/order; 23 Basic parts
-  jlc_pcba_tier: "Economic PCBA top-only (all-Top assembly check); Standard single-side fallback $25.56 setup + $1.53/part"
+  smt_unique_lines: 37 # main_bom_jlc.csv; main_assembly_check.csv 2026-12-28 shows 100% Top placements (no bottom)
+  jlc_extended_unique_parts: 14 # 23 Basic parts; Standard assembly charges a feeder for every line
+  jlc_pcba_tier: "Standard PCBA, top side only"
   hand_fit_items: 5 # 7 screw terminals, XIAO ESP32-C6 (Mouser $6.38 / Seeed), 2x Samtec CES-107-02-G-S, optional Molex U.FL, 4x M3
   enclosure_process: "JLC3DP ASA (EUR 7-10) or MJF PA12 (EUR 14-18) at qty 5-50; off-the-shelf IP65 + CNC plate at qty 100+"
 
@@ -32,22 +32,22 @@ target_channel: "Direct EU + Tindie / Home Assistant community"
 platform_fee_pct: 8.0 # Tindie 5% + Stripe ~3% (est.)
 
 fixed_nre_est_eur:
-  evt_dvt_prototypes: 550 # Reconciled qty-5 EVT outlay EUR 480-550
+  evt_dvt_prototypes: 550 # qty-5 EVT outlay, see tiers.qty_5
   precompliance_and_docs: 1050 # Pre-compliance EMC/RF scan + EOL jig + LT WEEE registration
   accredited_emc_red_and_en18031: 4500 # Accredited RED (both antennas) + EMC + EN 18031-1/-2 gap work (total EU NRE ~EUR 5,100-6,000)
 
 tiers:
   qty_5:
-    pcb_smt_parts_eur: 12.93 # ($25.20 bare ENIG PCBs + $44.30 SMT parts)*0.93/5 (quote and stock-2026-12-28.csv)
-    jlc_setup_and_feeders_amortized_eur: 10.54 # Economic setup+stencil+15 Extended feeders+joints $56.66*0.93/5 (JLCPCB fee page 2026-10-22)
-    hand_fit_parts_eur: 13.11 # XIAO EUR 6 + 2x Samtec EUR 4 + KF350/LXW128V THT EUR 1.11 + U.FL antenna EUR 1.50 + M3 EUR 0.50 (stock CSV + order_elsewhere.csv)
+    pcb_smt_parts_eur: 13.69 # ($25.20 bare ENIG PCBs + $48.41 SMT parts)*0.93/5
+    jlc_setup_and_feeders_amortized_eur: 17.34 # $93.20*0.93/5
+    hand_fit_parts_eur: 13.86 # XIAO EUR 6 + 2x Samtec EUR 4.76 + terminals EUR 1.11 + U.FL antenna EUR 1.50 + M3 EUR 0.50 (est. except terminals)
     enclosure_eur: 11.00 # JLC3DP ASA (~EUR 9-12) or PA12 (~EUR 15-18) (est.)
-    packaging_and_freight_eur: 7.50 # (est.)
-    inbound_vat_and_duty_eur: 6.00 # 21% LT VAT on ~EUR 120 inbound + ~3% PCB duty (est.)
+    packaging_and_freight_eur: 12.75 # JLCPCB, enclosure and distributor shipping (est.)
+    inbound_vat_and_duty_eur: 18.50 # 21% LT VAT on goods and shipping, duty and brokerage ~EUR 20/order (est.)
     assembly_and_test_labor_eur: 10.00 # 20 min @ EUR 30/hr (est.)
     yield_scrap_eur: 4.00 # ~5% (est.)
-    landed_cogs_eur: 75.08 # ~EUR 375 for the 5 units incl. EUR 50 own labour (est.; before spare parts)
-    gross_margin_pct: 15.6 # At EUR 89 ex-VAT
+    landed_cogs_eur: 101.14 # cash for the order: EUR 400-520, plan 475 with spares (est.)
+    gross_margin_pct: -13.6 # At EUR 89 ex-VAT; prototypes are engineering spend
 
   qty_25: # STALE - not recomputed 2026-12-28 (based on Standard assembly and 30 Extended parts)
     pcb_smt_parts_eur: 18.00 # (est.)

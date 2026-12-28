@@ -75,15 +75,15 @@ Follow the sibling workflow (`weather-station` / `knx-dali-gateway` / `esp-measu
      - `<board>_odb.zip` (ODB++)
      - `<board>_bom_jlc.csv` & `<board>_cpl_jlc.csv` (JLCPCB SMT assembly format, with verified EasyEDA rotation offsets)
      - `<board>_bom.csv` & `<board>_cpl.csv` (generic MPN BOM & positions of the machine-fitted parts)
-     - `<board>.glb` (3D board with `kicad-packages3d` models) and `top`/`bottom`/`in1`/`in2`/`overlay` SVG renders
-   - Plus top-level `order_lcsc.csv` / `order_elsewhere.csv` and `enclosure/` print-ready STLs/STEPs + colored VTK renders (`base`, `lid`, `assembly`).
+     - `<board>.step` (3D board with its parts) and `top`/`bottom`/`in1`/`in2`/`overlay` SVG renders
+   - Plus top-level `order_lcsc.csv` / `order_elsewhere.csv` and `enclosure/` print-ready STLs/STEPs + colored VTK renders (`base`, `lid`, `assembly`, `exploded`).
 
 ---
 
 ## Mechanical & JLC3DP enclosure pipeline (`mechanical/`)
 
 - Built parametrically in **CadQuery** (`mechanical/scripts/build_enclosure.py`) from board outlines and `layout_main.yaml` coordinates, with engraved cover terminal/UI labels and thin `0.4 mm` translucent LED diffuser skins.
-- Exports assembled `.stl`/`.step` + **JLC3DP-ready print plates** (`enclosure/print/*.stl`) with parts spaced `>= 6 mm` apart so MJF/SLS/SLA printing never fuses gaps; `render_assembly3d.py` renders colored VTK PNGs and clean SVGs.
+- Exports assembled `.stl`/`.step` + **JLC3DP-ready print plates** (`enclosure/print/*.stl`) with parts spaced `>= 6 mm` apart so MJF/SLS/SLA printing never fuses gaps; `render_assembly3d.py` renders colored VTK PNGs, an exploded view with the real board (`exploded.png`, from the board's STEP file) and clean SVGs.
 - Automated `mechanical/tests/` verify board-to-case clearance, fastener/hole alignment, wall thickness, snap/print rules, and single-solid print meshes.
 
 ---
@@ -130,7 +130,7 @@ Follow the sibling workflow (`weather-station` / `knx-dali-gateway` / `esp-measu
 
 Keep GitHub Releases minimal, self-contained, and grouped by hardware variant (one set when only `v1` exists; `<project>-<variant>-*` if multiple variants exist):
 
-- **Hardware (`wiegand-gate-controller-hardware.zip`):** Single archive containing `boards/<board>/` (Gerbers, ODB++, JLCPCB & generic BOM/CPL, routed PCB, 3D `.glb`, renders), `enclosure/` (JLC3DP print plate, STLs, STEPs, renders), and top-level `order_lcsc.csv`, `order_elsewhere.csv`, `assembly_parts.csv`.
+- **Hardware (`wiegand-gate-controller-hardware.zip`):** Single archive containing `boards/<board>/` (Gerbers, ODB++, JLCPCB & generic BOM/CPL, routed PCB, 3D `.step`, renders), `enclosure/` (JLC3DP print plate, STLs, STEPs, renders), and top-level `order_lcsc.csv`, `order_elsewhere.csv`, `assembly_parts.csv`.
 - **Firmware (`usb-flash-firmware.bin`, `firmware.bin`):** Only the two direct-flash `.bin` images (initial `0x0` USB-C image + Web UI OTA image) — never attach loose intermediate `.lpf`, `.json`, `.elf`, `.map`, or `.svg` files.
 - **Checksums (`SHA256SUMS.txt`):** SHA-256 checksums covering every release file.
 - **Exclude developer/tooling clutter:** Never attach `.py`, `.sh`, `.mjs`, native test/simulator binaries, or ungrouped discipline-only archives (`*-pcb*.zip`, `*-enclosure*.zip`).
