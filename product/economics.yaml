@@ -7,7 +7,7 @@ last_updated: "2026-12-28"
 confidence: qty5_refreshed_2026_12_28_other_tiers_stale
 basis_qty5_2026_12_28:
   smt_parts: "$48.41/order: part prices from product/orders/stock-2026-12-28.csv with JLCPCB's attrition quantities"
-  extended_unique: 14 # counted from the Library column of main_assembly_check.csv
+  extended_unique: 15 # counted from the Library column of main_assembly_check.csv
   pcba_tier: "Standard, top side only: JLCPCB lists C52941386 (D6/D7) as Standard Only"
   jlc_fees_usd: "setup 25.56 + stencil 8.21 + feeders 37x1.53=56.61 + joints 2.32 + packing 0.50 = 93.20 (jlcpcb.com/help/article/pcb-assembly-price, 2026-12-28); fixture up to 16.42 and baking not included"
   bare_pcb_usd: 25.20 # jlcpcb.com quote with the released Gerbers, 2026-12-28: 4L 5 pcs 8.00 + ENIG 17.20; shipping estimate 25.54
@@ -21,7 +21,7 @@ bom_snapshot:
     - "product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03.md"
   boards_per_unit: 1
   smt_unique_lines: 37 # main_bom_jlc.csv; main_assembly_check.csv 2026-12-28 shows 100% Top placements (no bottom)
-  jlc_extended_unique_parts: 14 # 23 Basic parts; Standard assembly charges a feeder for every line
+  jlc_extended_unique_parts: 15 # 22 Basic parts; Standard assembly charges a feeder for every line
   jlc_pcba_tier: "Standard PCBA, top side only"
   hand_fit_items: 5 # 7 screw terminals, XIAO ESP32-C6 (Mouser $6.38 / Seeed), 2x Samtec CES-107-02-G-S, optional Molex U.FL, 4x M3
   enclosure_process: "JLC3DP ASA (EUR 7-10) or MJF PA12 (EUR 14-18) at qty 5-50; off-the-shelf IP65 + CNC plate at qty 100+"

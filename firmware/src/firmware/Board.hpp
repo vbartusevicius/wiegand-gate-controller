@@ -9,7 +9,7 @@
 //   D0  / GPIO0  = VIN_ADC     (ADC1_CH0: 9-32 V DC input monitor via 100k/10k divider)
 //   D1  / GPIO1  = BTN_RESTART (SW1 Restart / AP Setup / Factory Reset button, active LOW)
 //   D2  / GPIO2  = WG_D0       (Wiegand Data 0 via 5V-tolerant Schmitt buffer, falling edge)
-//   D3  / GPIO21 = LED_DATA    (2x WS2812B-MINI-V3J RGB LEDs via 74AHCT1G125 buffer)
+//   D3  / GPIO21 = LED_DATA    (2x WS2812B-MINI-V6 RGB LEDs via 74AHCT1G125 buffer)
 //   D4  / GPIO22 = I2C_SDA     (PCA9534 8-bit I/O expander @ 0x20)
 //   D5  / GPIO23 = I2C_SCL     (I2C clock, 400 kHz)
 //   D9  / GPIO20 = WG_D1       (Wiegand Data 1 via 5V-tolerant Schmitt buffer, falling edge)

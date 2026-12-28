@@ -9,13 +9,18 @@ physical_units_built: 0
 units_sold: 0
 last_pulse_date: "2026-12-28"
 
-next_action: "Commit and tag the frozen v1 release, inspect the JLC placement preview, then owner may place the 5-prototype order; log bring-up under bench/results/"
+next_action: "Check the JLCPCB placement preview with the released files, confirm XIAO and Samtec stock, then the owner orders 5 boards (Standard assembly, top side, DDP). Print one enclosure first."
 
 open_blockers:
-  - "Commit + tag frozen v1 release before upload"
-  - "JLC placement preview inspection pending"
+  - "JLCPCB placement preview inspection pending (needs the owner's login)"
+  - "No confirmed EU stock of XIAO 102010636 and Samtec CES-107-02-G-S on 2026-12-28"
+  - "ROGER BH30 battery bay not measured against the 108.8 x 64.8 x 28.3 mm enclosure"
   - "0 physical EVT boards tested on real ROGER B70/1DC + Wiegand reader"
 completed_ecos:
+  - date: "2026-12-28"
+    title: "LEDs, fuses, buck compensation, enclosure screws, USB opening and board supports"
+    status: DONE
+    evidence: "product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-28.md"
   - date: "2026-12-13"
     title: "Replace 7x WAGO 2086 SMD push-in terminals with vertical 3.5 mm THT screw terminals (100% Top-only SMT)"
     status: DONE
@@ -51,7 +56,7 @@ gates:
     criteria:
       - item: "Independent 4-agent /gate-review verdict == GO (zero FAIL items)"
         status: PASS
-        evidence: "product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-03-r2.md"
+        evidence: "product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-28.md"
       - item: "5-10 EVT PCBAs (JLCPCB) + enclosures (JLC3DP) ordered and received"
         status: OPEN
         evidence: null
@@ -106,6 +111,11 @@ reviews:
       finance: "GO (P2-EVT) / MARGIN_RISK (P3)"
   - date: "2026-12-26"
     file: "product/reviews/gate-EVT-2026-12-26.md"
+  - date: "2026-12-28"
+    stage: P2_EVT_READY_TO_ORDER
+    variant: v1
+    verdict: "GO for 5 boards after the placement preview; print one enclosure first"
+    file: "product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-28.md"
 orders:
   - date: "2026-12-03"
     qty: 5
@@ -118,7 +128,7 @@ bench_plans:
 bench_results: []
 
 manufacturing_finish:
-  environment: "Outdoor gate controller box (humid, -25..+60 C, UV exposure if mounted externally)"
+  environment: "Inside a closed outdoor gate controller box (humid, -25..+60 C); no IP rating"
   pcb_finish: "ENIG-RoHS (4L 1.6 mm FR-4; corrosion resistance in outdoor gate boxes + fine-pitch opto/TVS reliability)"
   pcb_conformal_coat: "Recommended non-silicone PU/acrylic conformal coat (mask J1..J5 screw terminals, U3 XIAO sockets, SW1 button & USB-C)"
   enclosure_3dp: "UV-stabilized ASA (own FDM or Craftcloud EU) OR MJF/SLS PA12 finished with 2x coats UV-blocking clearcoat if sun-exposed"

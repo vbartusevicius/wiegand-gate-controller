@@ -36,7 +36,7 @@ Set bench PSU to **`24.0 V`**, current limit **`I_lim = 100 mA`**. Connect to `J
 | `+12V_READER` rail (U2 `TPS54360`, `J2A`) | `11.85–12.45 V` (`12.19 V` nominal, `47k/3k3` FB) | `<= 12.6 V` |
 | `VIN_ADC` divider node (`U3` `D0/GPIO0` pad) | `2.10–2.25 V` at `24.0 V` (`11:1` ratio) | `<= 3.30 V` |
 | Sweep input `32.0 V -> 7.0 V` and back | `+5V` stays in regulation down to shutdown at `~8 V` and restarts at `8.6–9.5 V` (log both); `+12V_READER` regulates from `13.5 V` up | Zero oscillation on scope |
-| Load step `+12V_READER` `50 -> 500 mA` and `+5V` `50 -> 500 mA` at `24 V` | Settles without ringing (checks the 10 kΩ compensation) | Overshoot `<= 5 %` |
+| Load step, supply limit raised to `500 mA`: `+12V_READER` `50 -> 500 mA` and `+5V` `50 -> 500 mA` at `24 V` | Settles without ringing (checks the 10 kΩ compensation) | Overshoot `<= 5 %` |
 | Reverse-polarity test (`-24 V` with `I_lim = 50 mA`, `1 s`) | `0 mA` draw (`D2` `SS36` blocks); `+5V`/`+12V` stay `0 V` | Abort if any current flows |
 
 ### 1B. Flash XIAO & Populate Board

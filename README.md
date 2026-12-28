@@ -80,7 +80,7 @@ flowchart LR
 - **9–32 V DC protected power (`PWR`):** Polyfuse, reverse-polarity `SS36` diode, `SMAJ36A` TVS clamp, supply ADC monitor, and dual `TPS54360` bucks (`+5 V` logic + fused `+12 V` reader supply).
 - **Wiegand & isolated I/O:** 5 V-tolerant Schmitt-buffered `D0`/`D1` + open-drain `LED`/`BEEP`; 2× Form-C relays (`0.5 A / 30 V DC` max); 3× opto-isolated inputs (`5–24 V DC` or dry contact).
 - **Simple install:** vertical screw terminals (`3.5 mm` pitch), `Seeed XIAO ESP32-C6` (automatic internal vs. external U.FL antenna RSSI selection via the `ANT` slot), dual `WS2812B` LEDs (`NET`, `GATE`), and `RST` button.
-- **JLCPCB assembly ready (Standard, top side):** `100%` single-sided `F.Cu` (`111` top / `0` bottom SMT placements, `23` JLCPCB Basic / `14` Extended parts) inside a compact `92.8 × 64.8 × 27.7 mm` PA12/ASA enclosure.
+- **JLCPCB assembly ready (Standard, top side):** `100%` single-sided `F.Cu` (`111` top / `0` bottom SMT placements, `22` JLCPCB Basic / `15` Extended parts) inside a compact `92.8 × 64.8 × 27.7 mm` PA12/ASA enclosure.
 
 <p align="center">
   <img src="hardware/releases/v1/enclosure/renders/exploded.png" alt="Exploded view: four M3x20 screws, engraved lid, main board with the XIAO module and screw terminals, base, and nuts" width="560">
