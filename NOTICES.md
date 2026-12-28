@@ -2,7 +2,7 @@
 
 ## Project Licensing (`LICENSE.md`)
 
-- `firmware/`, `docker/`, `docs/`: **MIT License**
+- `firmware/`, `docs/`: **MIT License**
 - `hardware/`, `mechanical/`: **CERN Open Hardware Licence Version 2 — Permissive (`CERN-OHL-P-2.0`)**
 
 ---

@@ -40,6 +40,12 @@ boards:
     domains:
       SELV-MAIN: all
 
+# Settings of the shared `board` command (hardware-toolchains, boardkit/).
+tooling:
+  release:
+    glb: true
+  unverified_hand_parts: ["102010636"] # XIAO ESP32C6: no JLCPCB record or cited pinout; reported as NOT CHECKED
+
 # --- BEGIN GENERATED (hardware/scripts/gen_circuits.py) ---
 derived:
   mcu_pins:

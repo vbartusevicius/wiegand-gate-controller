@@ -17,8 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build lint containers
-        run: docker compose --profile lint build lint cpp-lint
+      - name: Pull lint images
+        run: docker compose --profile lint pull -q lint cpp-lint
       - name: Python lint (ruff)
         run: docker compose --profile lint run --rm -T lint check .
       - name: C++ format check (clang-format-19)
@@ -35,8 +35,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - name: Build cpp-lint container
-        run: docker compose --profile lint build cpp-lint
+      - name: Pull firmware image
+        run: docker compose --profile lint pull -q cpp-lint
       - name: Run native & sanitized unit tests
         run: docker compose --profile lint run --rm -T cpp-lint "pio test -d firmware -e native && pio test -d firmware -e native_sanitized"
       - name: Pack Web UI & run smoke test
@@ -64,8 +64,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build EDA container
-        run: docker compose --profile hardware build eda
+      - name: Pull EDA image
+        run: docker compose --profile hardware pull -q eda
       - name: Generate netlists, verify PCB/JLC release & run hardware tests
         run: |
           docker compose --profile hardware run --rm -T -e JLC_LIVE=0 eda \
@@ -85,8 +85,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build CAD container
-        run: docker compose --profile hardware build cad
+      - name: Pull CAD image
+        run: docker compose --profile hardware pull -q cad
       - name: Build enclosure STLs/STEPs, renders & run mechanical tests
         run: docker compose --profile hardware run --rm -T cad "python3 hardware/scripts/build.py --in-cad --test"
       - name: Upload enclosure STL/STEP artifacts
