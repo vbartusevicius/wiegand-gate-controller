@@ -117,7 +117,7 @@ class TestPackageRelease(unittest.TestCase):
                     "boards/main/main_bom.csv",
                     "boards/main/main_cpl.csv",
                     "boards/main/main.kicad_pcb",
-                    "boards/main/renders/top.png",
+                    "boards/main/renders/top.svg",
                     "enclosure/print/enclosure_plate.stl",
                     "enclosure/base.stl",
                     "enclosure/lid.stl",
