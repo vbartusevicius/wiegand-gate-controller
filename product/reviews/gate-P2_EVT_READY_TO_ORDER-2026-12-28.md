@@ -38,7 +38,7 @@ Also fixed: reset switch could be held down by the lid; board tipped under a scr
 
 1. JLCPCB placement preview: **PASS**, 2026-12-28. All 37 lines matched. The pin-1 or cathode mark of all 31 polarised parts (D, Q, K, U) is nearest to pad 1 of `main.kicad_pcb`. On `D6`/`D7` the white dot is pin 1 (VDD) and the notch is pin 3 (ground), as in the Worldsemi datasheet p. 2.
 2. XIAO `102010636` and Samtec sockets in stock somewhere: open (none confirmed in the EU on 2026-12-28).
-3. Battery bay of the BH30 measured: open, and now blocks **boards and enclosure**, because the fit may need another board shape. See below.
+3. Battery bay of the BH30: not measured, probably too narrow (see below). The owner accepted this on 2026-12-28 and keeps the board as it is.
 
 ## Battery bay of the BH30, from Roger's drawing
 

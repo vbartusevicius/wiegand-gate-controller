@@ -9,11 +9,11 @@ physical_units_built: 0
 units_sold: 0
 last_pulse_date: "2026-12-28"
 
-next_action: "Owner measures the BH30 battery tray (inner width, length, height). Then decide: keep this board and mount it elsewhere, or make a narrower board with terminals on the short ends. Do not order boards before that."
+next_action: "Owner orders 5 boards at JLCPCB (Standard, top side, ENIG, edge rails removed, DDP). Find XIAO and Samtec stock. Print one enclosure first."
 
 open_blockers:
   - "No confirmed EU stock of XIAO 102010636 and Samtec CES-107-02-G-S on 2026-12-28"
-  - "ROGER BH30 battery tray: by Roger's drawing the width (about 56 mm pocket, 62-72 mm tray, est.) is too small for 64.8 mm plus side wires; needs measuring before boards are ordered"
+  - "ROGER BH30 battery tray is probably too narrow (est. 62-72 mm for 64.8 mm plus side wires); owner accepted this on 2026-12-28 and keeps the board shape"
   - "0 physical EVT boards tested on real ROGER B70/1DC + Wiegand reader"
 completed_ecos:
   - date: "2026-12-28"
@@ -113,12 +113,12 @@ reviews:
   - date: "2026-12-28"
     stage: P2_EVT_READY_TO_ORDER
     variant: v1
-    verdict: "Boards electrically GO, placement preview passed; order on hold until the BH30 battery tray is measured"
+    verdict: "Boards electrically GO, placement preview passed; tray fit risk accepted by the owner; print one enclosure first"
     file: "product/reviews/gate-P2_EVT_READY_TO_ORDER-2026-12-28.md"
 orders:
   - date: "2026-12-03"
     qty: 5
-    status: ON_HOLD_TRAY_FIT
+    status: READY_TO_ORDER
     file: "product/orders/order-5u-2026-12-28.md"
 compliance_dossiers:
   - "product/compliance/dossier-2026-12-03.md"
