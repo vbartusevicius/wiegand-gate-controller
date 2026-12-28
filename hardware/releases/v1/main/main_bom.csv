@@ -12,9 +12,9 @@ Line,Qty,Designators,Value,Package,Type,Manufacturer,MPN,LCSC,Assembly
 11,7,"D10,D11,D12,D13,D16,D17,D18",BAT54S,SOT-23,SMD,Nexperia,"BAT54S,215",C47546,machine
 12,3,"D14,D15,D5",SS14,D_SMA,SMD,MDD,SS14,C2480,machine
 13,3,"D2,D3,D9",SS36,D_SMA,SMD,MDD,SS36,C16015,machine
-14,2,"D6,D7",WS2812B-MINI-V3J,LED_WS2812B-MINI-V3J,SMD,Worldsemi,WS2812B-MINI-V3J,C22371519,machine
+14,2,"D6,D7",WS2812B-MINI-V6,LED_WS2812B-MINI-V6,SMD,Worldsemi,WS2812B-MINI-V6,C52941386,machine
 15,1,D8,SMAJ15A,D_SMA,SMD,Littelfuse,SMAJ15A,C148216,machine
-16,2,"F1,F2",1.1A,Fuse_2920_7451Metric,SMD,Littelfuse,2920L110/60V,C49318488,machine
+16,2,"F1,F2",1.1A,Fuse_2920_7451Metric,SMD,Littelfuse,2920L110/60MR,C315903,machine
 17,1,J1,PWR,"TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal",THT,Cixi Kefa Elec,KF350-3.5-2P,C474892,hand-fit
 18,1,J2A,WIEGAND_A,"TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal",THT,Cixi Kefa Elec,KF350-3.5-3P,C474893,hand-fit
 19,1,J2B,WIEGAND_B,"TerminalBlock_Phoenix_PT-1,5-3-3.5-H_1x03_P3.50mm_Horizontal",THT,Cixi Kefa Elec,KF350-3.5-3P,C474893,hand-fit
