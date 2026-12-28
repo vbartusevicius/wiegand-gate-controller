@@ -12,13 +12,13 @@ SOT23_5 = "Package_TO_SOT_SMD:SOT-23-5"
 XIAO_FP = "gateway_fp:XIAO_ESP32C6_Header"
 SW_B3U = "Button_Switch_SMD:SW_SPST_B3U-1000P"
 TCA_FP = "gateway_fp:TI_TCA9534DWR_SOIC-16"
-LED_FP = "gateway_fp:LED_WS2812B-MINI-V3J"
+LED_FP = "gateway_fp:LED_WS2812B-MINI-V6"
 
 MCU_PINS = {
     "vin_adc": {"pin": "D0/GPIO0", "net": "VIN_ADC", "note": "ADC1_CH0 supply monitor (11:1)"},
     "btn_restart": {"pin": "D1/GPIO1", "net": "BTN_RESTART", "note": "Restart / AP setup / Factory reset button"},
     "wg_d0": {"pin": "D2/GPIO2", "net": "WG_D0_MCU", "note": "Wiegand D0 Schmitt-buffered ISR input"},
-    "led_data": {"pin": "D3/GPIO21", "net": "LED_DATA", "note": "2x WS2812B-MINI-V3J RGB LEDs via 5V buffer"},
+    "led_data": {"pin": "D3/GPIO21", "net": "LED_DATA", "note": "2x WS2812B-MINI-V6 RGB LEDs via 5V buffer"},
     "i2c_sda": {"pin": "D4/GPIO22", "net": "I2C_SDA", "note": "PCA9534/TCA9534 I2C SDA"},
     "i2c_scl": {"pin": "D5/GPIO23", "net": "I2C_SCL", "note": "PCA9534/TCA9534 I2C SCL"},
     "wg_d1": {"pin": "D9/GPIO20", "net": "WG_D1_MCU", "note": "Wiegand D1 Schmitt-buffered ISR input"},
@@ -162,7 +162,7 @@ def build(gnd, v3, v5, vin_adc, wg_d0_mcu, wg_d1_mcu):
     r_p7[1] += exp_p7
     r_p7[2] += gnd
 
-    # 2x RGB Status LEDs (WS2812B-MINI-V3J) via 5V level buffer SN74AHCT1G125
+    # 2x RGB Status LEDs (WS2812B-MINI-V6) via 5V level buffer SN74AHCT1G125
     block("rgb_leds")
     u5 = part(
         "74xGxx",
@@ -186,10 +186,10 @@ def build(gnd, v3, v5, vin_adc, wg_d0_mcu, wg_d1_mcu):
 
     d6 = part(
         "gateway",
-        "WS2812B-MINI-V3J",
-        "WS2812B-MINI-V3J",
+        "WS2812B-MINI-V6",
+        "WS2812B-MINI-V6",
         LED_FP,
-        src(mpn="WS2812B-MINI-V3J", mfr="Worldsemi", lcsc="C22371519", source="LED 0: Net/Auth RGB"),
+        src(mpn="WS2812B-MINI-V6", mfr="Worldsemi", lcsc="C52941386", source="LED 0: Net/Auth RGB"),
         ref="D6",
     )
     d6["DIN"] += led_din
@@ -202,10 +202,10 @@ def build(gnd, v3, v5, vin_adc, wg_d0_mcu, wg_d1_mcu):
 
     d7 = part(
         "gateway",
-        "WS2812B-MINI-V3J",
-        "WS2812B-MINI-V3J",
+        "WS2812B-MINI-V6",
+        "WS2812B-MINI-V6",
         LED_FP,
-        src(mpn="WS2812B-MINI-V3J", mfr="Worldsemi", lcsc="C22371519", source="LED 1: Gate/Door RGB"),
+        src(mpn="WS2812B-MINI-V6", mfr="Worldsemi", lcsc="C52941386", source="LED 1: Gate/Door RGB"),
         ref="D7",
     )
     d7["DIN"] += led_chain

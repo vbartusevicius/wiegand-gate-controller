@@ -44,7 +44,6 @@ boards:
 tooling:
   release:
     glb: true
-  unverified_hand_parts: ["102010636"] # XIAO ESP32C6: no JLCPCB record or cited pinout; reported as NOT CHECKED
 
 # --- BEGIN GENERATED (hardware/scripts/gen_circuits.py) ---
 derived:
@@ -64,7 +63,7 @@ derived:
     led_data:
       pin: D3/GPIO21
       net: LED_DATA
-      note: 2x WS2812B-MINI-V3J RGB LEDs via 5V buffer
+      note: 2x WS2812B-MINI-V6 RGB LEDs via 5V buffer
     i2c_sda:
       pin: D4/GPIO22
       net: I2C_SDA

@@ -1,2 +1,27 @@
 # Hand-fitted parts or JLCPCB parts without an EasyEDA footprint, keyed by MPN.
-{}
+# pads: pin -> [x, y] in mm, seen from the top, y up.
+"102010636":
+  source: >-
+    Seeed Studio XIAO ESP32C6 front pinout drawing
+    (files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32C6/img/XIAO_ESP32-C6_front_pinout.png)
+    and pin map (wiki.seeedstudio.com/xiao_esp32c6_getting_started): USB-C at the
+    top, D0-D6 down the left side, 5V, GND, 3V3, D10-D7 down the right side.
+    Hole positions: Seeed OPL_Kicad_Library b0035c5, XIAO-ESP32-C6-DIP.kicad_mod
+    (2.54 mm pitch, rows 15.24 mm apart). Read 2026-12-28.
+  pads:
+    "1": [-7.62, 7.62]
+    "2": [-7.62, 5.08]
+    "3": [-7.62, 2.54]
+    "4": [-7.62, 0]
+    "5": [-7.62, -2.54]
+    "6": [-7.62, -5.08]
+    "7": [-7.62, -7.62]
+    "8": [7.62, -7.62]
+    "9": [7.62, -5.08]
+    "10": [7.62, -2.54]
+    "11": [7.62, 0]
+    "12": [7.62, 2.54]
+    "13": [7.62, 5.08]
+    "14": [7.62, 7.62]
+  names: {"1": D0, "2": D1, "3": D2, "4": D3, "5": D4, "6": D5, "7": D6, "8": D7, "9": D8, "10": D9, "11": D10, "12": 3V3, "13": GND, "14": 5V}
+  nets: {"5": I2C_SDA, "6": I2C_SCL, "12": "+3V3", "13": GND, "14": +5V_XIAO}

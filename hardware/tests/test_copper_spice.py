@@ -420,7 +420,7 @@ B_hi hi_i 0 V = step01(V(a, gnd) - 1.40, 0.08)
 B_drv gnd y I = V(en_i) * (rail50(V(vcc, gnd)) * V(hi_i) - rail50(V(y, gnd))) / 25.0
 R_oz y gnd 50Meg
 .ends SN74AHCT1G125
-* Worldsemi WS2812B-MINI-V3J Addressable RGB LED (1=VDD, 2=DOUT reshaped buffer, 3=VSS, 4=DIN)
+* Worldsemi WS2812B-MINI-V6 Addressable RGB LED (1=VDD, 2=DOUT reshaped buffer, 3=VSS, 4=DIN)
 .subckt WS2812B vdd dout vss din
 R_din din vss 20Meg
 C_din din vss 15p
@@ -523,7 +523,7 @@ def build_spice_deck(
             lines.append(f"L_{ref} lmid_{ref} {pnode(ref, '2')} {l_h:.6g}")
 
         elif ref.startswith("F"):
-            # Littelfuse 2920L110/60V 1.1A PTC resettable fuse (~0.16 Ohm cold + copper trace R)
+            # Littelfuse 2920L110/60MR 1.1A PTC resettable fuse (~0.16 Ohm cold + copper trace R)
             r_cu = cu.node_parasitics.get(pnode(ref, "1"), (0.0, 0.0))[0] + cu.node_parasitics.get(pnode(ref, "2"), (0.0, 0.0))[0]
             lines.append(f"R_{ref} {pnode(ref, '1')} {pnode(ref, '2')} {0.16 + r_cu:.5f}")
 
@@ -576,7 +576,7 @@ def build_spice_deck(
             pins = [pnode(ref, p) for p in ("1", "2", "3", "4", "5")]
             lines.append(f"X_{ref} {' '.join(pins)} SN74AHCT1G125")
 
-        elif mpn == "WS2812B-MINI-V3J":
+        elif mpn == "WS2812B-MINI-V6":
             pins = [pnode(ref, p) for p in ("1", "2", "3", "4")]
             lines.append(f"X_{ref} {' '.join(pins)} WS2812B")
 

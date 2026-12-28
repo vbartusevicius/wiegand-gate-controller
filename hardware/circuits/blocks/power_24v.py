@@ -137,7 +137,7 @@ def build(gnd):
         "Polyfuse",
         "1.1A",
         FUSE2920,
-        src(mpn="2920L110/60V", mfr="Littelfuse", lcsc="C49318488", source="1.1 A / 60 V input PTC"),
+        src(mpn="2920L110/60MR", mfr="Littelfuse", lcsc="C315903", source="1.1 A / 60 V input PTC"),
         ref="F1",
     )
     f1[1] += vin_raw

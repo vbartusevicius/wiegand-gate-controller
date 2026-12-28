@@ -61,8 +61,8 @@ heights:
   K2: 9.4
   L1: 4.5
   L2: 4.5
-  D6: 1.6
-  D7: 1.6
+  D6: 1.9
+  D7: 1.9
   SW1: 1.5
 
 # Datasheet max package heights (mm) per footprint; every placed footprint MUST
@@ -78,8 +78,8 @@ footprint_heights:
   Everlight_EL357N_SOP-4: 2.0            # Everlight EL357N optocoupler, max 2.0
   TI_SO-PowerPAD-8_ThermalVias: 1.7      # TPS54360DDAR SO-8 PowerPAD, max 1.7
   TI_TCA9534DWR_SOIC-16: 2.65            # TI TCA9534DWR DW SOIC-16, max 2.65
-  Fuse_2920_7451Metric: 1.6              # 2920L110/60V PTC resettable fuse
-  LED_WS2812B-MINI-V3J: 1.6              # Worldsemi WS2812B-MINI RGB LED (conservative incl. lens)
+  Fuse_2920_7451Metric: 2.0              # Littelfuse 2920L110/60, max 2.0 (datasheet p.5)
+  LED_WS2812B-MINI-V6: 1.9               # Worldsemi WS2812B-Mini-V6, max 1.9 (datasheet p.2)
   L_Sunlord_SWPA6045S: 4.5               # SWPA6045S inductor, max 4.5
   Relay_DPDT_Omron_G6S-2F_2A: 9.4        # Omron G6S-2F relay
   SW_SPST_B3U-1000P: 1.5                 # Omron B3U-1000P tact switch
