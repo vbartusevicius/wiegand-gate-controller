@@ -44,7 +44,7 @@ def run_eda(boards, *, fresh=False, do_release=False, do_test=False):
         with tempfile.TemporaryDirectory() as copy:
             release.export_model("step", b, Path(copy))
     if do_release:
-        rc = release.main(variant, target_boards)
+        rc = release.main(target_boards)
         if rc:
             sys.exit(rc)
     if do_test:
