@@ -7,7 +7,7 @@ commercial_role: "Pilot & cash-flow pathfinder (fastest SELV-only path to first 
 stage: P2_EVT_READY_TO_ORDER
 physical_units_built: 0
 units_sold: 0
-last_pulse_date: "2026-12-26"
+last_pulse_date: "2026-12-28"
 
 next_action: "Commit and tag the frozen v1 release, inspect the JLC placement preview, then owner may place the 5-prototype order; log bring-up under bench/results/"
 
@@ -110,7 +110,7 @@ orders:
   - date: "2026-12-03"
     qty: 5
     status: READY_TO_ORDER
-    file: "product/orders/order-5u-2026-12-03-draft.md"
+    file: "product/orders/order-5u-2026-12-28.md"
 compliance_dossiers:
   - "product/compliance/dossier-2026-12-03.md"
 bench_plans:
