@@ -34,7 +34,8 @@ constexpr gpio_num_t exp_int_pin = GPIO_NUM_18;
 // Seeed XIAO ESP32-C6 internal FM8625H RF switch (selects external U.FL flex dipole antenna):
 constexpr gpio_num_t rf_switch_power_pin = GPIO_NUM_3;
 constexpr gpio_num_t rf_antenna_select_pin = GPIO_NUM_14;
-constexpr std::int8_t wifi_max_tx_power_quarter_dbm = 82;
+// 16.5 dBm: leaves 3.5 dB of antenna gain below the EU limit of 20 dBm EIRP until it is measured
+constexpr std::int8_t wifi_max_tx_power_quarter_dbm = 66;
 
 constexpr std::uint8_t i2c_addr_pca9534 = 0x20;
 constexpr std::uint32_t i2c_speed_hz = 400000;
