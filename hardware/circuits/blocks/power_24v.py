@@ -15,13 +15,13 @@ RAILS = {
     5.0: {
         "l": ("22uH", "SRN6045TA-220M", "C2044314", "Bourns", "Isat 3.3 A, Irms 2.3 A (unified L1/L2)"),
         "cout": "47u 10V",
-        "c5": ("33n 50V", "f_z = 95 Hz"),
+        "c5": ("33n 50V", "f_z = 480 Hz"),
         "fb": ("27k", "5k1"),
     },
     12.0: {
         "l": ("22uH", "SRN6045TA-220M", "C2044314", "Bourns", "Isat 3.3 A, Irms 2.3 A (unified L1/L2)"),
         "cout": "22u 25V",
-        "c5": ("22n 50V", "f_z = 142 Hz"),
+        "c5": ("22n 50V", "f_z = 720 Hz"),
         "fb": ("47k", "3k3"),
     },
 }
@@ -108,12 +108,12 @@ def tps54360(name, vin, vout, gnd, u, l_ref, d_ref, c_refs, r_refs, volts):
 
     fb_top, fb_bot = cfg["fb"]
     ress = (
-        ("200k", vin, en, "TPS54360 UVLO top (200k/33k Basic -> ~8.5 V start, OFF at 6.5 V)"),
+        ("200k", vin, en, "TPS54360 UVLO top (200k/33k -> ~8.2 V start, OFF at ~7.5 V)"),
         ("33k", en, gnd, "TPS54360 UVLO bottom"),
         (fb_top, vout, fb, f"TPS54360 FB top ({volts:g} V)"),
         (fb_bot, fb, gnd, "TPS54360 FB bottom"),
         ("150k", rt, gnd, "TPS54360 RT (~610 kHz)"),
-        ("68k", comp, cc, "TPS54360 R4 compensation (Basic)"),
+        ("10k", comp, cc, "TPS54360 R4 compensation (SLVSBB4G eq. 48: 10-18k for the derated output caps)"),
     )
     for ref, (val, a, b, source_txt) in zip(r_refs, ress):
         r = res(val, f"{source_txt} [{name}]", ref)

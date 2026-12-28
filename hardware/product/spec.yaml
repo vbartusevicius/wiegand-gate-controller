@@ -19,7 +19,7 @@ envelope:
   outer_height: 29.5
   wall: 2.0
   min_clearance_to_pcb: 0.4
-  fasteners: "4 x M3x12 stainless socket head screws + 4 x M3 hex nuts"
+  fasteners: "4 x M3x20 stainless socket head screws + 4 x M3 hex nuts"
 
 enclosure:
   material: PA12-or-ASA
@@ -39,11 +39,6 @@ boards:
     max_outline: { width: 88.0, height: 60.0 }
     domains:
       SELV-MAIN: all
-
-# Settings of the shared `board` command (hardware-toolchains, boardkit/).
-tooling:
-  release:
-    glb: true
 
 # --- BEGIN GENERATED (hardware/scripts/gen_circuits.py) ---
 derived:

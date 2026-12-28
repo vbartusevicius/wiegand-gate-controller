@@ -17,6 +17,7 @@
         "componentSpecificationEn": "DO-214AC(SMA)",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101109_MDD-Microdiode-Semiconductor-SMAJ36A_C113967.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -51,6 +52,7 @@
         "componentSpecificationEn": "1206",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL31A226KAHNNNE_C12891.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Voltage Rating",
@@ -90,6 +92,7 @@
         "componentSpecificationEn": "DO-214AC(SMA)",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Littelfuse-SMAJ15A_C148216.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -124,6 +127,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21C470JBANNNC_C14857.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Voltage Rating",
@@ -163,6 +167,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2205312316_UNI-ROYAL-Uniroyal-Elec-0805W8F1003T5E_C149504.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Resistance",
@@ -202,6 +207,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21A106KAYNNNE_C15850.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Voltage Rating",
@@ -241,6 +247,7 @@
         "componentSpecificationEn": "SMA(DO-214AC)",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2408051031_MDD-Microdiode-Semiconductor-SS36_C16015.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": []
       },
       "footprint": "SMA_L4.3-W2.6-LS5.2-RD",
@@ -269,6 +276,7 @@
         "componentSpecificationEn": "SMD,14.8x7.3mm",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2211282300_Omron-Electronics-G6S-2F-DC5_C16707.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -339,6 +347,7 @@
         "componentSpecificationEn": "1206",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL31B225KCHSNNE_C170101.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Voltage Rating",
@@ -378,6 +387,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21B223KBANNNC_C1729.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Voltage Rating",
@@ -417,6 +427,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_FH--Guangdong-Fenghua-Advanced-Tech-0805B333K500NT_C1739.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Voltage Rating",
@@ -456,6 +467,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0805W8F1002T5E_C17414.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Resistance",
@@ -495,6 +507,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0805W8F1503T5E_C17470.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Resistance",
@@ -534,6 +547,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2205311800_UNI-ROYAL-Uniroyal-Elec-0805W8F1001T5E_C17513.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Resistance",
@@ -573,6 +587,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010200_UNI-ROYAL-Uniroyal-Elec-0805W8F2201T5E_C17520.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Resistance",
@@ -612,6 +627,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010200_UNI-ROYAL-Uniroyal-Elec-0805W8F2003T5E_C17539.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Resistance",
@@ -651,6 +667,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010200_UNI-ROYAL-Uniroyal-Elec-0805W8F2702T5E_C17593.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Resistance",
@@ -690,6 +707,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2205311830_UNI-ROYAL-Uniroyal-Elec-0805W8F3300T5E_C17630.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Resistance",
@@ -729,6 +747,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2205311830_UNI-ROYAL-Uniroyal-Elec-0805W8F3302T5E_C17633.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Resistance",
@@ -768,6 +787,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010200_UNI-ROYAL-Uniroyal-Elec-0805W8F4700T5E_C17710.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Resistance",
@@ -807,6 +827,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010200_UNI-ROYAL-Uniroyal-Elec-0805W8F4702T5E_C17713.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Resistance",
@@ -839,45 +860,6 @@
       },
       "has_board_cutout": false
     },
-    "C17801": {
-      "record": {
-        "componentModelEn": "0805W8F6802T5E",
-        "componentBrandEn": "UNI-ROYAL(Uniroyal Elec)",
-        "componentSpecificationEn": "0805",
-        "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2205311830_UNI-ROYAL-Uniroyal-Elec-0805W8F6802T5E_C17801.pdf",
-        "componentLibraryType": "base",
-        "attributes": [
-          {
-            "attribute_name_en": "Resistance",
-            "component_code": "C17801",
-            "attribute_value_name": "68kΩ"
-          },
-          {
-            "attribute_name_en": "Operating Temperature",
-            "component_code": "C17801",
-            "attribute_value_name": "-55℃~+155℃"
-          }
-        ]
-      },
-      "footprint": "R0805",
-      "pads": [
-        [
-          "2",
-          0.9999979999999742,
-          -0.0
-        ],
-        [
-          "1",
-          -0.9999979999999742,
-          -0.0
-        ]
-      ],
-      "pin_names": {
-        "2": "2",
-        "1": "1"
-      },
-      "has_board_cutout": false
-    },
     "C2044314": {
       "record": {
         "componentModelEn": "SRN6045TA-220M",
@@ -885,6 +867,7 @@
         "componentSpecificationEn": "SMD,6x6mm",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2410010302_BOURNS-SRN6045TA-220M_C2044314.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": []
       },
       "footprint": "IND-SMD_L6.0-W6.0",
@@ -913,6 +896,7 @@
         "componentSpecificationEn": "SOT-23",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2207041900_Jiangsu-Changjing-Electronics-Technology-Co---Ltd--MMBT3904-RANGE-100-300_C20526.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -953,6 +937,7 @@
         "componentSpecificationEn": "SMD,3x2.5mm",
         "dataManualUrl": "",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -992,6 +977,7 @@
         "componentSpecificationEn": "SMA(DO-214AC)",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2407101109_MDD-Microdiode-Semiconductor-SS14_C2480.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": []
       },
       "footprint": "SMA_L4.2-W2.6-LS5.0-RD_1",
@@ -1020,6 +1006,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0805W8F3301T5E_C26010.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Resistance",
@@ -1059,6 +1046,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010030_UNI-ROYAL-Uniroyal-Elec-0805W8F5101T5E_C27834.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Resistance",
@@ -1098,6 +1086,7 @@
         "componentSpecificationEn": "0805",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21B104KCFNNNE_C28233.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Voltage Rating",
@@ -1137,6 +1126,7 @@
         "componentSpecificationEn": "SOIC-16-300mil",
         "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2303010300_Texas-Instruments-TCA9534DWR_C2870609.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -1255,6 +1245,7 @@
         "componentSpecificationEn": "2920",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Littelfuse-2920L110-60MR_C315903.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -1289,6 +1280,7 @@
         "componentSpecificationEn": "SOP-4-2.54mm",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2411191006_Everlight-Elec-EL357N-C-TA-G_C42379244.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -1335,6 +1327,7 @@
         "componentSpecificationEn": "SOIC-8-EP",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1810261107_Texas-Instruments-TPS54360DDAR_C44377.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -1411,6 +1404,7 @@
         "componentSpecificationEn": "Plugin,P=3.5mm",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2303171000_Cixi-Kefa-Elec-KF350-3-5-2P_C474892.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -1445,6 +1439,7 @@
         "componentSpecificationEn": "Plugin,P=3.5mm",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2303171000_Cixi-Kefa-Elec-KF350-3-5-3P_C474893.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -1485,6 +1480,7 @@
         "componentSpecificationEn": "SOT-23",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2410121943_Nexperia-BAT54S-215_C47546.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": []
       },
       "footprint": "SOT-23-3_L3.0-W1.7-P0.95-LS2.9-BR",
@@ -1519,6 +1515,7 @@
         "componentSpecificationEn": "SMD3535-4P",
         "dataManualUrl": null,
         "componentLibraryType": "expand",
+        "componentProductType": 2,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -1565,6 +1562,7 @@
         "componentSpecificationEn": "Plugin,P=3.5mm",
         "dataManualUrl": null,
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -1611,6 +1609,7 @@
         "componentSpecificationEn": "SOT-23-6",
         "dataManualUrl": "https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2311091745_UMW-Youtai-Semiconductor-Co---Ltd--SN74LVC2G17DBVR-UMW_C7394037.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -1669,6 +1668,7 @@
         "componentSpecificationEn": "SOT-23-5",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_1809192136_Texas-Instruments-SN74AHCT1G125DBVR_C7484.pdf",
         "componentLibraryType": "expand",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Operating Temperature",
@@ -1721,6 +1721,7 @@
         "componentSpecificationEn": "1206",
         "dataManualUrl": "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL31A476MPHNNNE_C96123.pdf",
         "componentLibraryType": "base",
+        "componentProductType": 0,
         "attributes": [
           {
             "attribute_name_en": "Voltage Rating",
