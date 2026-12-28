@@ -36,9 +36,22 @@ Also fixed: reset switch could be held down by the lid; board tipped under a scr
 
 ## Before paying
 
-1. JLCPCB placement preview: open (needs the owner's JLCPCB account).
+1. JLCPCB placement preview: **PASS**, 2026-12-28. All 37 lines matched. The pin-1 or cathode mark of all 31 polarised parts (D, Q, K, U) is nearest to pad 1 of `main.kicad_pcb`. On `D6`/`D7` the white dot is pin 1 (VDD) and the notch is pin 3 (ground), as in the Worldsemi datasheet p. 2.
 2. XIAO `102010636` and Samtec sockets in stock somewhere: open (none confirmed in the EU on 2026-12-28).
-3. Battery bay of the BH30 measured against 108.8 x 64.8 x 28.3 mm, before ordering the enclosure: open.
+3. Battery bay of the BH30 measured: open, and now blocks **boards and enclosure**, because the fit may need another board shape. See below.
+
+## Battery bay of the BH30, from Roger's drawing
+
+Source: Roger B71/BC manual, figure 5 (B70/1DC motor). No dimensions are printed. The two 12 V 1.2 Ah batteries in it measure 97 x 42 x 52 mm, the usual size of that battery, so the drawing is to scale. Sizes below are read from it (est., a few mm uncertain).
+
+| Direction | Room (est.) | This product | Result |
+| --- | --- | --- | --- |
+| Length | about 200 mm | 108.8 mm | Fits |
+| Height | at least 43 mm | 28.3 mm | Fits |
+| Width, battery pocket (rib to rear wall) | about 56 mm | 64.8 mm | Does not fit |
+| Width, whole tray without charger and batteries | about 62-72 mm | 64.8 mm plus wires on both long sides | Probably does not fit |
+
+The terminals face the two long sides, so the wires need extra width where the tray is narrowest.
 
 ## After the prototypes
 
