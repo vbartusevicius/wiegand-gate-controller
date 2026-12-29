@@ -17,7 +17,7 @@ open_blockers:
   - "0 physical EVT boards tested on real ROGER B70/1DC + Wiegand reader"
 completed_ecos:
   - date: "2026-12-29"
-    title: "Reset opening that reaches the switch, wiring limits from the datasheets, no pedestrian output in gate_dual"
+    title: "Reset lever that reaches the switch, wiring limits from the datasheets, no pedestrian output in gate_dual"
     status: DONE
     evidence: "product/reviews/gate-EVT-2026-12-29.md"
   - date: "2026-12-28"

@@ -112,7 +112,7 @@ Because `IN1`–`IN3` are isolated `EL357N` optocoupler inputs (`4.4 kΩ` series
 - **Optional external antenna (`ANT` slot on `+X` wall):** For installations inside a metal gate cabinet, connect the adhesive **Molex `1461530200`** (`200 mm`) U.FL flex antenna to the XIAO ESP32-C6 U.FL jack, route its `1.13 mm` coax out through the **`ANT`** notch on the right wall, and stick it onto a non-metallic surface outside the cabinet. The `100 mm` version (`1461530100`) leaves only about `3 cm` outside our box, so it suits plastic cabinets only.
 - **Automatic antenna selection:** Because the XIAO ESP32-C6 U.FL socket has no electrical presence-detect pin, firmware defaults to **Auto** mode — during Wi-Fi connection it compares scan RSSI between the internal ceramic antenna (`GPIO14=LOW`) and the external U.FL port (`GPIO14=HIGH`) and picks the stronger path (configurable in **Network -> Wi-Fi Connection**).
 - **USB-C flashing (`-X` wall cutout):** `D5` blocks USB-C 5 V from back-feeding the 5 V rail, so USB-C flashing is safe while disconnected or powered. Avoid plugging USB-C into an ungrounded laptop while the gate controller is live if earth-loop currents are possible.
-- **Restart / Recovery button (`SW1`):** with the lid on, push a `2 mm` hex key (at least `25 mm` long, straight) into the hole marked `RST` until it clicks. If the printed hole is too tight for the key, clear it with a `2.5 mm` drill before you fit the lid. Do not use a paper clip or a needle.
+- **Restart / Recovery button (`SW1`):** press the button marked `RST` on the lid until it clicks.
   - Short tap: Restart ESP32-C6
   - Hold 5 s: Launch Wi-Fi AP setup portal (`Wiegand-Gate-Controller-XXXX`)
   - Hold 10 s: Factory reset stored config & users

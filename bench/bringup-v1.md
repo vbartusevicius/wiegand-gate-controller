@@ -54,7 +54,7 @@ Set bench PSU to **`24.0 V`**, current limit **`I_lim = 100 mA`**. Connect to `J
 | `EVT-RLY` | Relays `K1`/`K2` (`J3A`/`J3B`) | Toggle Relay 1 & Relay 2 via Web UI & MQTT (`10x` cycles); measure contact resistance and coil flyback spike across `D14`/`D15` | `R_on < 0.2 Ω`, flyback clamped `< 5.8 V`, `<= 30 V DC / 0.5 A` SELV load |
 | `EVT-WG` | Wiegand Reader (`J2A`/`J2B`) | Connect 12 V reader; scan 26-bit & 34-bit cards + PIN keypad; capture `D0`/`D1` at `U6` (`SN74LVC2G17`) output; toggle `WG_LED` & `WG_BEEP` | 100% card/PIN decode across 20 scans; `3.3 V` clean logic edges; open-drain LED/BEEP works |
 | `EVT-OPT` | Opto Inputs `IN1–IN3` (`J4`/`J5`) | Test (a) dry-contact closure and (b) `12 V` and `24 V` DC active signal + `1 Hz` blinking pulse (simulating B70/1DC `+SC`) | Crisp `TCA9534` `/INT` (`GPIO18`) interrupts; no false triggers |
-| `EVT-BTN` | `SW1` (`GPIO1`) | With the lid on, press through the `RST` hole with a `2 mm` hex key; verify short tap / AP setup / factory reset timings match firmware | Clean debounce, expected state transitions |
+| `EVT-BTN` | `SW1` (`GPIO1`) | With the lid on, press the `RST` button with a finger and feel it click, also at the edge of the pad; verify short tap / AP setup / factory reset timings match firmware | Clean debounce, expected state transitions |
 | `EVT-TERM` | Screw terminal strength | Clamp and release `0.25 mm²` and `0.75 mm²` wire (at most `0.2 N·m`) `10x` in each terminal type (`KF350-3.5-2P`, `KF350-3.5-3P`, `LXW128V-3.50-4P`), then pull each wire by hand | Wire stays clamped; no cracked solder joints or moving terminals under magnification |
 
 ---

@@ -1,6 +1,7 @@
 """Bodies of the real size pushed through every opening of the exported parts."""
 
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ BUILD = REPO / "mechanical/build" / be.VARIANT
 RELEASE = REPO / "hardware/releases" / be.VARIANT / "main"
 
 WIRE_D = 2.8  # 0.75 mm2 (AWG 18), the largest conductor of KF350-3.5, with PVC insulation
-RESET_TOOL_D = 2.31  # 2 mm hex key across its corners
+STRAIN_MAX = 0.025  # PA12 flexure, repeated use
 # Omron B3U-1000P: height 1.6 +0.15/-0.1 mm, pretravel 0.15 +0.2/-0.1 mm
 SWITCH_TOP_MAX, SWITCH_TOP_MIN, SWITCH_TRAVEL_MAX = 1.75, 1.5, 0.35
 SWITCH_BUTTON_D = 1.5
@@ -76,19 +77,58 @@ def test_led_light_reaches_a_thin_window(lid, led):
     assert 0.3 <= window <= 0.5, f"window is {window:.2f} mm thick"
 
 
-def test_reset_button_can_be_pressed_through_the_lid(lid):
+def reset_tab(lid, angle=0.0):
+    """The lever over SW1, turned down by angle: an end-loaded cantilever turns about a line 2/3 of its length back."""
     x, y = be.SW1_XY
-    lowest = be.PCB_T + SWITCH_TOP_MIN - SWITCH_TRAVEL_MAX
-    assert overlap(rod(x, y, lowest, be.Z_LID_TOP + 1, RESET_TOOL_D), lid) < 0.01, "the tool does not reach the switch"
-    assert overlap(rod(x, y, be.PCB_T, be.PCB_T + SWITCH_TOP_MAX + 0.1, 3.0), lid) < 0.01, "the lid touches the switch"
+    tab = be.BUTTON_TAB
+    half = tab["pad"] / 2 + tab["slot"] / 2
+    root = y - tab["arm_len"]
+    lever = lid.intersect(cq.Workplane("XY").box(2 * half, y + half + 3 - root, 30, centered=(True, False, False)).translate((x, root, 0)))
+    pivot = (x, y - tab["arm_len"] * 2 / 3, be.Z_LID_TOP - tab["thickness"] / 2)
+    return lever.rotate(pivot, (x + 1, *pivot[1:]), -math.degrees(angle))
 
 
-def test_reset_tool_cannot_miss_the_switch(lid):
-    """Pushed sideways as far as it goes, the tool still covers the middle of the button."""
+def reset_tab_limit():
+    tab = be.BUTTON_TAB
+    return STRAIN_MAX * tab["arm_len"] / tab["thickness"]
+
+
+def test_a_finger_can_press_the_reset_button(lid):
     x, y = be.SW1_XY
-    off = SWITCH_BUTTON_D / 2
-    for dx, dy in ((off, 0), (-off, 0), (0, off), (0, -off)):
-        assert overlap(rod(x + dx, y + dy, be.PCB_T + SWITCH_TOP_MAX + 0.5, be.Z_LID_TOP, RESET_TOOL_D), lid) > 0.1
+    pressed = rod(x, y, be.PCB_T, be.PCB_T + SWITCH_TOP_MIN - SWITCH_TRAVEL_MAX, SWITCH_BUTTON_D)
+    assert overlap(pressed, reset_tab(lid, reset_tab_limit())) > 0.001, "the lever strains too far before the switch closes"
+
+
+def test_reset_button_is_free_at_rest(lid):
+    x, y = be.SW1_XY
+    assert overlap(rod(x, y, be.PCB_T, be.PCB_T + SWITCH_TOP_MAX + 0.1, 3.0), lid) < 0.01, "the lid presses the switch"
+
+
+def test_reset_lever_touches_only_its_switch(lid):
+    parts = [c for c in json.loads((RELEASE / "components_main.json").read_text()) if c["ref"] != "SW1"]
+    near = [c for c in parts if abs(c["x"] - be.SW1_XY[0]) < 12 and abs(c["y"] - be.SW1_XY[1]) < 12]
+    assert near
+    for step in range(5):
+        lever = reset_tab(lid, reset_tab_limit() * step / 4)
+        for c in near:
+            b = c["body"]
+            body = cq.Workplane("XY").box(b["x1"] - b["x0"], b["y1"] - b["y0"], c["height"], centered=False) \
+                .translate((b["x0"], b["y0"], be.PCB_T))
+            assert overlap(body, lever) < 0.001, f"the pressed lever hits {c['ref']}"
+
+
+def test_reset_lever_is_rooted_on_the_bottom_side_only(lid):
+    x, y = be.SW1_XY
+    tab = be.BUTTON_TAB
+    ring = tab["pad"] / 2 + tab["slot"] / 2
+    z = be.Z_LID_TOP - tab["thickness"] / 2
+    solid = lid.val()
+    side = tab["arm"] / 2 + tab["slot"] / 2
+    around = [(ring * math.cos(math.radians(a)), ring * math.sin(math.radians(a))) for a in range(0, 181, 15)]
+    along = [(s * side, -tab["arm_len"] * part / 5) for s in (-1, 1) for part in range(5)]
+    closed = [(dx, dy) for dx, dy in around + along if solid.isInside(cq.Vector(x + dx, y + dy, z))]
+    assert not closed, f"the slot is closed at {closed}"
+    assert solid.isInside(cq.Vector(x, y - tab["arm_len"] - 0.3, z)), "the lever has no root"
 
 
 def test_lid_labels_name_the_nets_of_the_board():
