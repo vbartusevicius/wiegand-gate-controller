@@ -15,7 +15,7 @@ Upload from `hardware/releases/v1/main/`:
 
 ## 2. Hand-Fit & Off-Board Parts (`main_hand_fit.csv` / `order_lcsc.csv` / `order_elsewhere.csv`)
 
-Order separately and solder/assemble after PCB arrival:
+Order separately and solder/assemble after PCB arrival. `order_lcsc.csv` also lists every part JLCPCB fits: from LCSC buy only the terminals below.
 
 | Qty | Part | MPN / Source | Notes |
 | :---: | :--- | :--- | :--- |
@@ -45,13 +45,16 @@ Do not solder the XIAO straight onto the board without the sockets: it would sit
 
 Upload `hardware/releases/v1/enclosure/print/enclosure_plate.stl`:
 
-- **Recommended material & finish:** **UV-stabilised `ASA`** (own FDM or Craftcloud EU) OR **MJF/SLS `PA12`** finished with **2 coats of UV-blocking clearcoat** if exposed to direct sunlight (uncoated PA12 chalks/yellows outdoors; never use standard SLA resin outdoors).
-- **Colour:** white or natural. The status lights shine through `0.4 mm` of plastic, and dark or dyed parts block them.
-- **Dimensions:** `92.8 × 64.8 × 27.7 mm` main body (`108.8 mm` width across corner mounting ears).
+- **Recommended material & finish:** **UV-stabilised `ASA`** (own FDM or Craftcloud EU) OR **SLS `PA12`** finished with **2 coats of UV-blocking clearcoat** if exposed to direct sunlight (uncoated PA12 chalks/yellows outdoors; never use standard SLA resin outdoors).
+- **Colour:** white. The status lights shine through `0.4 mm` of plastic, and dark parts block them. Do not order MJF: its natural PA12 is grey.
+- **Own FDM:** print the lid face down with supports under its whole face, because it stands on the `0.6 mm` RST bump.
+- **Thin spots are intended:** `0.4 mm` over the lights and `0.7 mm` in the RST lever. Accept a print shop's warning about them.
+- **Print one case first.** Check that RST clicks and always springs back, that the lights show, and that the terminals and USB plug fit; then print the rest.
+- **Dimensions:** `92.8 × 64.8 × 27.7 mm` main body (`108.8 mm` width across corner mounting ears, `28.3 mm` high over the RST button).
 - Individual STLs (`base_print.stl`, `lid_print.stl`) and STEPs (`base.step`, `lid.step`, `assembly.step`) are also included in `hardware/releases/v1/enclosure/`.
 
 - **Installation:** inside a closed gate control box only. The enclosure is open at the terminals, USB and antenna slots and has **no IP rating**. Lead cables in from below or with a drip loop, and tie them down beside the box: the enclosure has no strain relief.
-- **Fit:** measure your battery bay before ordering prints; the enclosure is `108.8 × 64.8 × 27.7 mm` including lugs.
+- **Fit:** measure your battery bay before ordering prints; the enclosure is `108.8 × 64.8 × 28.3 mm` including lugs and the RST button.
 
 ## 4. Initial Firmware Flash
 

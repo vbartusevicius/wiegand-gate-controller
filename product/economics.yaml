@@ -24,7 +24,7 @@ bom_snapshot:
   jlc_extended_unique_parts: 15 # 22 Basic parts; Standard assembly charges a feeder for every line
   jlc_pcba_tier: "Standard PCBA, top side only"
   hand_fit_items: 5 # 7 screw terminals, XIAO ESP32-C6 (Mouser $6.38 / Seeed), 2x Samtec CES-107-02-G-S, optional Molex U.FL, 4x M3
-  enclosure_process: "JLC3DP ASA (EUR 7-10) or MJF PA12 (EUR 14-18) at qty 5-50; off-the-shelf IP65 + CNC plate at qty 100+"
+  enclosure_process: "JLC3DP ASA (EUR 7-10) or SLS PA12 at qty 5-50; off-the-shelf IP65 + CNC plate at qty 100+"
 
 target_retail_ex_vat_eur: 89.00 # Raised from EUR 79 -> EUR 89 ex-VAT (~EUR 107.69 incl. 21% LT VAT) to clear >=55% P3 GM gate; still below Remootio 3 / ismartgate / C3-100
 baseline_retail_ex_vat_eur: 79.00 # Original baseline (fails >=55% qty_100 GM without v2 cost-down)

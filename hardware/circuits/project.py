@@ -45,7 +45,7 @@ UTILITY_ITEMS = [
     {
         "item": "3D-printed enclosure (base + lid print plate)",
         "qty": 1,
-        "part": "enclosure/print/enclosure_plate.stl (MJF PA12 or UV-stabilised ASA, white or natural: the status lights shine through it)",
+        "part": "enclosure/print/enclosure_plate.stl (UV-stabilised ASA or SLS PA12, white: the status lights shine through it)",
         "description": "Compact 92.8 x 64.8 x 27.7 mm enclosure (108.8 mm across ears) meant for the ROGER BH30 battery bay (measure yours first)",
         "source": "JLC3DP (PA12 / ASA)",
         "category": "printed",

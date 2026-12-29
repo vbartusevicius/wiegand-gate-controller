@@ -139,4 +139,4 @@ manufacturing_finish:
   environment: "Inside a closed outdoor gate controller box (humid, -25..+60 C); no IP rating"
   pcb_finish: "ENIG-RoHS (4L 1.6 mm FR-4; corrosion resistance in outdoor gate boxes + fine-pitch opto/TVS reliability)"
   pcb_conformal_coat: "Recommended non-silicone PU/acrylic conformal coat (mask J1..J5 screw terminals, U3 XIAO sockets, SW1 button & USB-C)"
-  enclosure_3dp: "UV-stabilized ASA (own FDM or Craftcloud EU) OR MJF/SLS PA12 finished with 2x coats UV-blocking clearcoat if sun-exposed"
+  enclosure_3dp: "UV-stabilized ASA (own FDM or Craftcloud EU) OR white SLS PA12 finished with 2x coats UV-blocking clearcoat if sun-exposed"
