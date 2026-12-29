@@ -163,6 +163,66 @@ void test_roger_b70_sc_state_decoder_and_relays() {
     TEST_ASSERT_TRUE(gate.relayOutputs().relay2);
 }
 
+gate::GateController dualRelayGate(bool exit_button_pedestrian, bool open = false) {
+    core::RelayConfig relay;
+    relay.mode = core::DeviceMode::GateDual;  // relay 2 is wired to the motor's close input
+    core::SensorConfig sensor;
+    sensor.mode = core::SensorMode::RogerB70;
+    sensor.in3_pedestrian = exit_button_pedestrian;
+    gate::GateController gate;
+    gate.configure(relay, sensor, {});
+    gate.updateInputs({open, false, false}, 100);
+    return gate;
+}
+
+void test_pedestrian_targets_act_as_normal_ones_on_a_dual_relay_gate() {
+    gate::GateController commanded = dualRelayGate(false);
+    commanded.executeCommand(gate::GateCommand::Pedestrian, 1000);
+    TEST_ASSERT_FALSE(commanded.relayOutputs().relay1);
+    TEST_ASSERT_FALSE(commanded.relayOutputs().relay2);
+
+    for (const auto target : {access::RelayTarget::Pedestrian, access::RelayTarget::Both}) {
+        gate::GateController user = dualRelayGate(false);
+        user.executeAccessTarget(target, 1000);
+        TEST_ASSERT_TRUE(user.relayOutputs().relay1);
+        TEST_ASSERT_FALSE(user.relayOutputs().relay2);
+    }
+
+    gate::GateController exit_button = dualRelayGate(true);
+    exit_button.updateInputs({false, false, true}, 1000);
+    TEST_ASSERT_TRUE(exit_button.relayOutputs().relay1);
+    TEST_ASSERT_FALSE(exit_button.relayOutputs().relay2);
+
+    gate::GateController open_gate = dualRelayGate(false, true);
+    TEST_ASSERT_EQUAL(gate::GateState::Open, open_gate.state());
+    open_gate.executeCommand(gate::GateCommand::Pedestrian, 1000);
+    TEST_ASSERT_FALSE(open_gate.relayOutputs().relay2);
+    open_gate.executeAccessTarget(access::RelayTarget::Pedestrian, 1000);
+    TEST_ASSERT_FALSE(open_gate.relayOutputs().relay1);
+    TEST_ASSERT_TRUE(open_gate.relayOutputs().relay2);
+}
+
+void test_home_assistant_offers_only_commands_that_work() {
+    const mqtt::HomeAssistantMqtt ha;
+    const auto payload_of = [&ha](core::DeviceMode mode, const std::string& object) {
+        core::DeviceConfig cfg;
+        cfg.relay.mode = mode;
+        for (const auto& msg : ha.buildDiscovery(cfg, "wg_aabbcc", "1.0.0")) {
+            if (msg.topic.find("/" + object + "/config") != std::string::npos) {
+                return msg.payload;
+            }
+        }
+        return std::string("missing");
+    };
+    // An empty retained payload removes the button that another mode published earlier.
+    TEST_ASSERT_EQUAL_STRING("", payload_of(core::DeviceMode::GateDual, "pedestrian").c_str());
+    TEST_ASSERT_TRUE(payload_of(core::DeviceMode::GatePulse, "pedestrian").find("PED") != std::string::npos);
+    TEST_ASSERT_TRUE(payload_of(core::DeviceMode::GateDual, "gate").find("\"payload_stop\":null") !=
+                     std::string::npos);
+    TEST_ASSERT_TRUE(payload_of(core::DeviceMode::GatePulse, "gate").find("\"payload_stop\":\"STOP\"") !=
+                     std::string::npos);
+}
+
 void test_dual_limit_fault_and_rex() {
     gate::GateController gate;
     core::RelayConfig rcfg;
@@ -486,6 +546,8 @@ int main() {
     RUN_TEST(test_access_store_crud_and_json_roundtrip);
     RUN_TEST(test_roger_b70_sc_state_decoder_and_relays);
     RUN_TEST(test_dual_limit_fault_and_rex);
+    RUN_TEST(test_pedestrian_targets_act_as_normal_ones_on_a_dual_relay_gate);
+    RUN_TEST(test_home_assistant_offers_only_commands_that_work);
     RUN_TEST(test_ha_mqtt_discovery_and_gateway_app);
     RUN_TEST(test_restart_button_and_door_hold_open);
     RUN_TEST(test_antenna_auto_selection_and_json);

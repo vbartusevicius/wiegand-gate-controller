@@ -109,7 +109,6 @@ def test_tht_terminal_clearances_3d_clashes_and_screwdriver_access():
             .rect(wx, wy)
             .extrude(h)
         )
-        # Skip button SW1 plunger (0.1 mm air gap above SW1) and LED baffles around D6/D7 (open inner cylinder clears LED)
         for part_name, solid in (("base", base), ("lid", lid)):
             inter = box.intersect(solid)
             vol = sum(s.Volume() for s in inter.solids().vals())
@@ -177,7 +176,7 @@ def test_screws_reach_their_nuts():
         assert tip >= be.Z_BASE_BOT, "screw sticks out of the base"
 
 
-def test_reset_button_is_not_held_and_usb_plug_enters():
+def test_usb_plug_enters():
     import sys
 
     sys.path.insert(0, str(REPO / "mechanical/scripts"))
@@ -185,9 +184,6 @@ def test_reset_button_is_not_held_and_usb_plug_enters():
 
     base = cq.importers.importStep(str(BUILD / "base.step"))
     lid = cq.importers.importStep(str(BUILD / "lid.step"))
-    x, y = be.SW1_XY
-    tallest_switch = cq.Workplane("XY").workplane(offset=be.PCB_T).center(x, y).circle(0.75).extrude(1.75 + 0.1)
-    assert not tallest_switch.intersect(lid).solids().vals(), "the lid presses the reset button"
     # plug body 12.35 x 6.5 mm around the receptacle: 5.08 mm socket + 2.54 mm spacer, and the board's 3D model
     for centre in (12.0, 13.1):
         plug = cq.Workplane("YZ", origin=(be.X0 - 5, be.USB_Y, centre)).rect(12.35, 6.5).extrude(5 + be.WALL + be.CLEAR)

@@ -11,7 +11,7 @@ namespace access {
 
 enum class RelayTarget : std::uint8_t {
     Primary = 0,     // Door lock / Gate Open or Step-by-Step
-    Pedestrian = 1,  // Relay 2 (PED / Close / Door 2)
+    Pedestrian = 1,  // Relay 2 (PED / Door 2); acts as Primary in GateDual
     Both = 2,
 };
 

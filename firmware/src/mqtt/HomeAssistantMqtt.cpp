@@ -95,7 +95,11 @@ std::vector<MqttMessage> HomeAssistantMqtt::buildDiscovery(const core::DeviceCon
         doc["command_topic"] = cmd_topic;
         doc["payload_open"] = "OPEN";
         doc["payload_close"] = "CLOSE";
-        doc["payload_stop"] = "STOP";
+        if (cfg.relay.mode == core::DeviceMode::GatePulse) {
+            doc["payload_stop"] = "STOP";
+        } else {
+            doc["payload_stop"] = nullptr;  // open and close inputs alone cannot stop a moving gate
+        }
         out.push_back(makeDiscovery(cfg, node_id, fw_version, "cover", "gate", doc));
     } else {
         JsonDocument doc;
@@ -141,6 +145,9 @@ std::vector<MqttMessage> HomeAssistantMqtt::buildDiscovery(const core::DeviceCon
         doc["command_topic"] = cmd_topic;
         doc["payload_press"] = "PED";
         out.push_back(makeDiscovery(cfg, node_id, fw_version, "button", "pedestrian", doc));
+        if (!core::hasPedestrianOutput(cfg.relay.mode)) {
+            out.back().payload.clear();  // removes a button that another mode left at the broker
+        }
     }
     return out;
 }

@@ -1,3 +1,4 @@
 Item,Quantity,Part,Mouser,Digi-Key,TME,Other sources
 MCU module (socketed),1,"ONE of: Seeed Studio XIAO ESP32C6 Pre-Soldered (SKU 102010636), or plain XIAO ESP32C6 (SKU 113991254, two loose 1x7 headers included)",,1597-102010636-ND,,Digi-Key 1597-102010636-ND / Mouser / Seeed Studio
 XIAO sockets (hand-soldered),2,"Samtec CES-107-01-G-S, or CES-107-02-G-S with its tails cut (1x7 2.54 mm female header, 5.08 mm tall; any plating)",200-CES10702GS,,,Mouser 200-CES10702GS / Digi-Key
+"External 2.4 GHz U.FL Adhesive Antenna (optional, recommended)",1,Molex 1461530200 (200 mm coax; the 100 mm 1461530100 suits plastic cabinets only),538-1461530200,,,Mouser 538-1461530200 / Digi-Key

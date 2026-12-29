@@ -19,17 +19,19 @@
   category: electronics
 - item: External 2.4 GHz U.FL Adhesive Antenna (optional, recommended)
   qty: 1
-  part: Molex 1461530100 (100 mm coax, LCSC C152350) or 1461530200 (200 mm)
+  part: Molex 1461530200 (200 mm coax; the 100 mm 1461530100 suits plastic cabinets
+    only)
   description: Optional adhesive flex dipole; plugs into XIAO U.FL jack, routes out
     the ANT slot, and sticks outside metal gate cabinets (firmware Auto-selects via
     RSSI)
-  source: Mouser 538-1461530100 / Digi-Key WM12218-ND / LCSC C152350
+  source: Mouser 538-1461530200 / Digi-Key
   category: electronics
 - item: 3D-printed enclosure (base + lid print plate)
   qty: 1
-  part: enclosure/print/enclosure_plate.stl (MJF PA12 or UV-stabilised ASA)
-  description: Compact 92.8 x 64.8 x 27.7 mm enclosure (108.8 mm across ears, 28.3
-    mm over button bump) meant for the ROGER BH30 battery bay (measure yours first)
+  part: 'enclosure/print/enclosure_plate.stl (MJF PA12 or UV-stabilised ASA, white
+    or natural: the status lights shine through it)'
+  description: Compact 92.8 x 64.8 x 27.7 mm enclosure (108.8 mm across ears) meant
+    for the ROGER BH30 battery bay (measure yours first)
   source: JLC3DP (PA12 / ASA)
   category: printed
 - item: M3 Stainless Fastener Set

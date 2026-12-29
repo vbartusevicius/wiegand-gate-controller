@@ -92,7 +92,8 @@ Follow the sibling workflow (`weather-station` / `knx-dali-gateway` / `esp-measu
 
 ### ROGER BH30/610/HS (`B70/1DC` controller) facts (from official B70/1DC manual)
 
-- **Accessory power**: Terminals `27 (+24V)` – `28 (COM)` supply 24 V DC (7–10 W max, protected by F2 2A fuse).
+- **Accessory power**: Terminals `27 (+24V)` – `28 (COM)` supply 24 V DC (10 W / 400 mA max, shared with the photocells, protected by F2 2A fuse).
+- **Terminal numbers** differ between Roger's documents (Quick Start p. 2: `19 COM`, `21 AP`, `25 +24V`); guides name terminals by their printed names.
 - **Control inputs** (all N.O. dry contacts referenced to `21 (COM)`):
   - `23 (AP)` – `21 (COM)`: Open (note: holding `AP` closed inhibits automatic reclosure until released).
   - `24 (CH)` – `21 (COM)`: Close.

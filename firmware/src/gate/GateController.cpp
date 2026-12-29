@@ -50,10 +50,10 @@ void GateController::updateInputs(RawInputs raw, std::uint64_t now_ms) {
     }
 
     if (sensor_cfg_.in3_enabled && in3_logical_ && !prev_in3_) {
-        executeCommand(sensor_cfg_.in3_pedestrian ? GateCommand::Pedestrian : GateCommand::TriggerPrimary,
-                       now_ms);
+        const bool pedestrian = sensor_cfg_.in3_pedestrian && core::hasPedestrianOutput(relay_cfg_.mode);
+        executeCommand(pedestrian ? GateCommand::Pedestrian : GateCommand::TriggerPrimary, now_ms);
         if (on_rex_) {
-            on_rex_(sensor_cfg_.in3_pedestrian);
+            on_rex_(pedestrian);
         }
     }
     prev_in3_ = in3_logical_;
@@ -74,14 +74,21 @@ void GateController::tick(std::uint64_t now_ms) {
 }
 
 void GateController::executeCommand(GateCommand cmd, std::uint64_t now_ms) {
+    if (cmd == GateCommand::Pedestrian && !core::hasPedestrianOutput(relay_cfg_.mode)) {
+        return;
+    }
     last_cmd_ms_ = now_ms;
     if (relay_policy_ != nullptr) {
         relay_policy_->execute(cmd, state_, relay_cfg_, relays_, now_ms, last_cmd_dir_);
     }
 }
 
+access::RelayTarget GateController::availableTarget(access::RelayTarget target) const {
+    return core::hasPedestrianOutput(relay_cfg_.mode) ? target : access::RelayTarget::Primary;
+}
+
 bool GateController::shouldSuppressOpenOnly(access::RelayTarget target) const {
-    if (target == access::RelayTarget::Pedestrian) {
+    if (availableTarget(target) == access::RelayTarget::Pedestrian) {
         return false;
     }
     if (sensor_cfg_.mode == core::SensorMode::TimerFallback) {
@@ -92,7 +99,7 @@ bool GateController::shouldSuppressOpenOnly(access::RelayTarget target) const {
 
 void GateController::executeAccessTarget(access::RelayTarget target, std::uint64_t now_ms, bool open_only) {
     const GateCommand primary_cmd = open_only ? GateCommand::Open : GateCommand::TriggerPrimary;
-    switch (target) {
+    switch (availableTarget(target)) {
     case access::RelayTarget::Primary:
         executeCommand(primary_cmd, now_ms);
         break;

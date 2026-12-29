@@ -553,7 +553,7 @@
           : r1Hold
             ? "Latched Lock / Hold-Open"
             : "Door Lock Strike";
-    const r1Meta = `${r1Hold ? "Latched until Close" : `${r1Ms} ms pulse`}${r1Inv ? " · Inverted" : ""} · <=30V DC SELV`;
+    const r1Meta = `${r1Hold ? "Latched until Close" : `${r1Ms} ms pulse`}${r1Inv ? " · Inverted" : ""} · max 30 V DC / 0.5 A`;
 
     const r2Fn = rMode === "gate_dual"
       ? (isOpenOnly ? "Close Motor (Web / MQTT)" : "Close Motor (CH)")
@@ -562,7 +562,7 @@
         : rMode === "dual_door"
           ? "Door 2 Lock Output"
           : "Auxiliary Output";
-    const r2Meta = `${r2Ms} ms pulse${r2Inv ? " · Inverted" : ""} · <=30V DC SELV`;
+    const r2Meta = `${r2Ms} ms pulse${r2Inv ? " · Inverted" : ""} · max 30 V DC / 0.5 A`;
 
     const in1Fn = sMode === "single_reed"
       ? "IN1: Closed Contact Switch"
@@ -579,7 +579,7 @@
 
     const in3Fn = !in3En
       ? "Exit Pushbutton Disabled"
-      : in3Ped
+      : in3Ped && rMode !== "gate_dual"
         ? "Exit Button -> Pedestrian (R2)"
         : "Exit Button -> Primary (R1)";
     const in3Meta = !in3En ? "IN3 ignored · +12V aux rail available" : `IN3 ${in3Inv ? "NC" : "NO"} pushbutton · +12V aux rail`;
@@ -591,7 +591,7 @@
       <div class="term-row ok">
         <div class="term-top">
           <span class="term-name"><span class="term-led ${g && g.relay1 ? "live" : ""}"></span>RELAY 1</span>
-          <span class="term-pins mono">COM · NO · NC</span>
+          <span class="term-pins mono">NC · NO · COM</span>
         </div>
         <div class="term-fn">${esc(r1Fn)}</div>
         <div class="term-meta mono">${esc(r1Meta)}</div>
@@ -600,7 +600,7 @@
       <div class="term-row warn">
         <div class="term-top">
           <span class="term-name"><span class="term-led ${g && g.relay2 ? "live" : ""}"></span>RELAY 2</span>
-          <span class="term-pins mono">COM · NO · NC</span>
+          <span class="term-pins mono">NC · NO · COM</span>
         </div>
         <div class="term-fn">${esc(r2Fn)}</div>
         <div class="term-meta mono">${esc(r2Meta)}</div>
@@ -609,7 +609,7 @@
       <div class="term-row sel ${sMode === "timer_fallback" ? "dim" : ""}">
         <div class="term-top">
           <span class="term-name"><span class="term-led ${g && (g.in1 || g.in2) ? "live" : ""}"></span>SENSORS</span>
-          <span class="term-pins mono">IN1± · IN2±</span>
+          <span class="term-pins mono">IN2- · IN2+ · IN1- · IN1+</span>
         </div>
         <div class="term-fn">${esc(in1Fn)}</div>
         <div class="term-meta mono">${esc(in1Meta)}</div>
@@ -618,7 +618,7 @@
       <div class="term-row ${in3En ? "accent" : "dim"}">
         <div class="term-top">
           <span class="term-name"><span class="term-led ${g && g.in3 ? "live" : ""}"></span>EXIT / 12V</span>
-          <span class="term-pins mono">IN3± · +12V · GND</span>
+          <span class="term-pins mono">GND · +12V · IN3- · IN3+</span>
         </div>
         <div class="term-fn">${esc(in3Fn)}</div>
         <div class="term-meta mono">${esc(in3Meta)}</div>
@@ -627,7 +627,7 @@
       <div class="term-row sel">
         <div class="term-top">
           <span class="term-name">WIEGAND READER</span>
-          <span class="term-pins mono">12V · D0 · D1 · LED · BP</span>
+          <span class="term-pins mono">12V · GND · D0 · D1 · LED · BEEP</span>
         </div>
         <div class="term-fn">${esc(wgFn)}</div>
         <div class="term-meta mono">${esc(wgMeta)}</div>
@@ -647,6 +647,9 @@
 
     const showTravel = rMode === "gate_dual" || rMode === "gate_pulse" || sMode === "dual_limit" || sMode === "timer_fallback" || sMode === "roger_b70";
     byId("grp-travel").classList.toggle("hidden", !showTravel);
+    const hasPedestrian = rMode !== "gate_dual";
+    byId("lbl-in3-ped").classList.toggle("hidden", !hasPedestrian);
+    for (const opt of byId("u-target").options) opt.disabled = opt.value !== "primary" && !hasPedestrian;
     byId("grp-blink").classList.toggle("hidden", sMode !== "roger_b70");
     byId("grp-in-inv").classList.toggle("hidden", sMode === "timer_fallback");
     byId("grp-in3").classList.toggle("hidden", !in3En);
@@ -674,8 +677,8 @@
       issues.push("Gate sensor fault detected (check IN1/IN2 wiring or limit switches)");
     }
     const vin = Number(s.vin_v);
-    if (vin > 0.5 && (vin < 9.0 || vin > 32.5)) {
-      issues.push(`Supply voltage ${vin.toFixed(2)} V outside 9–32 V DC spec`);
+    if (vin > 0.5 && (vin < 9.0 || vin > 30.5)) {
+      issues.push(`Supply voltage ${vin.toFixed(2)} V outside 9–30 V DC spec`);
     }
     if (s.network && s.network.mqtt_enabled && !s.network.mqtt_connected) {
       issues.push("MQTT broker disconnected");
@@ -704,7 +707,7 @@
       const gState = s.gate.state || "unknown";
       const gLabel = STATE_LABELS[gState] || gState.replace(/_/g, " ");
       const vin = Number(s.vin_v);
-      const vinBad = vin > 0.5 && (vin < 9.0 || vin > 32.5);
+      const vinBad = vin > 0.5 && (vin < 9.0 || vin > 30.5);
       const upStr = formatDuration(s.uptime_s);
 
       byId("hdr-name").textContent = s.device_name || "Wiegand Gate Controller";

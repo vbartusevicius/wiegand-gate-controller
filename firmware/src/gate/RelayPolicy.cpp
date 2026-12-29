@@ -54,7 +54,6 @@ public:
             releaseHoldOrStop(relays);
             break;
         case GateCommand::Pedestrian:
-            triggerPedestrian(cfg, relays, now_ms, dir);
             break;
         }
     }

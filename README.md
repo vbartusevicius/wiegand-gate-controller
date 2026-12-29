@@ -77,7 +77,7 @@ flowchart LR
 | :---: | :---: |
 | ![Main PCB top with components](docs/images/pcb-top.png) | ![Main PCB bottom with copper](docs/images/pcb-bottom.png) |
 
-- **9–32 V DC protected power (`PWR`):** Polyfuse, reverse-polarity `SS36` diode, `SMAJ36A` TVS clamp, supply ADC monitor, and dual `TPS54360` bucks (`+5 V` logic + fused `+12 V` reader supply).
+- **9–30 V DC protected power (`PWR`):** Polyfuse, reverse-polarity `SS36` diode, `SMAJ36A` TVS clamp, supply ADC monitor, and dual `TPS54360` bucks (`+5 V` logic + fused `+12 V` reader supply).
 - **Wiegand & isolated I/O:** 5 V-tolerant Schmitt-buffered `D0`/`D1` + open-drain `LED`/`BEEP`; 2× Form-C relays (`0.5 A / 30 V DC` max); 3× opto-isolated inputs (`5–24 V DC` or dry contact).
 - **Simple install:** vertical screw terminals (`3.5 mm` pitch), `Seeed XIAO ESP32-C6` (automatic internal vs. external U.FL antenna RSSI selection via the `ANT` slot), dual `WS2812B` LEDs (`NET`, `GATE`), and `RST` button.
 - **JLCPCB assembly ready (Standard, top side):** `100%` single-sided `F.Cu` (`111` top / `0` bottom SMT placements, `22` JLCPCB Basic / `15` Extended parts) inside a compact `92.8 × 64.8 × 27.7 mm` PA12/ASA enclosure.
@@ -116,10 +116,10 @@ Guides: **[Wiring & Controller Integration](docs/wiring.md)** · **[PCB, BOM & E
 
 | Edge | Box Group | Pins | Function |
 | :--- | :--- | :--- | :--- |
-| Bottom | `PWR` | `V+`, `GND` | 9–32 V DC input |
+| Bottom | `PWR` | `V+`, `GND` | 9–30 V DC input |
 | Bottom | `WIEGAND` | `12V`, `GND`, `D0`, `D1`, `LED`, `BEEP` | 12 V Wiegand reader &amp; keypad |
 | Top | `RELAY 1` | `NC`, `NO`, `COM` | Primary relay dry contact |
-| Top | `RELAY 2` | `NC`, `NO`, `COM` | Secondary / Close / Pedestrian relay |
+| Top | `RELAY 2` | `NC`, `NO`, `COM` | Close (`gate_dual`) or Pedestrian (`gate_pulse`) relay |
 | Top | `SENSORS` | `IN2-`, `IN2+`, `IN1-`, `IN1+` | Position / limit / status inputs |
 | Top | `EXIT / 12V` | `GND`, `+12V`, `IN3-`, `IN3+` | Exit (REX) input &amp; +12 V wetting supply |
 | Left | `USB` | USB-C | Initial flashing &amp; serial console |

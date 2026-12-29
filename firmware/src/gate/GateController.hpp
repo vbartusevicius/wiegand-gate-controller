@@ -52,6 +52,7 @@ public:
 
 private:
     void setState(GateState next);
+    access::RelayTarget availableTarget(access::RelayTarget target) const;
 
     core::RelayConfig relay_cfg_{};
     core::SensorConfig sensor_cfg_{};

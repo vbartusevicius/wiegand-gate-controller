@@ -33,7 +33,7 @@
       </nav>
 
       <div class="topbar-meta">
-        <span class="meta-chip mono bad hidden" id="hdr-vin-warn" title="Supply voltage outside 9–32 V DC spec"></span>
+        <span class="meta-chip mono bad hidden" id="hdr-vin-warn" title="Supply voltage outside 9–30 V DC spec"></span>
         <button type="button" class="icon-btn" id="btn-theme" title="Toggle Dark / Sunlight theme" aria-label="Toggle theme"></button>
       </div>
     </div>
@@ -335,7 +335,7 @@
                       </label>
                     </div>
                     <div id="grp-in3" class="grid two">
-                      <label class="sw-field">
+                      <label class="sw-field" id="lbl-in3-ped">
                         <span class="sw-copy">
                           <span class="sw-label">IN3 triggers Pedestrian / R2</span>
                           <span class="sw-desc">Off triggers Primary (R1)</span>
@@ -561,7 +561,7 @@
             <dt>Hostname</dt><dd class="mono" id="sys-host">—</dd>
           </dl>
           <hr class="sep" />
-          <p class="muted">Physical <code>RST</code> button: tap = reboot, hold 5 s = AP portal, hold 10 s = factory reset.</p>
+          <p class="muted">Physical <code>RST</code> button (press it through the lid hole with a 2 mm hex key): tap = reboot, hold 5 s = AP portal, hold 10 s = factory reset.</p>
           <div class="row sys-actions">
             <button type="button" class="btn" id="btn-reboot">Reboot Device</button>
             <button type="button" class="btn danger" id="btn-factory-reset">Factory Reset</button>
@@ -573,7 +573,7 @@
 
   <footer class="prov-footer">
     <span class="mono" id="hdr-meta">Connecting…</span>
-    <span>SELV 9–32 V DC · Convenience access trigger only — never replaces gate safety photocells or E-stop</span>
+    <span>SELV 9–30 V DC · Convenience access trigger only — never replaces gate safety photocells or E-stop</span>
   </footer>
 
   <script src="app.js"></script>

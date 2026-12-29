@@ -272,7 +272,7 @@ class Handler(BaseHTTPRequestHandler):
                     STATE["hold_open"] = False
                 elif norm == "trigger":
                     STATE["gate_state"] = "closed" if prev == "open" else "open"
-                elif norm == "pedestrian":
+                elif norm == "pedestrian" and STATE["config"]["relay"]["mode"] != "gate_dual":
                     STATE["gate_state"] = "partially_open"
                 if STATE["gate_state"] != prev:
                     add_event("state", "gate", "-", STATE["gate_state"])

@@ -9,7 +9,7 @@ namespace gateway {
 namespace core {
 
 enum class DeviceMode : std::uint8_t {
-    GateDual = 0,   // Relay 1 = Open (AP), Relay 2 = Close (CH) / Ped
+    GateDual = 0,   // Relay 1 = Open (AP), Relay 2 = Close (CH)
     GatePulse = 1,  // Relay 1 = Step-by-step (PP), Relay 2 = Pedestrian (PED) or Aux
     Door = 2,       // Relay 1 = Lock strike/maglock, Relay 2 = Aux/Alarm
     DualDoor = 3,   // Relay 1 = Door 1, Relay 2 = Door 2
@@ -67,7 +67,7 @@ struct SensorConfig {
     bool in2_inverted{false};
     bool in3_inverted{false};  // IN3 = REX / Exit / Ped button
     bool in3_enabled{true};
-    bool in3_pedestrian{false};     // IN3 triggers Relay 2 (PED) instead of Relay 1
+    bool in3_pedestrian{false};     // IN3 triggers Relay 2 (PED) instead of Relay 1, except in GateDual
     bool cor_indicates_open{true};  // If IN2 is wired to B70/1DC COR: true=active means open, false=closed
     std::uint32_t sc_blink_timeout_ms{2200};
 };
@@ -95,6 +95,11 @@ struct DeviceConfig {
     SensorConfig sensor;
     ReaderConfig reader;
 };
+
+/// In GateDual relay 2 drives the motor's close input, so a pedestrian pulse on it would close the gate.
+inline bool hasPedestrianOutput(DeviceMode mode) {
+    return mode != DeviceMode::GateDual;
+}
 
 inline const char* toString(DeviceMode mode) {
     switch (mode) {

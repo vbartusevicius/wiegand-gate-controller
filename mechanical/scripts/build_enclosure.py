@@ -36,27 +36,14 @@ Y1 = PCB_H + CLEAR + WALL               # 56.4
 OUT_W = X1 - X0                         # 78.8
 OUT_D = Y1 - Y0                         # 58.8
 
-MIN_PRINT_GAP = 0.6                     # MJF PA12 / SLS anti-fusing clearance
 PRINT_SPACING = 8.0                     # spacing between bodies on print plate
 
-# C-shaped spring tab for SW1 (knx-dali-gateway / esp-measurement-platform style):
-# round pad over the switch on an arm rooted toward -Y, thinned to `thickness`,
-# rounded tactile bump with recessed X on top, plunger behind the pad.
-BUTTON_TAB = {
-    "pad": 3.0,
-    "arm": 2.0,
-    "arm_len": 4.2,
-    "slot": MIN_PRINT_GAP,
-    "thickness": 0.7,
-    "nub": 1.4,
-    "nub_gap": 0.3,  # switch height tolerance is +0.15 mm; a held button is a factory reset
-    "boss": 2.2,
-    "boss_height": 0.6,
-    "boss_round": 0.25,
-}
-BUTTON_CROSS = {"bar": 0.5, "depth": 0.35}
-
-SW1_HEIGHT = 1.6                        # Omron B3U-1000P, 1.6 +0.15/-0.10 mm (datasheet p. A-241)
+# Light tubes over D6/D7 and the tool guide over SW1 hang from the lid roof.
+# SW1 is pressed with a 2 mm hex key (2.31 mm across corners). A printed spring tab cannot do it: 18 mm above the
+# switch its plunger swings sideways instead of down (0.2 mm of the 0.75 mm a worst-case switch needs).
+TUBE_R_IN, TUBE_R_OUT = 1.3, 2.2
+SW1_HEIGHT_MAX = 1.75                   # Omron B3U-1000P, 1.6 +0.15/-0.10 mm (datasheet p. A-241)
+SW1_GUIDE_GAP = 0.25
 
 # Corner clamping screw ears (DIN 912 M3 socket head + DIN 934 M3 nut) on left/right walls
 SCREW_LEN = 20.0
@@ -229,6 +216,18 @@ def make_lid_legend_solids(z_top: float = Z_LID_TOP, depth: float = 0.45):
     return solids
 
 
+def tube(xy, z_bottom):
+    """Guide tube from the lid roof down to z_bottom; the caller opens the roof above it."""
+    return (
+        cq.Workplane("XY")
+        .workplane(offset=z_bottom)
+        .center(*xy)
+        .circle(TUBE_R_OUT)
+        .circle(TUBE_R_IN)
+        .extrude(Z_CAVITY_TOP - z_bottom + 0.1)
+    )
+
+
 def make_lid():
     cx, cy = PCB_W / 2, PCB_H / 2
     lid = cq.Workplane("XY").workplane(offset=Z_SPLIT).center(cx, cy).rect(OUT_W, OUT_D).extrude(Z_LID_TOP - Z_SPLIT)
@@ -263,83 +262,22 @@ def make_lid():
         pin = cq.Workplane("XY").workplane(offset=PCB_T + 0.3).center(px, py).circle(1.3).extrude(Z_CAVITY_TOP - PCB_T - 0.2)
         lid = lid.union(pin)
 
-    # Compliant C-shaped Restart button tab rotated horizontally (-X root)
-    # so RST, NET, GATE labels align along the same horizontal line above
-    bx, by = SW1_XY
-    bt = BUTTON_TAB
-    root_x = bx - bt["arm_len"]
-
-    def tab_solid(grow, z0, z1):
-        pad = (
-            cq.Workplane("XY")
-            .workplane(offset=z0)
-            .center(bx, by)
-            .circle(bt["pad"] / 2 + grow)
-            .extrude(z1 - z0)
-        )
-        arm = (
-            cq.Workplane("XY")
-            .workplane(offset=z0)
-            .center((root_x + bx) / 2, by)
-            .rect(bx - root_x, bt["arm"] + 2 * grow)
-            .extrude(z1 - z0)
-        )
-        return pad.union(arm)
-
-    through = (Z_CAVITY_TOP - 1.0, Z_LID_TOP + 1.0)
-    tab_back = Z_LID_TOP - bt["thickness"]
-    c_slot = tab_solid(bt["slot"], *through).cut(tab_solid(0.0, *through))
-    thin_pocket = tab_solid(0.0, Z_CAVITY_TOP - 1.0, tab_back)
-
-    bump = (
-        cq.Workplane("XY")
-        .workplane(offset=Z_LID_TOP - 0.01)
-        .center(bx, by)
-        .circle(bt["boss"] / 2)
-        .extrude(bt["boss_height"] + 0.01)
-        .faces(">Z")
-        .edges()
-        .fillet(bt["boss_round"])
-    )
-    cross_len = bt["boss"] + 0.6
-    cross_bar = cq.Workplane("XY").box(cross_len, BUTTON_CROSS["bar"], BUTTON_CROSS["depth"] + 1.0, centered=(True, True, False))
-    cross = (
-        cross_bar.rotate((0, 0, 0), (0, 0, 1), 45)
-        .union(cross_bar.rotate((0, 0, 0), (0, 0, 1), -45))
-        .translate((bx, by, Z_LID_TOP + bt["boss_height"] - BUTTON_CROSS["depth"]))
-    )
-    bump = bump.cut(cross)
-
-    sw1_top_z = PCB_T + SW1_HEIGHT
-    plunger = (
-        cq.Workplane("XY")
-        .workplane(offset=sw1_top_z + bt["nub_gap"])
-        .center(bx, by)
-        .circle(bt["nub"] / 2)
-        .extrude(tab_back + 0.01 - (sw1_top_z + bt["nub_gap"]))
-    )
-    lid = lid.cut(c_slot).cut(thin_pocket).union(plunger).union(bump)
+    guide = tube(SW1_XY, PCB_T + SW1_HEIGHT_MAX + SW1_GUIDE_GAP)
+    bore = cq.Workplane("XY").workplane(offset=Z_CAVITY_TOP - 0.5).center(*SW1_XY).circle(TUBE_R_IN).extrude(WALL + 1.0)
+    lid = lid.union(guide).cut(bore)
 
     # 2x RGB LED blind light-pipe cavities + baffles over D6 (NET) and D7 (GATE),
     # capped by a 0.4 mm translucent plastic skin at the top surface
     led_skin = 0.4
     for lx, ly in (LED_NET_XY, LED_GATE_XY):
-        baffle = (
-            cq.Workplane("XY")
-            .workplane(offset=3.8)
-            .center(lx, ly)
-            .circle(2.2)
-            .circle(1.3)
-            .extrude(Z_LID_TOP - led_skin - 3.8)
-        )
         pocket = (
             cq.Workplane("XY")
             .workplane(offset=Z_CAVITY_TOP - 0.5)
             .center(lx, ly)
-            .circle(1.3)
+            .circle(TUBE_R_IN)
             .extrude((Z_LID_TOP - led_skin) - (Z_CAVITY_TOP - 0.5))
         )
-        lid = lid.union(baffle).cut(pocket)
+        lid = lid.union(tube((lx, ly), 3.8)).cut(pocket)
 
     # Engraved top legend (0.45 mm deep) — UI, terminals, and pinout
     for lbl in make_lid_legend_solids(Z_LID_TOP, 0.45):

@@ -24,7 +24,7 @@ Order separately and solder/assemble after PCB arrival:
 | 2 | Vertical 4-pole 3.5 mm THT screw terminal (`300 V / 10 A`) | `LXW128V-3.50-4P` (LCSC `C53447011`) | Hand-solder onto `J4`, `J5` |
 | 1 | Seeed Studio XIAO ESP32-C6, **either** version | Pre-soldered `102010636`, **or** plain `113991254` (two loose 7-pin headers included) | Plugs into `U3` sockets; see [XIAO versions](#xiao-versions) |
 | 2 | Samtec 1x7 2.54 mm female header (`5.08 mm` tall) | `CES-107-01-G-S` (short tails, preferred) or `CES-107-02-G-S` (Mouser `200-CES10702GS`); any plating | Hand-solder onto `U3`. Cut `-02` tails to `2.5 mm` or less under the board: they are `5.66 mm` long and the enclosure leaves `3.2 mm` |
-| 1 | External 2.4 GHz U.FL adhesive flex antenna *(optional, recommended)* | Molex `1461530100` (`100 mm`, LCSC `C152350` / Digi-Key `WM12218-ND`) or `1461530200` (`200 mm`) | Plugs into XIAO U.FL jack; coax exits via `ANT` enclosure slot to stick outside metal gate boxes |
+| 1 | External 2.4 GHz U.FL adhesive flex antenna *(optional, recommended)* | Molex `1461530200` (`200 mm`) for a metal gate cabinet; `1461530100` (`100 mm`, LCSC `C152350` / Digi-Key `WM12218-ND`) only for a plastic one | Plugs into XIAO U.FL jack; coax exits via `ANT` enclosure slot to stick outside metal gate boxes |
 | 4 | M3 x 20 socket head screws + M3 hex nuts | DIN 912 / DIN 934 stainless | Secures lid to base corner ears |
 
 ### XIAO versions
@@ -46,11 +46,12 @@ Do not solder the XIAO straight onto the board without the sockets: it would sit
 Upload `hardware/releases/v1/enclosure/print/enclosure_plate.stl`:
 
 - **Recommended material & finish:** **UV-stabilised `ASA`** (own FDM or Craftcloud EU) OR **MJF/SLS `PA12`** finished with **2 coats of UV-blocking clearcoat** if exposed to direct sunlight (uncoated PA12 chalks/yellows outdoors; never use standard SLA resin outdoors).
+- **Colour:** white or natural. The status lights shine through `0.4 mm` of plastic, and dark or dyed parts block them.
 - **Dimensions:** `92.8 × 64.8 × 27.7 mm` main body (`108.8 mm` width across corner mounting ears).
 - Individual STLs (`base_print.stl`, `lid_print.stl`) and STEPs (`base.step`, `lid.step`, `assembly.step`) are also included in `hardware/releases/v1/enclosure/`.
 
 - **Installation:** inside a closed gate control box only. The enclosure is open at the terminals, USB and antenna slots and has **no IP rating**. Lead cables in from below or with a drip loop, and tie them down beside the box: the enclosure has no strain relief.
-- **Fit:** measure your battery bay before ordering prints; the enclosure is `108.8 × 64.8 × 28.3 mm` including lugs and button.
+- **Fit:** measure your battery bay before ordering prints; the enclosure is `108.8 × 64.8 × 27.7 mm` including lugs.
 
 ## 4. Initial Firmware Flash
 
