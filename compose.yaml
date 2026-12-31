@@ -2,12 +2,12 @@
 services:
   eda:
     profiles: ["hardware"]
-    image: valentas/hardware-eda:2026.12.28.0849@sha256:7aed01c8bddf80d8301381b4be783d1d3097c9342f2d145e17443595fab6d783
+    image: valentas/hardware-eda:2026.12.30.1224@sha256:4659d09a0cff742e2020000f26d06af6802268174bd23a348efa43c7e33a22be
     volumes: [".:/work"]
 
   cad:
     profiles: ["hardware"]
-    image: valentas/hardware-cad:2026.12.28.0849@sha256:6c4a705a77c80e413a8f2fb6cb9faf19033cdbcfc6f1c29b094cf77d2a7a0f16
+    image: valentas/hardware-cad:2026.12.30.1224@sha256:91e6ef095e6633d578273e03eeeb347b28f8ab82953ef15930584c9fcb8f54b4
     volumes: [".:/work"]
 
   lint:
@@ -18,7 +18,7 @@ services:
 
   cpp-lint:
     profiles: ["lint"]
-    image: valentas/hardware-firmware:2026.12.28.0849@sha256:1949a8bd6cf7bb8f55f76519434eab771d336b5bb1fac5bf13ff2d2d4ae8a1c1
+    image: valentas/hardware-firmware:2026.12.30.1224@sha256:19d10e2532a65a2e1b53f0e9522631c5d0aecb9add1a995e6f1498365c9855e3
     volumes: [".:/work", "platformio-cache:/opt/platformio"]
 
 volumes:
