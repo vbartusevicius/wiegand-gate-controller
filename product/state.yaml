@@ -7,15 +7,19 @@ commercial_role: "Pilot & cash-flow pathfinder (fastest SELV-only path to first 
 stage: P2_EVT_READY_TO_ORDER
 physical_units_built: 0
 units_sold: 0
-last_pulse_date: "2026-12-29"
+last_pulse_date: "2027-01-01"
 
-next_action: "Owner orders 5 boards at JLCPCB (Standard, top side, ENIG, edge rails removed, DDP). Find XIAO and Samtec stock. Print one enclosure first."
+next_action: "Owner checks the placement preview of the 2027-01-01 files and orders 5 boards at JLCPCB (Standard, top side, ENIG, edge rails removed, DDP). Find XIAO and Samtec stock. Print one enclosure first."
 
 open_blockers:
   - "No confirmed EU stock on 2026-12-28 of the XIAO (102010636 or plain 113991254) and Samtec CES-107-01/-02 sockets"
   - "ROGER BH30 battery tray is probably too narrow (est. 62-72 mm for 64.8 mm plus side wires); owner accepted this on 2026-12-28 and keeps the board shape"
   - "0 physical EVT boards tested on real ROGER B70/1DC + Wiegand reader"
 completed_ecos:
+  - date: "2027-01-01"
+    title: "Converter capacitors and coil beside their chips, wide supply tracks"
+    status: DONE
+    evidence: "product/reviews/gate-EVT-2027-01-01.md"
   - date: "2026-12-29"
     title: "Reset lever that reaches the switch, wiring limits from the datasheets, no pedestrian output in gate_dual"
     status: DONE
@@ -124,6 +128,11 @@ reviews:
     variant: v1
     verdict: "GO for 5 boards (unchanged) and one trial case"
     file: "product/reviews/gate-EVT-2026-12-29.md"
+  - date: "2027-01-01"
+    stage: P2_EVT_READY_TO_ORDER
+    variant: v1
+    verdict: "GO for 5 boards with the new layout and one trial case"
+    file: "product/reviews/gate-EVT-2027-01-01.md"
 orders:
   - date: "2026-12-03"
     qty: 5

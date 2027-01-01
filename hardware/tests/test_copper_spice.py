@@ -685,7 +685,8 @@ def test_power_protection_regulation_uvlo_and_headroom(copper_and_spice):
         v_adc = ng.real_vec(f"v({n_vin_adc})")[0]
 
         assert 4.90 <= v5 <= 5.10, f"At VIN={vin}V, +5V out of spec: {v5:.3f}V"
-        assert 11.75 <= v12 <= 12.15, f"At VIN={vin}V, +12V_RDR_OUT out of spec under 120mA load: {v12:.3f}V"
+        # Upper limit: the set point 0.8 V x (1 + R22 47k / R23 3k3) = 12.194 V, without any copper or fuse drop
+        assert 11.75 <= v12 <= 12.20, f"At VIN={vin}V, +12V_RDR_OUT out of spec under 120mA load: {v12:.3f}V"
         assert 3.25 <= v33 <= 3.35, f"At VIN={vin}V, +3V3 out of spec: {v33:.3f}V"
         assert (v5_xiao - v33) >= 1.15, f"Insufficient XIAO 3.3V LDO dropout headroom: {v5_xiao - v33:.2f}V"
         assert math.isclose(v_adc, v_prot * (10.0 / 110.0), rel_tol=0.015), f"VIN_ADC divider error: {v_adc:.3f}V"

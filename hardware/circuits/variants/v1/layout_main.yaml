@@ -16,6 +16,7 @@ frame:
   isolators: []
   power_nets: [VIN_RAW, VIN_FUSED, VIN_PROT, +5V, +5V_XIAO, +12V_RDR, +12V_RDR_OUT, 5V_SW, 12V_SW, R1_COM, R1_NO, R1_NC, R2_COM, R2_NO, R2_NC]
   power_track_width: 0.35
+  wide_nets: { VIN_RAW: 1.0, VIN_FUSED: 1.0, VIN_PROT: 0.8, 5V_SW: 0.8, 12V_SW: 0.8, +12V_RDR: 0.8, +5V: 0.6, +12V_RDR_OUT: 1.0, GND: 0.5 }
   power_clearance: 0.25
   signal_track_width: 0.2
   pours:
@@ -115,12 +116,31 @@ keepouts:
   - { name: lid_pin_tl,    side: front, x0: 0.0,  y0: 43.2, x1: 2.8,  y1: 46.2 }
   - { name: lid_pin_br,    side: front, x0: 84.4, y0: 2.2,  x1: 88.0, y1: 5.8 }
   - { name: ui_strip,      side: front, x0: 36.8, y0: 0.0,  x1: 68.5, y1: 8.9 }
+  - { name: labels_bottom, side: front, x0: 1.5, y0: 9.7,  x1: 33.5, y1: 11.1 }
+  - { name: labels_top,    side: front, x0: 1.5, y0: 48.9, x1: 56.5, y1: 50.3 }
   - { name: xiao_ant,      side: both, copper: true, x0: 21.5, y0: 21.0, x1: 23.7, y1: 33.0 }
 
 placement:
   seed: 42
   edge_margin: 0.75
   front_max_height: 18.5
+  # Largest gap between pads on the same net, in mm. TPS54360 datasheet 10.1: ceramic at VIN with a small
+  # VIN-capacitor-diode loop, BOOT and RT parts beside their pins
+  close:
+    - { part: C12, to: U1, max: 2.5 }
+    - { part: C11, to: U1, max: 3.0 }
+    - { part: C11, to: U2, max: 3.0 }
+    - { part: C11, to: D3, net: GND, max: 5.0 }
+    - { part: C13, to: U1, max: 3.0 }
+    - { part: R14, to: U1, max: 3.0 }
+    - { part: L1, to: D3, max: 5.0 }
+    - { part: C14, to: L1, max: 5.0 }
+    - { part: C15, to: L1, max: 7.0 }
+    - { part: C25, to: L2, max: 3.0 }
+    - { part: C24, to: L2, max: 5.0 }
+    - { part: C30, to: U6, max: 3.0 }
+    - { part: C9, to: U5, max: 5.0 }
+    - { part: C6, to: U4, max: 4.0 }
   back_max_height: 2.7
   stage1_time_s: 60.0
   stage2_time_s: 45.0

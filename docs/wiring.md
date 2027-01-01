@@ -55,7 +55,8 @@ Use a **`24 V` nominal SELV supply** (the ROGER `B70/1DC` accessory output works
 - The `+12V_RDR` buck runs at about `610 kHz`; with the TPS54360 minimum off-time its practical maximum duty cycle is about `92%`, so `12 V / 0.92 = 13.0 V` before switch, inductor, fuse and copper losses. Allow approximately **`>= 13.5 V` input** for a regulated 12 V reader output.
 - Both the input and reader output use `1.1 A` PTCs. A heavily loaded reader output can draw about `12 V × 1.1 A = 13.2 W`; after buck inefficiency plus the 5 V logic/relay loads, the input PTC's `1.1 A` limit makes the full load margin input-voltage dependent. In round numbers the input fuse can supply only `9.9 W` at `9 V`, `14.9 W` at `13.5 V`, `19.8 W` at `18 V`, and `26.4 W` at `24 V` before losses.
 
-- Heat lowers what a PTC carries (Littelfuse 2920L110/60): `1.10 A` at 20 °C, `0.91 A` at 40 °C, `0.73 A` at 60 °C. In a gate box in the sun, plan for at most `0.7 A` on the 12 V output.
+- The board's own fuse sits a few centimetres behind `J1`. When a battery feeds the `24 V` supply, put a **`2 A` fuse** in the `V+` wire at the supply end.
+- Heat lowers what a PTC carries (Littelfuse 2920L110/60): `1.10 A` at 20 °C, `0.91 A` at 40 °C, `0.73 A` at 60 °C. The board tracks to `J2A` and `J5.3` also warm up. Plan for at most **`0.5 A`** in total on the 12 V output.
 
 Therefore: **`24 V nominal; 9–13 V input: logic and relays only`** (the 12 V reader/aux output may be absent or current-limited). Do not power a reader, or use `J5.3 (+12)` as a wetting supply for power-hungry external devices, below approximately `13.5–18 V` depending on load; use the 24 V nominal input for the rated full load.
 
